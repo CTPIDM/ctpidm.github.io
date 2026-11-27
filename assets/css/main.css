@@ -1314,3 +1314,8 @@
         .hero-slide, .hero-slide.is-leaving{transition:none}
         .hero-slide img, .hero-slide.is-active img{transition:none; transform:none}
       }
+
+      @media (max-width: 720px) {
+        /* Mobile nav: let the bar wrap to two rows so nothing is cut off. */
+        .nav-strip { flex-wrap: wrap; min-width: 0; }
+      }
