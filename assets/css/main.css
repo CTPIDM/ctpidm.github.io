@@ -1244,3 +1244,73 @@
         .dot.live{animation:none}
       }
     
+      /* ===== Hero carousel — CTPVerse-style rotating banner ===== */
+      .hero-banner{margin:0 0 14px}
+      .hero-viewport{
+        position:relative; width:100%; aspect-ratio:16 / 9; overflow:hidden; background:#000000;
+        border:1px solid var(--border-soft);
+        /* pan-y lets vertical page scrolling pass through while horizontal swipes
+           are delivered to the banner's own swipe handler instead of being
+           swallowed as scroll gestures on a phone. */
+        touch-action:pan-y;
+      }
+      .hero-slide img{-webkit-user-drag:none; user-select:none}
+      /* True dissolve, not a fade through black: the incoming slide is placed
+         fully opaque UNDERNEATH the outgoing one, and the outgoing slide melts
+         away on top of it over 2.8s. At every instant the two images sum to a
+         full picture, so one image bleeds / phases through the other instead
+         of both dipping toward the black background halfway through. */
+      .hero-slide{
+        position:absolute; inset:0; margin:0; opacity:0; visibility:hidden; z-index:0; pointer-events:none;
+      }
+      .hero-slide.is-active{opacity:1; visibility:visible; z-index:1; pointer-events:auto}
+      .hero-slide.is-leaving{
+        opacity:0; visibility:visible; z-index:2; pointer-events:none;
+        transition:opacity 2.8s cubic-bezier(.45,.02,.3,1), visibility 0s linear 2.8s;
+      }
+      .hero-slide a.hero-link{display:block; width:100%; height:100%; position:relative}
+      .hero-slide img{
+        display:block; width:100%; height:100%; object-fit:cover; object-position:center center;
+        /* Slow push-in while a slide is up, so the held image drifts instead of
+           sitting dead still; it eases back just as slowly as the slide leaves. */
+        transform:scale(1.001); transition:transform 14s linear;
+      }
+      .hero-slide.is-active img{transform:scale(1.06)}
+      .hero-arrow{
+        position:absolute; top:50%; transform:translateY(-50%); z-index:4;
+        width:40px; height:40px; display:grid; place-items:center; border-radius:50%;
+        background:rgba(0,0,0,.58); color:#ffffff; border:1px solid var(--border-soft);
+        font-size:26px; line-height:1; font-family:Tahoma,Verdana,sans-serif; cursor:pointer; padding:0 0 3px;
+      }
+      .hero-arrow:hover{border-color:var(--hover-border)}
+      .hero-arrow:focus-visible{outline:2px solid #5ed4ff; outline-offset:2px}
+      .hero-arrow-prev{left:12px}
+      .hero-arrow-next{right:12px}
+      .hero-bar{
+        position:absolute; left:0; right:0; bottom:0; z-index:3;
+        background:rgba(0,0,0,.62);
+        padding:7px 10px;
+      }
+      .hero-caption{
+        font-family:"Share Tech Mono",monospace; font-size:11.5px; line-height:1.45;
+        color:#f5f7fa; margin:0;
+      }
+      .hero-controls{
+        display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:flex-end;
+      }
+      .hero-count{
+        font-family:"Share Tech Mono",monospace; font-size:11.5px; letter-spacing:.05em;
+        color:#f5f7fa; white-space:nowrap;
+      }
+      @media (max-width:680px){
+        .hero-arrow{width:38px; height:38px; font-size:22px}
+        .hero-arrow-prev{left:8px}
+        .hero-arrow-next{right:8px}
+        .hero-bar{padding:20px 10px 8px}
+        .hero-caption{font-size:12px; margin-right:0}
+        .hero-controls{gap:6px 10px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .hero-slide, .hero-slide.is-leaving{transition:none}
+        .hero-slide img, .hero-slide.is-active img{transition:none; transform:none}
+      }

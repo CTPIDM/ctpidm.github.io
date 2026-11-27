@@ -2,9 +2,98 @@
 <div class="layout" id="top">
 {{ partial "sidebar-left.html" . }}
 <main class="col col-center">
-<div class="hero">
-            <img src="/assets/banners/ctpidm-hero.webp" alt="CTPIDM — CTP Is Disclosure Movement — The Truth, On the Record: a grid of hearing and sighting images from the disclosure record" width="1920" height="1080" />
-          </div>
+<section class="hero-banner" id="hero-banner" aria-roledescription="carousel" aria-label="CTPIDM hero banner">
+            <div class="hero-viewport">
+              <figure class="hero-slide is-active">
+                <a class="hero-link" href="#on-the-record">
+                  <img src="/assets/hero/espirito-santo-brazil-1991.jpg" alt="Espírito Santo, Brazil, May 29, 1991" width="1920" height="1080" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/mixquic-mexico-2004.jpg" alt="Mixquic, Mexico, November 2, 2004" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/beijing-china-1995.jpg" alt="Beijing, China, February 3, 1995" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/kannarraville-utah-1996.jpg" alt="Kannarraville, Utah, USA, June 6, 1996" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/santa-monica-california-1990.jpg" alt="Santa Monica, California, USA, 1990" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/scottsdale-arizona-1995.jpg" alt="Scottsdale, Arizona, USA, October 3, 1995" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/topanga-canyon-california-1997.jpg" alt="Topanga Canyon, California, USA, 1997" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/gulf-breeze-florida-1994.jpg" alt="Gulf Breeze, Florida, USA, 1994" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/denver-colorado-1991.jpg" alt="Denver, Colorado, USA, 1991" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/tepoztlan-mexico-1992.jpg" alt="Tepoztlán, Mexico, June 7, 1992" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/fyffe-alabama-1976.jpg" alt="Fyffe, Alabama, USA, 1976" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/bryce-canyon-utah-1996.jpg" alt="Bryce Canyon, Utah, USA, July 1996" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/milan-italy-2004.jpg" alt="Milan, Italy, November 27, 2004" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/milan-italy-2005.jpg" alt="Milan, Italy, May 8, 2005" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/canaima-venezuela-1990.jpg" alt="Canaima, Venezuela, 1990" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <a class="hero-link" href="#on-the-record" tabindex="-1">
+                  <img src="/assets/hero/cylindrical-craft-1950.jpg" alt="Cylindrical craft, New York, 1950" width="1920" height="1080" loading="lazy" />
+                </a>
+              </figure>
+              <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous hero image">&#8249;</button>
+              <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next hero image">&#8250;</button>
+              <div class="hero-bar">
+                <p class="hero-caption" id="heroCaption">Espírito Santo, Brazil, May 29, 1991</p>
+                <div class="hero-controls">
+                  <span class="hero-count" id="heroCount" aria-live="polite">Hero 1 of 16</span>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <figure class="ctpeos-banner" style="margin:0 0 14px;">
             <a href="https://ctp-eos.github.io/" target="_blank" rel="noopener" aria-label="CTP-EOS — The Operating System — Digital Gateway to the CTPVerse">
