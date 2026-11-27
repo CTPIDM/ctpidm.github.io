@@ -51,7 +51,8 @@
     'CTP Space Systems diamond craft',
     'Three CTP orbs, white, blue and black',
     'CE entity, chrome with green glowing eyes and green holographic data panels',
-    'Wireframe CE entity in profile holding a glowing orb with a small figure inside, above the clouds'
+    'Wireframe CE entity in profile holding a glowing orb with a small figure inside, above the clouds',
+    'UFOs over the White House'
   ];
   var slides=[].slice.call(banner.querySelectorAll('.hero-slide'));
   var captionEl=document.getElementById('heroCaption');
