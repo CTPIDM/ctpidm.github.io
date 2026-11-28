@@ -917,10 +917,16 @@
       .block-body{padding:10px}
       .block-body p{margin:0 0 8px}
       .block-body p:last-child{margin-bottom:0}
-      /* CTP-EOS module logo — visual hook under the module title bar. A
-         plain block, top-left, so the heading and body below it never wrap
-         beside it or slide under it. */
-      .ctp-eos-logo{display:block; width:220px; max-width:100%; height:auto; margin:2px 0 12px; border-radius:4px}
+      /* CTP-EOS module logo — visual hook in the module body text, after
+         the heading. Same pattern as the Dashboard's Phase I article
+         image slot (.p1-img) and the UFO rotators: floated left at the
+         top of the first paragraph, body text wrapping around it on the
+         right, padding around it. On narrow screens it shrinks but stays
+         floated left, so the text still wraps beside it. */
+      .ctp-eos-logo{float:left; width:172px; max-width:44%; height:auto; margin:2px 14px 10px 0; border-radius:4px}
+      @media (max-width:680px){
+        .ctp-eos-logo{width:132px}
+      }
       h2.sec{font-family:Tahoma,Verdana,sans-serif; font-size:19px; color:var(--heading); margin:2px 0 8px; line-height:1.2}
       h3.sub{font-family:Tahoma,Verdana,sans-serif; font-size:14.5px; color:var(--heading); margin:12px 0 6px}
       .muted{color:var(--muted)}
