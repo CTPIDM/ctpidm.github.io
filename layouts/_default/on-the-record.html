@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+          <section class="block" aria-label="Disclosure on the record">
+            <div class="block-title">Disclosure on the Record — Hearings &amp; Sightings</div>
+            <div class="block-body">
+              {{ .Content }}
+              <div class="btn-row" style="margin-top:14px">
+                <a class="btn" href="/">CTPIDM home</a>
+              </div>
+            </div>
+          </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
