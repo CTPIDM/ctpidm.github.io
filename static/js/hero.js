@@ -1,7 +1,7 @@
-/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 16 dated
-   UFO/UAP sighting images. True dissolve: the incoming slide goes fully
-   opaque UNDERNEATH, the outgoing slide melts away on top over 2.8s.
-   Random auto-advance every 11 seconds, never repeating the slide showing.
+/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 42
+   UFO/UAP and CTP images. True dissolve: the incoming slide goes fully
+   opaque UNDERNEATH, the outgoing slide melts away on top over 1s.
+   Linear auto-advance every 11 seconds (next slide in DOM order, wrapping).
    Prev/next arrows and swipe stay linear through DOM order. Every slide is
    a link to #on-the-record (the "Disclosure on the Record" gallery).
    Includes the FIN-DSP fix: a leaving slide's link is untabbable and
@@ -87,7 +87,7 @@
           if(s.classList.contains('is-leaving') && !s.classList.contains('is-active')){
             s.classList.remove('is-leaving');
           }
-        }, 2900);
+        }, 1100);
       } else {
         s.classList.remove('is-active');
         s.classList.remove('is-leaving');
@@ -99,18 +99,12 @@
     if(countEl) countEl.textContent='Hero '+(heroIdx+1)+' of '+slides.length;
     if(manual) restart();
   }
-  /* Auto-advance is RANDOM: each automatic step jumps to a slide picked at
-     random from the whole banner, never repeating the slide already showing.
-     The prev / next arrows and swipes stay linear through DOM order; only
-     this automatic advance is random. */
-  function randomHero(){
-    if(slides.length<2) return heroIdx;
-    var pool=[];
-    for(var i=0;i<slides.length;i++){ if(i!==heroIdx) pool.push(i); }
-    return pool[Math.floor(Math.random()*pool.length)];
-  }
+  /* Auto-advance is LINEAR: each automatic step goes to the next slide in
+     DOM order (wrapping to the first after the last), so the Hero X of 42
+     counter always steps +1 and the rotation is predictable. The prev /
+     next arrows and swipes stay linear through DOM order as well. */
   function nextHero(){
-    var target=randomHero();
+    var target=(heroIdx+1)%slides.length;
     var img=slides[target].querySelector('img');
     var done=false;
     function go(){ if(!done){ done=true; showHero(target,false); } }
@@ -133,7 +127,7 @@
   if(prevBtn) prevBtn.addEventListener('click',function(){ showHero(heroIdx-1,true); });
   if(nextBtn) nextBtn.addEventListener('click',function(){ showHero(heroIdx+1,true); });
   /* Touch swipe — swipe left for the next hero, swipe right for the previous one.
-     Works alongside the prev / next arrows, the caption and the Hero X of 16 counter. */
+     Works alongside the prev / next arrows, the caption and the Hero X of 42 counter. */
   var swipeX=null, swipeY=null;
   function swipeStart(x,y){ swipeX=x; swipeY=y; }
   function swipeEnd(x,y){
@@ -175,7 +169,7 @@
   banner.addEventListener('focusout',start);
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
   /* Warm the cache for every hero image in the background, a few hundred ms
-     apart, so a random jump never lands on a slide that is still loading. */
+     apart, so a step never lands on a slide that is still loading. */
   (function preloadHeroes(){
     var i=0;
     function step(){
