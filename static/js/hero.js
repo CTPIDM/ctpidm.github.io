@@ -1,4 +1,4 @@
-/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 42
+/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 43
    UFO/UAP and CTP images. True dissolve: the incoming slide goes fully
    opaque UNDERNEATH, the outgoing slide melts away on top over 1s.
    Linear auto-advance every 11 seconds (next slide in DOM order, wrapping).
@@ -52,7 +52,8 @@
     'Three CTP orbs, white, blue and black',
     'CE entity, chrome with green glowing eyes and green holographic data panels',
     'Wireframe CE entity in profile holding a glowing orb with a small figure inside, above the clouds',
-    'UFOs over the White House'
+    'UFOs over the White House',
+    'Silver disc UFO over snow-capped mountains'
   ];
   var slides=[].slice.call(banner.querySelectorAll('.hero-slide'));
   var captionEl=document.getElementById('heroCaption');
@@ -100,7 +101,7 @@
     if(manual) restart();
   }
   /* Auto-advance is LINEAR: each automatic step goes to the next slide in
-     DOM order (wrapping to the first after the last), so the Hero X of 42
+     DOM order (wrapping to the first after the last), so the Hero X of 43
      counter always steps +1 and the rotation is predictable. The prev /
      next arrows and swipes stay linear through DOM order as well. */
   function nextHero(){
@@ -127,7 +128,7 @@
   if(prevBtn) prevBtn.addEventListener('click',function(){ showHero(heroIdx-1,true); });
   if(nextBtn) nextBtn.addEventListener('click',function(){ showHero(heroIdx+1,true); });
   /* Touch swipe — swipe left for the next hero, swipe right for the previous one.
-     Works alongside the prev / next arrows, the caption and the Hero X of 42 counter. */
+     Works alongside the prev / next arrows, the caption and the Hero X of 43 counter. */
   var swipeX=null, swipeY=null;
   function swipeStart(x,y){ swipeX=x; swipeY=y; }
   function swipeEnd(x,y){
