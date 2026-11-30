@@ -1323,6 +1323,32 @@
         .hero-slide img, .hero-slide.is-active img{transition:none; transform:none}
       }
 
+      /* ---------- Sponsored Ads rotator (2 slides, same true-dissolve
+         technique as the hero: incoming slide fully opaque underneath,
+         outgoing slide melts away on top — 2s crossfade, 11s advance) ---------- */
+      .ad-viewport{
+        position:relative; width:100%; aspect-ratio:3 / 1; overflow:hidden; background:#000000;
+        border:1px solid var(--border-soft);
+        touch-action:pan-y;
+      }
+      .ad-slide img{-webkit-user-drag:none; user-select:none}
+      .ad-slide{
+        position:absolute; inset:0; margin:0; opacity:0; visibility:hidden; z-index:0; pointer-events:none;
+      }
+      .ad-slide.is-active{opacity:1; visibility:visible; z-index:1; pointer-events:auto}
+      .ad-slide.is-leaving{
+        opacity:0; visibility:visible; z-index:2; pointer-events:none;
+        transition:opacity 2s ease, visibility 0s linear 2s;
+      }
+      .ad-slide a{display:block; width:100%; height:100%; position:relative}
+      .ad-slide img{
+        display:block; width:100%; height:100%; object-fit:cover; object-position:center center;
+      }
+      @media (prefers-reduced-motion: reduce){
+        .ad-slide, .ad-slide.is-leaving{transition:none}
+        .ad-slide img, .ad-slide.is-active img{transition:none; transform:none}
+      }
+
       @media (max-width: 720px) {
         /* Mobile nav: let the bar wrap to two rows so nothing is cut off. */
         .nav-strip { flex-wrap: wrap; min-width: 0; }
