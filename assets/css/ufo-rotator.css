@@ -4,9 +4,11 @@
    Layout matches the Dashboard's Phase I article image slot (.p1-img)
    exactly — the standard web article format: the image floats left at
    the top of the first paragraph and the paragraph text wraps around it
-   on the right, filling in beside it. On narrow screens the rotator goes
-   full width above the content instead (no float), so lists and paragraphs
-   run straight underneath with nothing shifting beside it.
+   on the right, filling in beside it. On narrow screens the image
+   shrinks but stays floated left, so the text still wraps beside it.
+   A bullet list after a rotator clears the float and drops below it as
+   one straight list, never wrapping beside the image (user direction
+   2026-11-30).
    No caption bar — the raw image only, so the whole picture shows top to
    bottom with nothing covered (user direction 2026-11-27). Images use
    object-fit: contain so non-16:9 pictures are never cropped. */
@@ -33,11 +35,13 @@
 .ufo-rotator img.is-active {
   opacity: 1;
 }
+/* A bullet list after a rotator drops below it as one straight list,
+   never wrapping beside the floated image. */
+.ufo-rotator ~ ul {
+  clear: left;
+}
 @media (max-width: 680px) {
   .ufo-rotator {
-    float: none;
-    width: 100%;
-    max-width: 100%;
-    margin: 2px 0 12px 0;
+    width: 132px;
   }
 }
