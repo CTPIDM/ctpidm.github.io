@@ -1,12 +1,14 @@
-/* CTPIDM Sponsored Ads rotator — two slides, same true-dissolve technique
+/* CTPIDM Sponsored Ads rotator — three slides, same true-dissolve technique
    as the hero carousel: the incoming slide goes fully opaque UNDERNEATH,
-   the outgoing slide melts away on top over 2s. Linear auto-advance every
-   11 seconds (wrapping). Prev/next arrows step through DOM order.
-   Slide 1 links to the Grind Ridder store (new tab); slide 2 opens a
-   mailto to media@ctp-energy.com. Includes the FIN-DSP fix: a leaving
-   slide's link is untabbable and unclickable, and the leaving layer is
-   retired once its dissolve ends, so no stale slide can sit on top and
-   steal clicks from the held slide. */
+   the outgoing slide melts away on top over 2s. Grind Ridder stays first on
+   landing; the remaining slides play in shuffled order, re-shuffled after
+   every full cycle. Auto-advance every 11 seconds (wrapping). Prev/next
+   arrows step through the current shuffled order. Slide 1 links to the
+   Grind Ridder store products page (new tab); slide 2 links to /advertise/;
+   slide 3 links to the Grind Ridder store landing page (new tab). Includes
+   the FIN-DSP fix: a leaving slide's link is untabbable and unclickable,
+   and the leaving layer is retired once its dissolve ends, so no stale
+   slide can sit on top and steal clicks from the held slide. */
 (function(){
   var viewport=document.getElementById('ad-viewport');
   if(!viewport) return;
@@ -14,7 +16,19 @@
   var prevBtn=document.getElementById('adPrev');
   var nextBtn=document.getElementById('adNext');
   if(!slides.length) return;
-  var adIdx=0, timer=null;
+  var adIdx=0, timer=null, pos=0;
+  /* Play order: slide 0 (Grind Ridder) always first, the rest shuffled. */
+  var order=[0];
+  function shuffleTail(){
+    var tail=[];
+    for(var i=1;i<slides.length;i++) tail.push(i);
+    for(var j=tail.length-1;j>0;j--){
+      var k=Math.floor(Math.random()*(j+1));
+      var t=tail[j]; tail[j]=tail[k]; tail[k]=t;
+    }
+    order=[0].concat(tail);
+  }
+  shuffleTail();
   var reduceMotion=false;
   try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   function showAd(idx,manual){
@@ -47,8 +61,13 @@
     });
     if(manual) restart();
   }
+  function step(dir){
+    pos=(pos+dir+order.length)%order.length;
+    if(dir>0 && pos===0) shuffleTail();
+    return order[pos];
+  }
   function nextAd(){
-    var target=(adIdx+1)%slides.length;
+    var target=step(1);
     var img=slides[target].querySelector('img');
     var done=false;
     function go(){ if(!done){ done=true; showAd(target,false); } }
@@ -67,8 +86,8 @@
     timer=setInterval(nextAd,11000);
   }
   function restart(){ start(); }
-  if(prevBtn) prevBtn.addEventListener('click',function(){ showAd(adIdx-1,true); });
-  if(nextBtn) nextBtn.addEventListener('click',function(){ showAd(adIdx+1,true); });
+  if(prevBtn) prevBtn.addEventListener('click',function(){ showAd(step(-1),true); });
+  if(nextBtn) nextBtn.addEventListener('click',function(){ showAd(step(1),true); });
   viewport.addEventListener('mouseenter',stop);
   viewport.addEventListener('mouseleave',start);
   viewport.addEventListener('focusin',stop);
