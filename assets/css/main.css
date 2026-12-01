@@ -1323,7 +1323,7 @@
         .hero-slide img, .hero-slide.is-active img{transition:none; transform:none}
       }
 
-      /* ---------- Sponsored Ads rotator (2 slides, same true-dissolve
+      /* ---------- Sponsored Ads rotator (5 slides, same true-dissolve
          technique as the hero: incoming slide fully opaque underneath,
          outgoing slide melts away on top — 2s crossfade, 11s advance) ---------- */
       .ad-viewport{
@@ -1344,6 +1344,21 @@
       .ad-slide img{
         display:block; width:100%; height:100%; object-fit:cover; object-position:center center;
       }
+      /* Ad controls sit BELOW the banner (not overlaid on it), so the
+         arrows never cover the banner text. Same pattern as the hero-bar. */
+      .ad-bar{
+        background:#000000;
+        border:1px solid var(--border-soft); border-top:0;
+        padding:6px 10px;
+        display:flex; align-items:center; justify-content:space-between;
+      }
+      .ad-arrow{
+        width:34px; height:34px; display:grid; place-items:center; border-radius:50%;
+        background:rgba(255,255,255,.08); color:#ffffff; border:1px solid var(--border-soft);
+        font-size:22px; line-height:1; font-family:Tahoma,Verdana,sans-serif; cursor:pointer; padding:0 0 3px;
+      }
+      .ad-arrow:hover{border-color:var(--hover-border)}
+      .ad-arrow:focus-visible{outline:2px solid #5ed4ff; outline-offset:2px}
       @media (prefers-reduced-motion: reduce){
         .ad-slide, .ad-slide.is-leaving{transition:none}
         .ad-slide img, .ad-slide.is-active img{transition:none; transform:none}

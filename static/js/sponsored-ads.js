@@ -1,11 +1,12 @@
-/* CTPIDM Sponsored Ads rotator — three slides, same true-dissolve technique
+/* CTPIDM Sponsored Ads rotator — five slides, same true-dissolve technique
    as the hero carousel: the incoming slide goes fully opaque UNDERNEATH,
    the outgoing slide melts away on top over 2s. Grind Ridder stays first on
    landing; the remaining slides play in shuffled order, re-shuffled after
    every full cycle. Auto-advance every 11 seconds (wrapping). Prev/next
    arrows step through the current shuffled order. Slide 1 links to the
    Grind Ridder store products page (new tab); slide 2 links to /advertise/;
-   slide 3 links to the Grind Ridder store landing page (new tab). Includes
+   slide 3 links to the Grind Ridder store landing page (new tab); slides 4
+   and 5 link to /advertise/. Includes
    the FIN-DSP fix: a leaving slide's link is untabbable and unclickable,
    and the leaving layer is retired once its dissolve ends, so no stale
    slide can sit on top and steal clicks from the held slide. */
