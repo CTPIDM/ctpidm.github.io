@@ -1345,19 +1345,26 @@
         display:block; width:100%; height:100%; object-fit:cover; object-position:center center;
       }
       /* Ad toggles: plain chevrons in the banner's lower corners — no
-         circles, no bar below. They sit below the centered headline/subline
-         and leave the center of the banner free. */
+         circles, no bar below. Each sits in a square 40px box, 12px off
+         the side edge and 12px off the bottom — equidistant, squared off —
+         below the centered headline/subline, center of the banner free. */
       .ad-viewport .ad-arrow{
-        position:absolute; bottom:8px; z-index:4;
+        position:absolute; bottom:12px; z-index:4;
+        width:40px; height:40px; display:grid; place-items:center;
         background:transparent; border:0; border-radius:0;
-        color:#ffffff; font-size:34px; line-height:1; font-family:Tahoma,Verdana,sans-serif;
+        color:#ffffff; font-size:32px; line-height:1; font-family:Tahoma,Verdana,sans-serif;
         text-shadow:0 1px 4px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.7);
-        cursor:pointer; padding:6px 10px;
+        cursor:pointer; padding:0;
       }
-      .ad-viewport .ad-arrow-prev{left:6px}
-      .ad-viewport .ad-arrow-next{right:6px}
+      .ad-viewport .ad-arrow-prev{left:12px}
+      .ad-viewport .ad-arrow-next{right:12px}
       .ad-viewport .ad-arrow:hover{color:#cfeaff}
       .ad-viewport .ad-arrow:focus-visible{outline:2px solid #5ed4ff; outline-offset:2px}
+      @media (max-width:680px){
+        .ad-viewport .ad-arrow{width:36px; height:36px; font-size:28px; bottom:10px}
+        .ad-viewport .ad-arrow-prev{left:10px}
+        .ad-viewport .ad-arrow-next{right:10px}
+      }
       @media (prefers-reduced-motion: reduce){
         .ad-slide, .ad-slide.is-leaving{transition:none}
         .ad-slide img, .ad-slide.is-active img{transition:none; transform:none}
