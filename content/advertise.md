@@ -1,18 +1,18 @@
 ---
 title: "Advertise on CTPIDM"
 date: 2026-12-01
-description: "Advertising opportunities on CTPIDM — place your brand before the disclosure community. One exclusive opening available now at $25 per month."
+description: "Advertising with CTP Energy — place your brand before the disclosure community on CTPIDM. One exclusive opening available now at $25 per month."
 layout: advertise
 draft: false
 ---
 
 ## Advertising on CTPIDM
 
-CTPIDM is the disclosure publication of the CTPVerse, covering the UAP record, the craft, and the science behind it. Its readership follows the disclosure movement as it develops. The Sponsored Ads placement positions your brand before that audience, on the homepage, in the center column, directly above CTP and disclosure.
+CTP Energy offers advertising through the CTPVerse. The first placement is on CTPIDM, the disclosure publication of the CTPVerse, covering the UAP record, the craft, and the science behind it. Its readership follows the disclosure movement as it develops. The Sponsored Ads placement positions your brand before that audience, on the homepage, in the center column, directly above CTP and disclosure.
 
 ## The placement
 
-The Sponsored Ads placement is a 1500 by 500 pixel banner, displayed at the center-column width — approximately 700 pixels on desktop and full width on mobile. Banners rotate within the placement, crossfading every 11 seconds, and link to the advertiser's website in a new tab. Advertisers supply their own artwork; placement is handled by CTPIDM.
+The Sponsored Ads placement is a 1500 by 500 pixel banner, displayed at the center-column width — approximately 700 pixels on desktop and full width on mobile. Banners rotate within the placement, crossfading every 11 seconds, and link to the advertiser's website in a new tab. Advertisers supply their own artwork; placement is handled by CTP Energy.
 
 ## The audience
 
@@ -27,3 +27,5 @@ The standard rate is $50 per month. Rates increase incrementally as readership g
 ## To book
 
 To reserve the placement, contact [advertising@ctp-energy.com](mailto:advertising@ctp-energy.com). Availability is limited to one opening and is allocated on a first-come, first-served basis.
+
+CTPIDM is the first placement in the CTP Energy advertising program. Further placements across the CTPVerse will open as readership grows.
