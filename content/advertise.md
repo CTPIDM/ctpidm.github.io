@@ -1,31 +1,29 @@
 ---
 title: "Advertise on CTPIDM"
 date: 2026-12-01
-description: "Put your brand in front of the disclosure movement — one exclusive Sponsored Ads opening on the CTPIDM homepage, $25 a month right now."
+description: "Advertising opportunities on CTPIDM — place your brand before the disclosure community. One exclusive opening available now at $25 per month."
 layout: advertise
 draft: false
 ---
 
-Put your brand in front of the disclosure movement.
+## Advertising on CTPIDM
 
-CTPIDM is the disclosure site of the CTPVerse — the home of the UAP record, the craft, and the science underneath it. The people reading it are the people following disclosure as it happens. The Sponsored Ads spot puts your brand in front of them, on the homepage, in the center column, directly above CTP and disclosure.
+CTPIDM is the disclosure publication of the CTPVerse, covering the UAP record, the craft, and the science behind it. Its readership follows the disclosure movement as it develops. The Sponsored Ads placement positions your brand before that audience, on the homepage, in the center column, directly above CTP and disclosure.
 
-## The spot
+## The placement
 
-Your banner is a wide 1500 by 500 image, displayed at the center-column width — about 700 pixels wide on desktop, full width on a phone. It rotates in the Sponsored Ads slot, crossfading every 11 seconds, and links out to your site in a new tab. You supply the artwork; we place it.
+The Sponsored Ads placement is a 1500 by 500 pixel banner, displayed at the center-column width — approximately 700 pixels on desktop and full width on mobile. Banners rotate within the placement, crossfading every 11 seconds, and link to the advertiser's website in a new tab. Advertisers supply their own artwork; placement is handled by CTPIDM.
 
-## Who sees it
+## The audience
 
-The disclosure community — readers following the UAP record, the Nimitz encounter, the craft and the science, and the movement pushing disclosure forward. Your brand sits beside that story, not beside noise.
+CTPIDM reaches the disclosure community: readers following the UAP record, the Nimitz encounter, the craft and the underlying science, and the movement advancing disclosure. Advertising here places your brand alongside that coverage.
 
-## The offer
+## Rates
 
-One exclusive opening, right now: $25 a month. One advertiser, one slot, at the opening rate — right now only.
+One exclusive opening is available now at $25 per month. This is a single placement, offered at the opening rate for a limited time.
 
-The standard rate is $50 a month. And the rate rises incrementally as traffic grows — the more people reading CTPIDM, the more the space is worth. Early movers get the best deal: book now and you hold the opening rate while the price climbs for everyone who comes after.
+The standard rate is $50 per month. Rates increase incrementally as readership grows, so advertisers who book early secure the lowest rate available. All placements are month to month, with no long-term commitment required.
 
-Month to month. No long contract.
+## To book
 
-## How to book
-
-To book the spot, email [advertising@ctp-energy.com](mailto:advertising@ctp-energy.com). First come, first served — when the opening fills, it fills at the standard rate.
+To reserve the placement, contact [advertising@ctp-energy.com](mailto:advertising@ctp-energy.com). Availability is limited to one opening and is allocated on a first-come, first-served basis.
