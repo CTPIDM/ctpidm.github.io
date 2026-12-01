@@ -1,7 +1,8 @@
 /* CTPIDM hero carousel — CTPVerse-style rotating banner over the 52
    UFO/UAP and CTP images. True dissolve: the incoming slide goes fully
    opaque UNDERNEATH, the outgoing slide melts away on top over 1s.
-   Linear auto-advance every 11 seconds (next slide in DOM order, wrapping).
+   Random auto-advance every 5 seconds (dissolve to a random slide,
+   never the one showing).
    Prev/next arrows and swipe stay linear through DOM order. Every slide is
    a link to #on-the-record (the "Disclosure on the Record" gallery).
    Includes the FIN-DSP fix: a leaving slide's link is untabbable and
@@ -101,12 +102,13 @@
     if(countEl) countEl.textContent='Hero '+(heroIdx+1)+' of '+slides.length;
     if(manual) restart();
   }
-  /* Auto-advance is LINEAR: each automatic step goes to the next slide in
-     DOM order (wrapping to the first after the last), so the Hero X of 52
-     counter always steps +1 and the rotation is predictable. The prev /
-     next arrows and swipes stay linear through DOM order as well. */
+  /* Auto-advance is RANDOM: each automatic step dissolves to a random
+     slide (never the one showing), so the Hero X of 52 counter jumps and
+     the rotation never repeats a pattern. The prev / next arrows and
+     swipes stay linear through DOM order as well. */
   function nextHero(){
-    var target=(heroIdx+1)%slides.length;
+    var target=heroIdx;
+    while(target===heroIdx && slides.length>1){ target=Math.floor(Math.random()*slides.length); }
     var img=slides[target].querySelector('img');
     var done=false;
     function go(){ if(!done){ done=true; showHero(target,false); } }
@@ -123,7 +125,7 @@
   function start(){
     stop();
     if(reduceMotion || slides.length<2) return;
-    timer=setInterval(nextHero,11000);
+    timer=setInterval(nextHero,5000);
   }
   function restart(){ start(); }
   if(prevBtn) prevBtn.addEventListener('click',function(){ showHero(heroIdx-1,true); });
