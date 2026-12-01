@@ -14,4 +14,4 @@ Artwork is 1500 by 500 pixels, displayed at the center-column width — about 70
 
 Price is $50 a month. First advertisers pay an introductory $25 a month. Month to month.
 
-To book the spot, email [media@ctp-energy.com](mailto:media@ctp-energy.com).
+To book the spot, email [advertising@ctp-energy.com](mailto:advertising@ctp-energy.com).
