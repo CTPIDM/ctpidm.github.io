@@ -1,4 +1,13 @@
-# CTPIDM — CTP Is Disclosure Movement
+# ctpidm.github.io
+CTPIDM site
+
+The public website of CTPIDM (CTP Is Disclosure Movement), the organized community and activity network surrounding CTP Energy Science (CTPSci) and the CTP technology ecosystem.
+
+Live site: https://ctpidm.github.io/
+
+CTPIDM is part of the CTPVerse, a network of sites built around Conscious Translational Physics (CTP). The site presents the disclosure movement: events, forums, discussions, educational programs, publications, and curated community activities.
+
+Part of the CTPVerse: https://ctpverse.github.io/
 
 The public-facing movement of CTP Energy Science — CTP is Disclosure.
 
@@ -6,7 +15,6 @@ CTPIDM is the organized community and activity network surrounding CTP Energy
 Science (CTPSci) and the CTP technology ecosystem: events, forums, discussions,
 educational programs, publications, and curated community activities.
 
-- Live site: https://ctpidm.github.io/
 - Org: https://github.com/CTPIDM
 - Built with [Hugo](https://gohugo.io/) (extended 0.152.2), deployed via
   GitHub Pages + GitHub Actions.
