@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+          <section class="block" aria-label="UFO UAP tranche">
+            <div class="block-title">UFO UAP tranche</div>
+            <div class="block-body">
+              <h2 class="sec">PURSUE declassification tranches</h2>
+              {{ .Content }}
+              <ul style="margin:10px 0 0; padding-left:17px">
+              {{ range .Pages.ByDate.Reverse }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> — {{ .Date.Format "2 January 2006" }}</li>
+              {{ end }}
+              </ul>
+            </div>
+          </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+          <section class="block" aria-label="UFO UAP tranche">
+            <div class="block-title">UFO UAP tranche</div>
+            <div class="block-body">
+              <h2 class="sec">{{ .Title }}</h2>
+              <p class="small muted">{{ .Date.Format "2 January 2006" }}</p>
+              {{ .Content }}
+              <div class="btn-row" style="margin-top:14px">
+                <a class="btn" href="/ufo-uap-tranche/">All tranches</a>
+                <a class="btn" href="/">CTPIDM home</a>
+              </div>
+            </div>
+          </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
