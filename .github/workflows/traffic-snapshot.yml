@@ -1,0 +1,103 @@
+name: Weekly GitHub traffic snapshot
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"  # Mondays 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Snapshot traffic
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request
+          from datetime import date
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "CTPIDM/ctpidm.github.io"
+
+          def get(path):
+              req = urllib.request.Request(
+                  "https://api.github.com" + path,
+                  headers={"Accept": "application/vnd.github+json",
+                           "Authorization": "Bearer " + TOKEN,
+                           "User-Agent": "ctpidm-traffic-snapshot"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.loads(r.read().decode())
+
+          views = get(f"/repos/{REPO}/traffic/views")
+          clones = get(f"/repos/{REPO}/traffic/clones")
+          repo = get(f"/repos/{REPO}")
+          org_repos = get("/orgs/CTPIDM/repos?per_page=100")
+
+          week = date.today().isoformat()
+          entry = {
+              "week": week,
+              "views_14d": views.get("count", 0),
+              "uniques_14d": views.get("uniques", 0),
+              "clones_14d": clones.get("count", 0),
+              "cloners_14d": clones.get("uniques", 0),
+              "stars_repo": repo.get("stargazers_count", 0),
+              "forks_repo": repo.get("forks_count", 0),
+              "stars_org": sum(r.get("stargazers_count", 0) for r in org_repos),
+          }
+
+          hist = "data/github-traffic-history.yaml"
+          hist_text = open(hist).read() if os.path.exists(hist) else ""
+          if f"- week: {week}\n" in hist_text:
+              print("already snapshotted", week, "- skipping history/log append")
+          else:
+              if not os.path.exists(hist):
+                  open(hist, "w").write(
+                      "# CTPIDM GitHub traffic history — one entry per week, appended by the weekly snapshot workflow.\n"
+                      "# GitHub only keeps 14 days of traffic; this file is the permanent record.\n")
+              with open(hist, "a") as f:
+                  f.write(f"- week: {entry['week']}\n")
+                  for k in ("views_14d", "uniques_14d", "clones_14d", "cloners_14d", "stars_repo", "forks_repo", "stars_org"):
+                      f.write(f"  {k}: {entry[k]}\n")
+
+              log = "analytics/weekly-traffic-log.md"
+              if not os.path.exists(log):
+                  open(log, "w").write(
+                      "# CTPIDM GitHub traffic — weekly log\n\n"
+                      "Snapshots of the ctpidm.github.io repo traffic, taken every Monday by the "
+                      "traffic-snapshot workflow. GitHub only keeps 14 days of traffic, so this log "
+                      "is the permanent week-to-week record.\n\n"
+                      "| Week | Views (14d) | Unique visitors | Clones (14d) | Unique cloners | Stars | Forks |\n"
+                      "|---|---|---|---|---|---|---|\n")
+              with open(log, "a") as f:
+                  f.write(f"| {entry['week']} | {entry['views_14d']} | {entry['uniques_14d']} | "
+                          f"{entry['clones_14d']} | {entry['cloners_14d']} | {entry['stars_repo']} | {entry['forks_repo']} |\n")
+
+          meter_path = "data/disclosure_meter.json"
+          meter = json.load(open(meter_path))
+          meter["github"].update({
+              "views_14d": entry["views_14d"],
+              "uniques_14d": entry["uniques_14d"],
+              "clones_14d": entry["clones_14d"],
+              "cloners_14d": entry["cloners_14d"],
+              "stars_repo": entry["stars_repo"],
+              "forks_repo": entry["forks_repo"],
+              "stars_org": entry["stars_org"],
+          })
+          meter["updated"] = week
+          json.dump(meter, open(meter_path, "w"), indent=2)
+          print("snapshot:", entry)
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/github-traffic-history.yaml analytics/weekly-traffic-log.md data/disclosure_meter.json
+          git diff --cached --quiet && echo "no changes" || (git commit -m "Weekly GitHub traffic snapshot" && git push)
