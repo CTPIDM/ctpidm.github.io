@@ -1,0 +1,51 @@
+{{ $m := .Site.Data.disclosure_meter }}
+<style>
+#disclosure-meter .dm-ticker{overflow:hidden;white-space:nowrap;background:var(--blue-wash);border:1px solid var(--border-soft);border-left:4px solid var(--link);border-radius:8px;padding:10px 0;margin:0 0 14px}
+#disclosure-meter .dm-track{display:inline-block;animation:dm-scroll 26s linear infinite}
+#disclosure-meter .dm-track span{font-size:15px;margin-right:10px}
+#disclosure-meter .dm-track b{color:var(--link)}
+#disclosure-meter .dm-track i{color:var(--muted);font-style:normal;margin-right:10px}
+@keyframes dm-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#disclosure-meter .dm-track{animation:none}}
+#disclosure-meter .dm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){#disclosure-meter .dm-grid{grid-template-columns:1fr}}
+#disclosure-meter .dm-panel{border:1px solid var(--border-soft);background:var(--surface);border-radius:10px;padding:14px 16px}
+#disclosure-meter .dm-panel h3{margin:0 0 10px;font-size:16px}
+#disclosure-meter .dm-panel h3 span{color:var(--muted);font-weight:400;font-size:13px}
+#disclosure-meter .dm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+#disclosure-meter .dm-stat .dm-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+#disclosure-meter .dm-stat .dm-value{font-size:30px;font-weight:700;line-height:1.15;color:var(--heading)}
+#disclosure-meter .dm-stat .dm-value small{font-size:15px;color:var(--muted);font-weight:400}
+#disclosure-meter .dm-stat .dm-sub{font-size:12px;color:var(--muted)}
+#disclosure-meter .dm-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+</style>
+<section class="block" id="disclosure-meter" aria-label="The Disclosure Meter">
+  <div class="block-title">The Disclosure Meter</div>
+  <div class="block-body">
+    <p>How far the disclosure message is spreading — LinkedIn on top, GitHub below. Updated as the numbers come in.</p>
+    <div class="dm-ticker" aria-label="Disclosure Meter ticker"><div class="dm-track"><span><b>{{ $m.linkedin.searches_this_week }}</b> searches this week</span><i>&bull;</i><span><b>{{ $m.linkedin.followers }}</b> LinkedIn followers</span><i>&bull;</i><span><b>{{ $m.github.views_14d }}</b> repo views &middot; 14 days</span><i>&bull;</i><span><b>{{ $m.github.clones_14d }}</b> clones &middot; 14 days</span><i>&bull;</i><span><b>{{ $m.linkedin.searches_this_week }}</b> searches this week</span><i>&bull;</i><span><b>{{ $m.linkedin.followers }}</b> LinkedIn followers</span><i>&bull;</i><span><b>{{ $m.github.views_14d }}</b> repo views &middot; 14 days</span><i>&bull;</i><span><b>{{ $m.github.clones_14d }}</b> clones &middot; 14 days</span><i>&bull;</i></div></div>
+    <div class="dm-grid">
+      <div class="dm-panel">
+        <h3>LinkedIn <span>&mdash; {{ $m.linkedin.page }}</span></h3>
+        <div class="dm-stats">
+          <div class="dm-stat"><div class="dm-label">Searches this week</div><div class="dm-value">{{ $m.linkedin.searches_this_week }}</div><div class="dm-sub">First week tracked</div></div>
+          <div class="dm-stat"><div class="dm-label">Followers</div><div class="dm-value">{{ $m.linkedin.followers }}</div><div class="dm-sub">Page followers</div></div>
+          <div class="dm-stat"><div class="dm-label">Page views</div><div class="dm-value">&mdash;</div><div class="dm-sub">Unlocks when LinkedIn analytics is connected</div></div>
+          <div class="dm-stat"><div class="dm-label">Impressions &middot; Clicks</div><div class="dm-value">&mdash;</div><div class="dm-sub">Unlocks when LinkedIn analytics is connected</div></div>
+        </div>
+        <p class="dm-note">Searches figure from the page notification, Dec 2, 2026. Followers checked Dec 2, 2026. The searches number only moves when a new notification is logged; the rest refresh once the LinkedIn connection is authorized.</p>
+      </div>
+      <div class="dm-panel">
+        <h3>GitHub <span>&mdash; {{ $m.github.org }} / {{ $m.github.repo }}</span></h3>
+        <div class="dm-stats">
+          <div class="dm-stat"><div class="dm-label">Repo views &middot; 14 days</div><div class="dm-value">{{ $m.github.views_14d }}</div><div class="dm-sub">{{ $m.github.uniques_14d }} unique visitor</div></div>
+          <div class="dm-stat"><div class="dm-label">Clones &middot; 14 days</div><div class="dm-value">{{ $m.github.clones_14d }}</div><div class="dm-sub">{{ $m.github.cloners_14d }} unique cloners</div></div>
+          <div class="dm-stat"><div class="dm-label">Stars &middot; site repo</div><div class="dm-value">{{ $m.github.stars_repo }}</div><div class="dm-sub">{{ $m.github.stars_org }} star across the CTPIDM org</div></div>
+          <div class="dm-stat"><div class="dm-label">Forks &middot; site repo</div><div class="dm-value">{{ $m.github.forks_repo }}</div><div class="dm-sub">Open-source movement, early days</div></div>
+        </div>
+        <p class="dm-note">Source: GitHub repo traffic, last 14 days, checked Dec 2, 2026. GitHub only keeps 14 days of traffic, so the meter snapshots it regularly to build the history.</p>
+      </div>
+    </div>
+    <p class="dm-note">Last updated {{ $m.updated }}. No Facebook section &mdash; there is no Disclosure Movement page there to measure yet.</p>
+  </div>
+</section>
