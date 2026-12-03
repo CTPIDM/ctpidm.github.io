@@ -59,3 +59,4 @@ Dance Music portal) — a separate thing. Do not conflate them.
 - CTPIDM: https://ctpidm.github.io/
 - CTPTGP: The Great Pyramid Project & Campus: https://ctp-tgp.github.io/
 - CTPENN: https://ctpenn.github.io/
+- Club CTP: https://club-ctp.github.io/
