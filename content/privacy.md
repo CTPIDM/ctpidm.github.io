@@ -32,4 +32,4 @@ This policy may be updated as the site and the Disclosure Meter develop. The dat
 
 ## Contact
 
-Questions about this policy: [media@ctp-energy.com](mailto:media@ctp-energy.com).
+Questions about this policy: [privacy@ctp-energy.com](mailto:privacy@ctp-energy.com).
