@@ -1,0 +1,10 @@
+# CTPIDM GitHub traffic history — one entry per week, appended by the weekly snapshot workflow.
+# GitHub only keeps 14 days of traffic; this file is the permanent record.
+- week: 2026-12-02
+  views_14d: 19
+  uniques_14d: 1
+  clones_14d: 515
+  cloners_14d: 199
+  stars_repo: 0
+  forks_repo: 0
+  stars_org: 1
