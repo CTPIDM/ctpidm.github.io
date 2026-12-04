@@ -7,6 +7,7 @@ draft: false
 ---
 
 <h2 class="sec">The truth, on the record</h2>
+<p class="small muted">Hearings &amp; sightings</p>
 <p>Disclosure is not a rumour. It is hearings under oath, Pentagon-released sensor footage, and sightings documented for decades. These are the records the movement stands on.</p>
 <h3 class="sub">Congressional hearings</h3>
 <div class="rec-grid">

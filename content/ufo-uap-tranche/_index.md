@@ -4,6 +4,7 @@ description: "The US government's PURSUE declassification tranches — eight rel
 draft: false
 ---
 
+<p class="small muted">PURSUE releases 1–8</p>
 Since May 2026 the United States government has been publishing its UFO files in batches. The programme is called PURSUE — the Presidential Unsealing and Reporting System for UAP Encounters. It is run by the Department of War with the Office of the Director of National Intelligence, and everything it releases lands at the official archive, [war.gov/ufo](https://war.gov/ufo). More tranches are promised on a rolling basis, as records are found and declassified.
 
 Eight tranches have appeared so far, the first on 8 May 2026 and the latest on 20 November 2026 — 521 files in total. The phenomena are the evidence.
