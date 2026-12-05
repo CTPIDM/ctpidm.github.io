@@ -63,6 +63,23 @@
   var prevBtn=document.getElementById('heroPrev');
   var nextBtn=document.getElementById('heroNext');
   if(!slides.length) return;
+  /* Mobile delivery: slides after the first carry data-src/data-srcset
+     (and the <picture> <source> carries data-srcset) and fetch nothing
+     until shown. Load a slide's real sources just before it is displayed,
+     so the phone downloads only the visible slide on load — and the
+     <picture> media query serves it the -800 file regardless of DPR. */
+  function loadSlide(slide){
+    var img=slide.querySelector('img');
+    if(!img || !img.hasAttribute('data-src')) return;
+    var pic=img.parentNode;
+    var source=pic ? pic.querySelector('source') : null;
+    if(source && source.hasAttribute('data-srcset')) source.setAttribute('srcset', source.getAttribute('data-srcset'));
+    img.setAttribute('srcset', img.getAttribute('data-srcset'));
+    img.setAttribute('src', img.getAttribute('data-src'));
+    img.removeAttribute('data-src');
+    img.removeAttribute('data-srcset');
+    if(source) source.removeAttribute('data-srcset');
+  }
   var heroIdx=0, timer=null;
   var reduceMotion=false;
   try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -70,6 +87,7 @@
     var prevSlide=slides[heroIdx];
     heroIdx=(idx+slides.length)%slides.length;
     var nextSlide=slides[heroIdx];
+    loadSlide(nextSlide);
     slides.forEach(function(s){
       var link=s.querySelector('a');
       if(s===nextSlide){
@@ -110,6 +128,7 @@
     var target=heroIdx;
     while(target===heroIdx && slides.length>1){ target=Math.floor(Math.random()*slides.length); }
     var img=slides[target].querySelector('img');
+    loadSlide(slides[target]);
     var done=false;
     function go(){ if(!done){ done=true; showHero(target,false); } }
     /* Dissolving into an image that has not decoded yet pops in mid-fade
@@ -172,19 +191,6 @@
   banner.addEventListener('focusin',stop);
   banner.addEventListener('focusout',start);
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
-  /* Warm the cache for every hero image in the background, a few hundred ms
-     apart, so a step never lands on a slide that is still loading. */
-  (function preloadHeroes(){
-    var i=0;
-    function step(){
-      if(i>=slides.length) return;
-      var img=slides[i].querySelector('img'); i++;
-      if(img){ var pre=new Image(); pre.src=img.getAttribute('src'); }
-      setTimeout(step,350);
-    }
-    if(window.requestIdleCallback){ requestIdleCallback(step,{timeout:3000}); }
-    else { setTimeout(step,1500); }
-  })();
   showHero(0,false);
   start();
 })();

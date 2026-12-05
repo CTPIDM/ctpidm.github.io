@@ -18,6 +18,21 @@
   var nextBtn=document.getElementById('adNext');
   if(!slides.length) return;
   var adIdx=0, timer=null, pos=0;
+  /* Mobile delivery: ad slides after the first (Grind Ridder stays eager)
+     carry data-src/data-srcset (+ <source data-srcset>) and fetch nothing
+     until shown. Load a slide's real sources just before it is displayed. */
+  function loadAd(slide){
+    var img=slide.querySelector('img');
+    if(!img || !img.hasAttribute('data-src')) return;
+    var pic=img.parentNode;
+    var source=pic ? pic.querySelector('source') : null;
+    if(source && source.hasAttribute('data-srcset')) source.setAttribute('srcset', source.getAttribute('data-srcset'));
+    img.setAttribute('srcset', img.getAttribute('data-srcset'));
+    img.setAttribute('src', img.getAttribute('data-src'));
+    img.removeAttribute('data-src');
+    img.removeAttribute('data-srcset');
+    if(source) source.removeAttribute('data-srcset');
+  }
   /* Play order: slide 0 (Grind Ridder) always first, the rest shuffled. */
   var order=[0];
   function shuffleTail(){
@@ -36,6 +51,7 @@
     var prevSlide=slides[adIdx];
     adIdx=(idx+slides.length)%slides.length;
     var nextSlide=slides[adIdx];
+    loadAd(nextSlide);
     slides.forEach(function(s){
       var link=s.querySelector('a');
       if(s===nextSlide){
@@ -70,6 +86,7 @@
   function nextAd(){
     var target=step(1);
     var img=slides[target].querySelector('img');
+    loadAd(slides[target]);
     var done=false;
     function go(){ if(!done){ done=true; showAd(target,false); } }
     /* Never dissolve into an image that has not decoded yet — wait for it,

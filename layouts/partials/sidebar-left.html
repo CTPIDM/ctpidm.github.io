@@ -1,7 +1,7 @@
 <div class="col col-left">
 <section class="block" aria-label="CTPIDM Organization">
             <div class="block-title">CTPIDM Organization</div>
-            <div class="block-body" style="line-height:0;"><a href="https://github.com/CTPIDM" target="_blank" rel="noopener" title="CTPIDM — visit the organization page"><img src="/assets/branding/ctpidm-org-avatar.jpg" srcset="/assets/branding/ctpidm-org-avatar-800.jpg 800w, /assets/branding/ctpidm-org-avatar.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="CTPIDM" width="460" height="460" style="display:block; width:100%; height:auto;" /></a></div>
+            <div class="block-body" style="line-height:0;"><a href="https://github.com/CTPIDM" target="_blank" rel="noopener" title="CTPIDM — visit the organization page"><picture><source media="(max-width: 800px)" srcset="/assets/branding/ctpidm-org-avatar-800.jpg" /><img src="/assets/branding/ctpidm-org-avatar.jpg" srcset="/assets/branding/ctpidm-org-avatar-800.jpg 800w, /assets/branding/ctpidm-org-avatar.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="CTPIDM" width="460" height="460" style="display:block; width:100%; height:auto;" /></picture></a></div>
           </section>
           <section class="block" aria-label="Main menu">
             <div class="block-title">Main Menu</div>
@@ -72,22 +72,22 @@
               </style>
                 <div class="sky-rot">
                   <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
-                    <img src="/assets/sponsored-ads/ctp-eos-sponsors-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. Become a corporate sponsor." width="154" height="638" />
+                    <img data-src="/assets/sponsored-ads/ctp-eos-sponsors-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. Become a corporate sponsor." width="154" height="638" />
                   </a>
                   <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
-                    <img src="/assets/sponsored-ads/ctp-eos-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain." width="154" height="638" />
+                    <img data-src="/assets/sponsored-ads/ctp-eos-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain." width="154" height="638" />
                   </a>
                   <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
-                    <img src="/assets/sponsored-ads/ctp-eos-sponsors-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
+                    <img data-src="/assets/sponsored-ads/ctp-eos-sponsors-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
                   </a>
                   <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
-                    <img src="/assets/sponsored-ads/ctp-eos-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain." width="154" height="638" />
+                    <img data-src="/assets/sponsored-ads/ctp-eos-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain." width="154" height="638" />
                   </a>
                   <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
-                    <img src="/assets/sponsored-ads/ctp-eos-sponsors-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
+                    <img data-src="/assets/sponsored-ads/ctp-eos-sponsors-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
                   </a>
                   <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
-                    <img src="/assets/sponsored-ads/ctp-eos-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain." width="154" height="638" />
+                    <img data-src="/assets/sponsored-ads/ctp-eos-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain." width="154" height="638" />
                   </a>
                   <a href="https://grind-ridder.printify.me/products" target="_blank" rel="noopener noreferrer" aria-label="Grind Ridder — Dark art on heavy tees">
                     <img src="/assets/sponsored-ads/grind-ridder-skyscraper-1.jpg" alt="Grind Ridder — Dark art on heavy tees" width="154" height="638" />
@@ -111,11 +111,14 @@
                 if(!rot) return;
                 var items=rot.querySelectorAll('a');
                 if(items.length<2) return;
+                function load(a){ var im=a.querySelector('img'); if(im && im.hasAttribute('data-src')){ im.setAttribute('src', im.getAttribute('data-src')); im.removeAttribute('data-src'); } }
                 var cur=Math.floor(Math.random()*items.length);
+                load(items[cur]);
                 items[cur].classList.add('on');
                 setInterval(function(){
                   var next;
                   do{ next=Math.floor(Math.random()*items.length); }while(next===cur);
+                  load(items[next]);
                   items[cur].classList.remove('on');
                   items[next].classList.add('on');
                   cur=next;
@@ -126,6 +129,6 @@
           </section>
           <section class="block" id="ctpverse-sites" aria-label="CTPVerse Sites">
             <div class="block-title">CTPVerse Sites</div>
-            <div class="block-body" style="line-height:0;"><a id="ctpverse-sites-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse — visit the live site"><img id="ctpverse-sites-img" src="/assets/sites/ctpverse-org-avatar.jpg" srcset="/assets/sites/ctpverse-org-avatar-800.jpg 800w, /assets/sites/ctpverse-org-avatar.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="CTPVerse" width="460" height="460" style="display:block; width:100%; height:auto;" /></a></div>
+            <div class="block-body" style="line-height:0;"><a id="ctpverse-sites-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse — visit the live site"><picture><source media="(max-width: 800px)" srcset="/assets/sites/ctpverse-org-avatar-800.jpg" /><img id="ctpverse-sites-img" src="/assets/sites/ctpverse-org-avatar.jpg" srcset="/assets/sites/ctpverse-org-avatar-800.jpg 800w, /assets/sites/ctpverse-org-avatar.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="CTPVerse" width="460" height="460" style="display:block; width:100%; height:auto;" /></picture></a></div>
           </section>
 </div>

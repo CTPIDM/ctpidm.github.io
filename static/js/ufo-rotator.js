@@ -78,12 +78,27 @@
     box.setAttribute('role', 'img');
     box.setAttribute('aria-label', 'UFO sighting photographs');
     pool.forEach(function (item, i) {
+      /* Mobile delivery: the <picture> media query serves the -800 file on
+         phones regardless of DPR. Slides after the first carry data-src and
+         fetch nothing until the rotator shows them. */
+      var mobile = item.src.replace(/\.jpg$/, '-800.jpg');
+      var pic = document.createElement('picture');
+      var source = document.createElement('source');
+      source.setAttribute('media', '(max-width: 800px)');
       var img = document.createElement('img');
-      img.src = item.src;
       img.alt = item.cap;
       img.loading = 'lazy';
-      if (i === 0) img.className = 'is-active';
-      box.appendChild(img);
+      if (i === 0) {
+        img.className = 'is-active';
+        source.setAttribute('srcset', mobile);
+        img.src = item.src;
+      } else {
+        source.setAttribute('data-srcset', mobile);
+        img.setAttribute('data-src', item.src);
+      }
+      pic.appendChild(source);
+      pic.appendChild(img);
+      box.appendChild(pic);
     });
     return box;
   }
@@ -103,6 +118,15 @@
     if (zeroPos > 0) { var t = order[0]; order[0] = 0; order[zeroPos] = t; }
     var pos = 0;
     var current = 0;
+    function loadUfoImg(img){
+      if(!img || !img.hasAttribute('data-src')) return;
+      var pic=img.parentNode;
+      var source=pic ? pic.querySelector('source') : null;
+      if(source && source.hasAttribute('data-srcset')){ source.setAttribute('srcset', source.getAttribute('data-srcset')); source.removeAttribute('data-srcset'); }
+      if(img.hasAttribute('data-srcset')){ img.setAttribute('srcset', img.getAttribute('data-srcset')); img.removeAttribute('data-srcset'); }
+      img.setAttribute('src', img.getAttribute('data-src'));
+      img.removeAttribute('data-src');
+    }
     setInterval(function () {
       pos = (pos + 1) % order.length;
       if (pos === 0) {
@@ -112,6 +136,7 @@
         }
       }
       var next = order[pos];
+      loadUfoImg(imgs[next]);
       imgs[current].classList.remove('is-active');
       imgs[next].classList.add('is-active');
       current = next;

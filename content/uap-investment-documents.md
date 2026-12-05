@@ -9,8 +9,8 @@ draft: false
 
 <h2 class="sec">CTP IS the UFO and UAP Investment Technologies Market</h2>
 <div class="ufo-rotator" role="img" aria-label="CTP craft">
-  <img src="/assets/hero/ctp-triangular-craft.jpg" srcset="/assets/hero/ctp-triangular-craft-800.jpg 800w, /assets/hero/ctp-triangular-craft.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="Triangular craft — CTP Space Systems" class="is-active" />
-  <img src="/assets/hero/ctp-lenticular-craft.jpg" srcset="/assets/hero/ctp-lenticular-craft-800.jpg 800w, /assets/hero/ctp-lenticular-craft.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="Lenticular craft — CTP Space Systems" />
+  <picture><source media="(max-width: 800px)" srcset="/assets/hero/ctp-triangular-craft-800.jpg" /><img src="/assets/hero/ctp-triangular-craft.jpg" srcset="/assets/hero/ctp-triangular-craft-800.jpg 800w, /assets/hero/ctp-triangular-craft.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="Triangular craft — CTP Space Systems" class="is-active" /></picture>
+  <picture><source media="(max-width: 800px)" data-srcset="/assets/hero/ctp-lenticular-craft-800.jpg" /><img data-src="/assets/hero/ctp-lenticular-craft.jpg" data-srcset="/assets/hero/ctp-lenticular-craft-800.jpg 800w, /assets/hero/ctp-lenticular-craft.jpg 1024w" sizes="(max-width: 800px) 100vw, 1024px" alt="Lenticular craft — CTP Space Systems" /></picture>
 </div>
 <p>A UFO and UAP investment market can exist — but it can only be CTP&rsquo;s. No one else holds the sciences that make such a market real. The technologies and sciences behind UFO and UAP disclosure — the ontological model, the CTP framework, the physics of what these craft are and how they work — are CTP&rsquo;s.</p>
 <p>Every other attempt to value or invest in this field is built on terrestrial physics alone. Terrestrial physics cannot price what it cannot explain. CTP is the only science that can — and that is why the market, when it exists, belongs to CTP.</p>
