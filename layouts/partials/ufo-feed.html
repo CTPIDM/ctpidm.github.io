@@ -4,7 +4,12 @@
 <p>Headlines from UFO and UAP news sources, updated twice daily. These are external reports, not CTP articles.</p>
 <ul style="margin:0; padding-left:17px">
 {{ range $feed }}
-  <li><a href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a> — {{ .source }}{{ with .date }}, {{ (time .).Format "2 January 2006" }}{{ end }}</li>
+  {{ $it := . }}
+  <li style="overflow:hidden; margin-bottom:8px">
+  {{ with $it.image }}<img src="{{ . }}" alt="" loading="lazy" style="float:left; width:120px; margin:2px 12px 8px 0">{{ end }}
+  <a href="{{ $it.link }}" target="_blank" rel="noopener">{{ $it.title }}</a> — {{ $it.source }}{{ with $it.date }}, {{ (time .).Format "2 January 2006" }}{{ end }}
+  {{ with $it.image_credit }}<br><span style="font-size:0.85em">Image: {{ $it.image_credit }}{{ with $it.image_license }} — {{ . }}{{ end }}{{ with $it.image_source_url }}, via <a href="{{ . }}" target="_blank" rel="noopener">{{ $it.image_source_label }}</a>{{ end }}</span>{{ end }}
+  </li>
 {{ end }}
 </ul>
 {{ end }}

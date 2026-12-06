@@ -9,6 +9,16 @@ extracts title / link / excerpt / date per item, dedupes by link AND by
 near-duplicate title, and writes data/ufo-feed.json for Hugo to render
 into the "UFO & UAP — from the wider web" section under Our Articles.
 
+Images: each item also gets an automatic thumbnail at aggregate time —
+Wikimedia Commons public-domain / CC0 only (never the source feed's own
+images; every feed here is a commercial excerpt+link source), NASA
+own-images as fallback. Images are downscaled and stored in this repo
+under static/assets/ufo-feed/, referenced by site-relative URL. No
+match -> the item renders exactly as before, text-only. Best-effort:
+an image failure never fails the aggregate run. See the "Automatic
+images" section below, and ufo-feed-workflow-step.md for the workflow
+steps the run needs (Pillow install; commit-step git-add extension).
+
 Republication rule: every feed here is EXCERPT + LINK (per the Magazine's
 clearance list, 2026-11-19) — title + the short excerpt the RSS feed
 supplies, HARD ceiling 200 words, + prominent link back to the original
@@ -27,12 +37,16 @@ or no feed at all succeeded.
 import argparse
 import concurrent.futures
 import gzip
+import hashlib
 import html
+import io
 import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -483,6 +497,606 @@ def process_feed(feed: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Automatic images — Wikimedia Commons public-domain / CC0 only
+# ---------------------------------------------------------------------------
+# Ported from the CTP Magazine picker (ctp-magazine-hugo/tools/
+# fetch-images.py), self-contained here because this script runs in the
+# CTPIDM / Space Systems repos and cannot import the Magazine repo.
+#
+# LICENCE RULE (absolute): NEVER use the source feed's own images — every
+# feed here is a commercial excerpt+link source. Only a Commons file
+# whose licence is Public domain or CC0, or a NASA own-image (public
+# domain, NASA centres only, no third-party credit), is ever attached.
+# No AI images, no hotlinks to publishers. Images are downloaded,
+# downscaled (max 600 px wide — they render as 120 px thumbnails),
+# stored in THIS repo under static/assets/ufo-feed/, and referenced by
+# site-relative URL. No match -> the item renders exactly as before,
+# text-only (correct fallback).
+#
+# Relevance gate (same as the Magazine picker): a Commons result only
+# counts if its file TITLE shares (stemmed) words with the search
+# query — at least 2 for a 3+ word query, all words for a 1-2 word
+# query. Known weakness, carried over unchanged: the stem-match can
+# still attach a loosely relevant image (the Magazine hook once put an
+# Army "BRIGHT STAR 25" photo on a Geminid meteor-shower article).
+# No image beats a wrong image, so when in doubt the gate rejects.
+#
+# Persistence: data/ufo-image-log.json maps item slug -> outcome, so a
+# run never re-searches an item it already decided. The log must be
+# committed by the workflow (see ufo-feed-workflow-step.md) or each run
+# starts fresh (bounded by IMAGE_CAP, so the cost stays small).
+#
+# Pillow is imported lazily inside download_and_store: if it is missing
+# (the workflow has no pip step yet), image attach fails soft and the
+# feed still aggregates imageless. Nothing in this section may ever
+# fail the aggregate run.
+
+IMAGE_CAP = 10               # image attempts per run; the feed turns
+                             # over slowly, the next 12h run catches up
+IMAGE_DIR = BASE / "static" / "assets" / "ufo-feed"
+IMAGE_LOG_JSON = BASE / "data" / "ufo-image-log.json"
+IMAGE_MAX_WIDTH = 600        # thumbnails render at 120 px; 600 is plenty
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+NASA_API = "https://images-api.nasa.gov/search"
+IMAGE_UA = {
+    "User-Agent": "CTPUFOFeedAggregator/1.0 (public-domain image "
+                  "fetcher; contact info@ctp-energy.com)",
+}
+ACCEPTED_LICENSES = {"public domain", "cc0"}
+MAX_ORIGINAL_BYTES = 12_000_000
+MAX_PIXELS = 60_000_000
+
+STOPWORDS = {
+    "a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with",
+    "by", "at", "from", "is", "are", "was", "were", "be", "been", "it",
+    "its", "this", "that", "these", "those", "as", "but", "not", "no",
+    "new", "more", "how", "why", "what", "when", "could", "would", "can",
+    "may", "might", "than", "then", "after", "before", "over", "under",
+    "into", "about", "between", "says", "say", "said", "report", "study",
+    "finds", "found", "shows", "show", "reveals", "first", "next", "just",
+    "also", "here", "there", "their", "his", "her", "our", "your", "one",
+    "two", "three", "per", "via", "using", "used", "use", "among",
+    "el", "la", "los", "las", "de", "del", "en", "un", "una", "et", "le",
+    "der", "die", "das",
+    # Generic headline words — never the subject of a picture. They must not
+    # drive queries or count as title overlap, or a "scientists discover"
+    # query picks a supernova photo for a Mars article and a "making"
+    # query picks a decision-model diagram for an El Niño article.
+    "scientists", "scientist", "discover", "discovers", "discovered",
+    "discovery", "studies", "research", "researchers", "researcher",
+    "reveal", "find", "reports", "making", "makes", "made", "comes",
+    "coming", "goes", "going", "takes", "taking", "gets", "getting",
+    "gives", "giving", "puts", "putting", "situation", "worse", "bad",
+    "unprecedented", "danger", "awaiting", "soon", "tonight", "today",
+    "tomorrow", "ahead", "around", "between", "within", "without",
+    "across", "through", "during", "update", "news", "watch", "peak",
+    "eyes", "great", "calendar", "see", "sees", "seen", "look", "looks",
+    "looking", "way", "ways", "thing", "things", "part", "parts",
+    "year", "years", "month", "months", "week", "weeks", "day", "days",
+    "time", "times", "world",
+    # Contraction fragments and auxiliaries that leak through tokenising
+    # ("Here's" -> "heres", "will" is not a subject word).
+    "will", "shall", "heres", "theres", "whats", "thats", "dont", "cant",
+    "wont", "isnt", "arent", "doesnt", "didnt", "couldnt", "shouldnt",
+    "wouldnt", "aint", "lets", "hows", "whens", "wheres", "whys",
+    # Adjectives and filler that are never a picture's subject.
+    "fast", "powerful", "strong", "massive", "huge", "giant", "tiny",
+    "little", "big", "small", "best", "top", "worst", "key", "main",
+    "prime", "super", "ultra", "mega", "major", "extreme",
+    "meet", "meets", "met", "miss", "mr", "mrs", "ms", "dr", "st",
+    "ive", "youre", "theyre", "weve",
+}
+
+NASA_CENTERS = {"JPL", "GSFC", "JSC", "KSC", "MSFC", "ARC", "GRC", "LaRC",
+                "HQ", "AFRC", "SSC", "NACA"}
+THIRD_PARTY_MARKERS = ("getty", "reuters", "associated press", "ap photo",
+                       "shutterstock", "alamy", "spacex", "esa",
+                       "european space agency", "roscosmos", "cnes",
+                       "jaxa", "blue origin", "boeing", "lockheed")
+# A picture of a machine NAMED after the subject is not a picture of the
+# subject (a Gloster Meteor jet for a meteor-shower article). Exclude
+# vehicle-titled results unless the query itself is about a vehicle.
+VEHICLE_WORDS = {"aircraft", "airplane", "plane", "jet", "fighter", "bomber",
+                 "gloster", "helicopter", "car", "truck", "ship", "boat",
+                 "tank", "train", "airliner", "warplane", "express",
+                 "station", "railway", "railroad", "locomotive", "depot",
+                 "transit", "subway", "metro", "bus", "tram", "ferry",
+                 "yacht", "sailboat", "motorboat", "automobile"}
+
+
+def stem(w):
+    """Light stem so 'geminids' matches 'geminid', 'showers' -> 'shower'."""
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]
+    return w
+
+
+def slugify(title, link):
+    """Stable item slug: title words + short hash of the article URL."""
+    base = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    base = re.sub(r"-+", "-", base)[:60].strip("-")
+    if not base:
+        base = "story"
+    h = hashlib.md5(link.encode("utf-8")).hexdigest()[:8]
+    return f"{base}-{h}"
+
+
+def content_words(text):
+    # Strip accents so "El Niño" -> "nino", "café" -> "cafe".
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    words = re.findall(r"[a-z0-9][a-z0-9']*", text.lower())
+    out = []
+    for w in words:
+        w = w.strip("'")
+        if len(w) < 3 or w in STOPWORDS or w.isdigit():
+            continue
+        out.append(w)
+    return out
+
+
+def derive_queries(title):
+    """Ordered search phrases from a title: core phrase first, then shorter.
+
+    Longest first, then adjacent pairs, then single distinctive words.
+    No image is better than a wrong one, so the picker (pick_commons)
+    only accepts a result whose file title actually shares words with
+    the query — junk first-results get rejected and the next query is tried.
+    """
+    words = content_words(title)
+    # Dedupe, preserving order ("Full Moon ... Full Moon" -> one pair).
+    words = list(dict.fromkeys(words))
+    candidates = []
+    if not words:
+        return candidates
+
+    def add(phrase):
+        phrase = " ".join(phrase)
+        if phrase and phrase not in candidates:
+            candidates.append(phrase)
+
+    add(words[:4])
+    add(words[:3])
+    add(words[:2])
+    add(words[-2:])
+    # Per-segment phrases (headlines often put the subject before a colon).
+    for seg in re.split(r"[:\u2014\u2013]", title):
+        seg_words = content_words(seg)
+        if len(seg_words) >= 2:
+            add(seg_words[:3])
+            add(seg_words[:2])
+    # Adjacent pairs (last resort). Single-word queries are NOT used
+    # here — a lone word matches any file with that word in its title,
+    # which is how a "strange" query picks a portrait of Senator Luther
+    # Strange for a UFO story, or a "question" query picks a census form.
+    # No image beats a wrong image.
+    for i in range(len(words) - 1):
+        add(words[i:i + 2])
+    return candidates[:12]
+
+
+def strip_source_suffix(title):
+    """Drop a trailing " - Daily Mail" / " | AOL.com" source tag from a
+    headline before deriving queries: aggregator titles carry the
+    outlet name, and without this the outlet's name becomes a query
+    phrase ("daily mail" once picked an anti-racism protest photo for a
+    UFO story). Same tail rule the aggregator uses for dedupe."""
+    for sep in (" | ", " - ", " \u2014 ", " \u2013 "):
+        idx = title.rfind(sep)
+        if idx > 0 and len(title[idx + len(sep):].split()) <= 5:
+            return title[:idx]
+    return title
+
+
+# A thumbnail for this feed must be justifiable as UFO-related. A
+# result passes only if the words it shares with the query include a
+# UFO-domain word, or two words that sit next to each other in the
+# file's title (a real phrase, not two coincidental words — "ask" +
+# "six" once picked a Brennabor limousine for a UFO-reports story,
+# "wants" + "answers" a fly-spray advert). Person portraits pass the
+# phrase test ("Eric Burlison" in both headline and file title).
+UFO_DOMAIN = {"ufo", "uap", "alien", "extraterrestrial", "saucer",
+              "disc", "sighting", "sightings", "unidentified",
+              "spacecraft", "abduction", "encounter", "phenomenon",
+              "phenomena", "disclosure", "orb", "orbs"}
+
+
+# Generic institutional words: a two-word phrase made ONLY of these
+# ("reporting system", "government release") collides across domains —
+# a medical cytology reporting system, an Indonesian government letter
+# — so a phrase match needs at least one non-generic word in the pair.
+# Domain-anchored matches are unaffected ("ufo files" still passes on
+# "ufo"; "uap data" on "uap").
+GENERIC_PAIR_WORDS = {"system", "systems", "report", "reports", "release",
+    "releases", "government", "department", "committee", "hearing",
+    "investigation", "investigations", "meeting", "announcement",
+    "statement", "letter", "document", "documents", "file", "files",
+    "data", "study", "studies", "program", "office", "agency",
+    "administration", "council", "panel", "group", "briefing", "record",
+    "records", "paper", "papers", "memo", "policy", "plan", "project",
+    "operation", "mission", "center", "centre", "facility", "team",
+    "unit", "review", "update", "question", "questions", "answer",
+    "answers", "claim", "claims"}
+
+
+def _ufo_relevant(overlap_words, title_list):
+    """True if the overlap is UFO-anchored: a domain word, or an
+    adjacent pair in the file title with at least one non-generic word."""
+    if overlap_words & UFO_DOMAIN:
+        return True
+    stems = [stem(w) for w in title_list]
+    for i in range(len(stems) - 1):
+        if stems[i] in overlap_words and stems[i + 1] in overlap_words:
+            if stems[i] not in GENERIC_PAIR_WORDS or \
+                    stems[i + 1] not in GENERIC_PAIR_WORDS:
+                return True
+    return False
+
+
+def _image_get_json(url):
+    req = urllib.request.Request(url, headers=IMAGE_UA)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
+def commons_search(query):
+    params = {
+        "action": "query", "format": "json",
+        "generator": "search", "gsrsearch": query,
+        "gsrnamespace": 6, "gsrlimit": 12,
+        "prop": "imageinfo",
+        "iiprop": "url|extmetadata|size|mime",
+        "iiurlwidth": IMAGE_MAX_WIDTH,
+    }
+    url = COMMONS_API + "?" + urllib.parse.urlencode(params)
+    data = _image_get_json(url)
+    pages = (data.get("query") or {}).get("pages") or {}
+    results = []
+    for p in pages.values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        em = ii.get("extmetadata") or {}
+        lic = (em.get("LicenseShortName") or {}).get("value", "").strip()
+        mime = ii.get("mime", "")
+        results.append({
+            "source": "commons",
+            "title": p.get("title", ""),
+            "page_url": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(
+                p.get("title", "").replace(" ", "_")),
+            "url": ii.get("url", ""),
+            "thumburl": ii.get("thumburl", ""),
+            "width": ii.get("width", 0),
+            "height": ii.get("height", 0),
+            "size": ii.get("size", 0),
+            "mime": mime,
+            "license": lic,
+            "artist": re.sub(r"<[^>]+>", "", (em.get("Artist") or {}).get("value", "")).strip(),
+        })
+    return results
+
+
+def is_public_domain(lic):
+    return lic.lower().strip() in ACCEPTED_LICENSES or \
+        lic.lower().strip().startswith("public domain")
+
+
+def pick_commons(query):
+    """Best Public-domain/CC0 jpeg/png for this query, or None.
+
+    Relevance gate: the file's TITLE must share (stemmed) words with the
+    query — at least 2 for a 3+ word query, at least 1 for a shorter one
+    (generic headline words are stopwords, so any overlap word is a
+    subject word). Commons full-text search ranks loosely, and the first
+    public-domain hit is often unrelated (a tiger for a meteor-shower
+    query, a supercomputer for a Mars query, a jet aircraft named
+    "Meteor" for a meteor query). No image beats a wrong image, so a
+    query with no title-matching result returns None and the caller
+    tries the next, shorter query.
+    """
+    qwords = set(stem(w) for w in content_words(query))
+    if not qwords:
+        return None
+    # Short queries must match every word (a 2-word query matching only
+    # one word is how a "meteor shower" search returns a jet or a
+    # "personality meets" search returns a politician). Longer queries
+    # need any 2 subject words.
+    need = len(qwords) if len(qwords) <= 2 else 2
+    query_is_vehicle = bool(qwords & VEHICLE_WORDS)
+    best = None
+    best_score = None
+    for r in commons_search(query):
+        if not is_public_domain(r["license"]):
+            continue
+        if r["mime"] not in ("image/jpeg", "image/png"):
+            continue
+        if r["width"] < 400:
+            continue
+        if not r["url"]:
+            continue
+        if r["width"] * max(r["height"], 1) > MAX_PIXELS:
+            continue
+        title_list = content_words(r["title"].replace("File:", ""))
+        title_words = set(stem(w) for w in title_list)
+        if not query_is_vehicle and title_words & VEHICLE_WORDS:
+            continue
+        overlap_words = qwords & title_words
+        if len(overlap_words) < need:
+            continue
+        if not _ufo_relevant(overlap_words, title_list):
+            continue
+        # Highest overlap wins; widest breaks ties; largest file (least
+        # compressed) breaks the rest — deterministic, no coin flips.
+        score = (len(overlap_words), r["width"], r.get("size", 0))
+        if best is None or score > best_score:
+            best, best_score = r, score
+    return best
+
+def nasa_search(query):
+    params = {"q": query, "media_type": "image", "page_size": 5}
+    url = NASA_API + "?" + urllib.parse.urlencode(params)
+    data = _image_get_json(url)
+    items = ((data.get("collection") or {}).get("items") or [])
+    results = []
+    for it in items:
+        d = (it.get("data") or [{}])[0]
+        links = it.get("links") or []
+        href = links[0].get("href", "") if links else ""
+        if not href:
+            continue
+        text = " ".join(str(d.get(k, "")) for k in
+                        ("title", "description", "photographer", "center"))
+        low = text.lower()
+        if any(m in low for m in THIRD_PARTY_MARKERS):
+            continue
+        center = d.get("center", "")
+        if center and center not in NASA_CENTERS:
+            continue
+        results.append({
+            "source": "nasa",
+            "title": d.get("title", ""),
+            "page_url": "https://images.nasa.gov/details/" + (d.get("nasa_id", "") or ""),
+            "url": href,
+            "width": 0, "height": 0,
+            "license": "Public domain",
+            "artist": (d.get("photographer") or d.get("center") or "NASA").strip(),
+        })
+    return results
+
+
+def clean_filename(commons_title):
+    name = commons_title.replace("File:", "")
+    name = re.sub(r"[^A-Za-z0-9._-]+", "-", name).strip("-")
+    name = re.sub(r"-+", "-", name)
+    name = re.sub(r"\.(jpeg|png|jpg)$", "", name, flags=re.I)
+    return (name[:80] or "image") + ".jpg"
+
+
+def credit_parts(result):
+    """Structured credit: source name, licence, link to the file page.
+
+    The template renders these visibly under the thumbnail as:
+        Image: <credit> — <license>, via <a href="<source_url>"><source_label></a>
+    """
+    if result["source"] == "nasa":
+        who = result.get("artist", "").strip() or "NASA"
+        return {"credit": who, "license": "Public domain",
+                "source_url": result["page_url"],
+                "source_label": "NASA Image Library"}
+    artist = result.get("artist", "").strip()
+    return {"credit": artist or "Wikimedia Commons contributor",
+            "license": result["license"],
+            "source_url": result["page_url"],
+            "source_label": "Wikimedia Commons"}
+
+
+def download_and_store(url, slug, filename, thumburl=""):
+    """Download, downscale to max IMAGE_MAX_WIDTH px wide, save as JPEG
+    in this repo under static/assets/ufo-feed/<slug>/.
+
+    Pillow is imported lazily: if it is missing (workflow has no pip
+    step yet), this raises and the caller treats the item as imageless
+    — the aggregate run itself is never affected. Big originals (over
+    ~12 MB) are fetched as Wikimedia's thumbnail instead — same image,
+    far smaller. Retries once on a truncated download.
+    """
+    try:
+        from PIL import Image
+    except Exception as exc:
+        raise RuntimeError(f"Pillow not available: {exc}")
+    raw = None
+    last_err = None
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers=IMAGE_UA, method="GET")
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                size = resp.headers.get("Content-Length")
+                if size and int(size) > MAX_ORIGINAL_BYTES and thumburl:
+                    raise ValueError("original too large; use thumbnail")
+                raw = resp.read()
+            break
+        except Exception as e:
+            last_err = e
+            if thumburl and "too large" in str(e):
+                url, thumburl = thumburl, ""
+                continue
+            time.sleep(1)
+    if raw is None:
+        raise RuntimeError(f"download failed after retries: {last_err}")
+    with Image.open(io.BytesIO(raw)) as im:
+        if im.mode in ("RGBA", "LA", "P"):
+            bg = Image.new("RGB", im.size, (255, 255, 255))
+            if im.mode == "P":
+                im = im.convert("RGBA")
+            bg.paste(im, mask=im.split()[-1] if im.mode in ("RGBA", "LA") else None)
+            im = bg
+        elif im.mode != "RGB":
+            im = im.convert("RGB")
+        if im.width > IMAGE_MAX_WIDTH:
+            im = im.resize((IMAGE_MAX_WIDTH,
+                            int(im.height * IMAGE_MAX_WIDTH / im.width)),
+                           Image.LANCZOS)
+        dest_dir = IMAGE_DIR / slug
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / filename
+        im.save(dest, "JPEG", quality=85, optimize=True)
+        width, height = im.size
+    return dest, width, height, dest.stat().st_size
+
+
+def find_image_for_article(title, link, slug, dry_run=False):
+    """Search -> download -> store. Returns log entry dict.
+
+    NASA fallback is ON for this feed: UFO/UAP stories are sky/space
+    stories, and NASA own-images are public domain. Same title gate as
+    Commons — the NASA item's title must share a word with the query.
+    """
+    queries = derive_queries(strip_source_suffix(title))
+    tried = []
+    result = None
+    used_query = None
+    for q in queries:
+        tried.append(q)
+        try:
+            result = pick_commons(q)
+        except Exception as e:
+            print(f"  Commons query {q!r} failed: {e}")
+            result = None
+        if result:
+            used_query = q
+            break
+        time.sleep(0.6)
+    if not result:
+        for q in queries[:2]:
+            tried.append("nasa:" + q)
+            try:
+                nasa = nasa_search(q)
+            except Exception as e:
+                print(f"  NASA query {q!r} failed: {e}")
+                nasa = []
+            qwords = set(content_words(q))
+            nasa = [n for n in nasa
+                    if qwords & set(content_words(n["title"]))]
+            if nasa:
+                result = nasa[0]
+                used_query = "nasa:" + q
+                break
+            time.sleep(0.6)
+    if not result:
+        return {"slug": slug, "title": title, "status": "no_match",
+                "queries_tried": tried,
+                "date_checked": time.strftime("%Y-%m-%d")}
+    filename = clean_filename(result["title"]) if result["source"] == "commons" \
+        else re.sub(r"[^A-Za-z0-9._-]+", "-", result["title"].lower())[:60].strip("-") + ".jpg"
+    rel = f"{slug}/{filename}"
+    parts = credit_parts(result)
+    entry = {
+        "slug": slug, "title": title, "status": "ok",
+        "source": result["source"], "query": used_query,
+        "file": rel, "image_url": "/assets/ufo-feed/" + rel,
+        "license": result["license"],
+        "credit": (f"Image: {parts['credit']} — {parts['license']}, "
+                   f"via {parts['source_label']}"),
+        "credit_parts": parts,
+        "date_checked": time.strftime("%Y-%m-%d"),
+    }
+    if dry_run:
+        entry["dry_run"] = True
+        entry["candidate_url"] = result["url"]
+        return entry
+    try:
+        dest, w, h, nbytes = download_and_store(
+            result["url"], slug, filename,
+            thumburl=result.get("thumburl", ""))
+    except Exception as e:
+        print(f"  download failed ({e}); leaving item imageless")
+        return {"slug": slug, "title": title, "status": "download_failed",
+                "queries_tried": tried, "query": used_query,
+                "candidate_url": result["url"],
+                "date_checked": time.strftime("%Y-%m-%d")}
+    entry.update({"width": w, "height": h, "bytes": nbytes,
+                  "local_path": str(dest)})
+    return entry
+
+
+def load_image_log():
+    try:
+        if IMAGE_LOG_JSON.exists():
+            return json.loads(IMAGE_LOG_JSON.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return {}
+
+
+def save_image_log(log):
+    try:
+        IMAGE_LOG_JSON.parent.mkdir(parents=True, exist_ok=True)
+        IMAGE_LOG_JSON.write_text(
+            json.dumps(log, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8")
+    except Exception as exc:
+        print(f"  image log not saved: {exc}")
+
+
+def attach_images(articles):
+    """Attach a Commons public-domain/CC0 image to each item that has
+    none. Best-effort: any failure is recorded, never raised. Items the
+    log already decided (ok with the file present, or no_match /
+    download_failed) are not re-searched; new items are attempted until
+    IMAGE_CAP, the rest wait for the next 12h run."""
+    stats = {"attached": 0, "reused": 0, "no_match": 0, "failed": 0,
+             "skipped_by_cap": 0, "skipped_known": 0}
+    log = load_image_log()
+    attempts = 0
+    dirty = False
+    for a in articles:
+        slug = slugify(a["title"], a["link"])
+        prev = log.get(slug)
+        if prev and prev.get("status") == "ok":
+            rel = prev.get("file", "")
+            if rel and (IMAGE_DIR / rel).exists():
+                a["image"] = "/assets/ufo-feed/" + rel
+                cp = prev.get("credit_parts") or {}
+                a["image_credit"] = cp.get("credit", "")
+                a["image_license"] = cp.get("license", "")
+                a["image_source_url"] = cp.get("source_url", "")
+                a["image_source_label"] = cp.get("source_label", "")
+                stats["reused"] += 1
+                continue
+            # File gone (e.g. workflow not committing images yet) —
+            # search again below.
+        elif prev and prev.get("status") in ("no_match", "download_failed"):
+            stats["skipped_known"] += 1
+            continue
+        if attempts >= IMAGE_CAP:
+            stats["skipped_by_cap"] += 1
+            continue
+        attempts += 1
+        try:
+            entry = find_image_for_article(a["title"], a["link"], slug)
+        except Exception as exc:  # noqa: BLE001 - never fail the run
+            print(f"  [{slug}] image search error: {exc}")
+            stats["failed"] += 1
+            continue
+        log[slug] = entry
+        dirty = True
+        if entry["status"] == "ok":
+            a["image"] = entry["image_url"]
+            cp = entry["credit_parts"]
+            a["image_credit"] = cp["credit"]
+            a["image_license"] = cp["license"]
+            a["image_source_url"] = cp["source_url"]
+            a["image_source_label"] = cp["source_label"]
+            stats["attached"] += 1
+            print(f"  [{slug}] image: {entry['source']} | "
+                  f"{entry['license']} | {entry['file']}")
+        elif entry["status"] == "no_match":
+            stats["no_match"] += 1
+        else:
+            stats["failed"] += 1
+    if dirty:
+        save_image_log(log)
+    return stats
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -490,6 +1104,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="UFO / UAP RSS aggregator")
     ap.add_argument("--feeds", default=str(FEEDS_JSON))
     ap.add_argument("--out", default=str(OUT_JSON))
+    ap.add_argument("--no-images", action="store_true",
+                    help="skip the automatic image step")
     args = ap.parse_args()
 
     try:
@@ -580,6 +1196,20 @@ def main() -> int:
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    # Automatic images: Commons public-domain / CC0 match per item, best
+    # effort, capped per run. Never the source feed's own images (those
+    # are commercial excerpt+link sources). Never fails the run.
+    if not args.no_images:
+        try:
+            img = attach_images(articles)
+        except Exception as exc:  # noqa: BLE001 - images are best-effort
+            print(f"Image attach failed (feed continues imageless): {exc}")
+            img = {"attached": 0, "reused": 0, "no_match": 0, "failed": 0,
+                   "skipped_by_cap": 0, "skipped_known": 0}
+        print(f"Images: attached {img['attached']}, reused {img['reused']}, "
+              f"no match {img['no_match']}, failed {img['failed']}, "
+              f"skipped by cap {img['skipped_by_cap']}, "
+              f"skipped (known) {img['skipped_known']}")
     out_path.write_text(
         json.dumps(articles, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
