@@ -55,7 +55,14 @@
     'Wireframe CE entity in profile holding a glowing orb with a small figure inside, above the clouds',
     'UFOs over the White House',
     'Silver disc UFO over snow-capped mountains',
-    'CTP craft CEMAS arrays'
+    'CTP craft CEMAS arrays',
+    'Red disc near St. George — Cosmo Special, 1974',
+    'Flying saucer visiting a temple — Cosmo Special, 1974',
+    'UFO light trails — Cosmo Special, 1974',
+    'Writing lights — Cosmo Special, 1974',
+    'Disc over a cliff — Cosmo Special, 1974',
+    'Flying saucer over Oregon — Cosmo Special, 1974',
+    'Reticle sighting — Cosmo Special, 1974'
   ];
   var slides=[].slice.call(banner.querySelectorAll('.hero-slide'));
   var captionEl=document.getElementById('heroCaption');
