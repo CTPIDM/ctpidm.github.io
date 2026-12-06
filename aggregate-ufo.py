@@ -513,13 +513,30 @@ def process_feed(feed: dict) -> dict:
 # site-relative URL. No match -> the item renders exactly as before,
 # text-only (correct fallback).
 #
-# Relevance gate (same as the Magazine picker): a Commons result only
-# counts if its file TITLE shares (stemmed) words with the search
-# query — at least 2 for a 3+ word query, all words for a 1-2 word
-# query. Known weakness, carried over unchanged: the stem-match can
-# still attach a loosely relevant image (the Magazine hook once put an
-# Army "BRIGHT STAR 25" photo on a Geminid meteor-shower article).
-# No image beats a wrong image, so when in doubt the gate rejects.
+# Relevance gate (ported from the Magazine picker, Dec 6, 2026):
+# a Commons result only counts if its file TITLE shares (stemmed)
+# words with the search query — at least 2 for a 3+ word query, all
+# words for a 1-2 word query — AND the candidate then passes
+# relevance_score() against the ARTICLE title + topic: at least one
+# shared distinctive word (length >= 4, or ufo/uap/sun/esa) or one
+# shared two-word phrase. A single shared generic token is never
+# enough (the Magazine hook once put an Army "BRIGHT STAR 25" photo
+# on a Geminid meteor-shower article on the word "display"). A failed
+# candidate tries the next one (max MAX_RELEVANCE_TRIES); if none
+# passes the item stays a text-only card. No image beats a wrong
+# image, so when in doubt the gate rejects.
+#
+# Same-name guard: a phrase-only match (the relevance pass rests
+# entirely on one adjacent two-word phrase) on a file the metadata
+# marks as a historical document/record is a collision risk — a
+# different Richard Beckwith's Civil War militia record once
+# attached to a Tranche 8 story by the modern Richard Beckwith,
+# and a "military record" file once matched a drone story on those
+# two words alone. Such a candidate is rejected. A portrait of the
+# named person carries no such markers and still passes. A
+# same-named portrait of a different person would still pass — that
+# is the limit of deterministic text scoring, and the gate fails
+# toward no image, never toward a wrong one.
 #
 # Persistence: data/ufo-image-log.json maps item slug -> outcome, so a
 # run never re-searches an item it already decided. The log must be
@@ -632,6 +649,180 @@ def content_words(text):
             continue
         out.append(w)
     return out
+
+
+# Relevance gate (Dec 6, 2026 — ported verbatim from the Magazine's
+# tools/fetch-images.py; self-contained here, this script cannot
+# import the Magazine repo). Words that turn up in almost any image
+# title, description or category and say nothing about the subject.
+# A match on one of these alone is NEVER relevance. Compared stemmed
+# (see _GENERIC_STEMS), so both "display" and "displays" are covered.
+RELEVANCE_GENERIC_WORDS = STOPWORDS | {
+    "star", "stars", "photo", "photos", "photograph", "photographs",
+    "photography", "picture", "pictures", "image", "images",
+    "display", "displays", "displayed", "bright", "brightness",
+    "view", "views", "viewed", "day", "days", "show", "shows", "shown",
+    "shot", "shots", "scene", "scenes", "sky", "night", "light",
+    "lights", "lighting", "dark", "black", "white", "blue", "red",
+    "green", "yellow", "orange", "purple", "pink", "brown", "gray",
+    "grey", "color", "colour", "colors", "colours", "full", "close",
+    "closeup", "detail", "details", "taken", "general",
+    "illustration", "illustrations", "diagram", "diagrams",
+    "map", "maps", "chart", "charts", "graph", "graphs",
+    "file", "files", "uploaded", "upload", "created", "creator",
+    "original", "version", "versions", "derivative", "featured",
+    "public", "domain", "copyright", "license", "licensed",
+    "space", "science", "nasa",
+    "work", "works", "campaign", "competition", "self", "published",
+    "category", "categories", "aerial", "future",
+}
+# Short words that are distinctive anyway: "ufo" is the feed's core
+# topic word and is only 3 letters, so the length>=4 rule below would
+# wrongly drop it. These count as distinctive despite their length.
+RELEVANCE_SHORT_DISTINCTIVE = {"ufo", "uap", "sun", "esa"}
+# Subject phrases made of generic words ("night sky" is two generic
+# words, but it is a real subject). A shared phrase from this list
+# counts even though its words are generic.
+RELEVANCE_SUBJECT_PHRASES = {"night sky", "dark sky", "full moon"}
+# How many relevance-failed candidates to try before giving up and
+# leaving the item a text-only card.
+MAX_RELEVANCE_TRIES = 3
+
+# Same-name guard (Dec 6, 2026): a phrase-only match on a file that
+# is a historical document/record is not trustworthy evidence of
+# relevance. The common case is a same-name collision — e.g. a Civil
+# War militia service record for a Richard M. Beckwith attached to a
+# Tranche 8 story by the modern Richard Beckwith. The same mechanism
+# also catches a generic-phrase collision ("military record" matching
+# a drone story on those two words alone). Markers are stem-compared
+# against the image title + description + categories. A portrait
+# carries none of these and is unaffected, and a match that shares
+# more than the one phrase is unaffected too.
+SAME_NAME_RECORD_MARKERS = {
+    "document", "record", "regiment", "militia", "enlistment",
+    "discharge", "muster", "roster", "census", "certificate",
+    "manuscript", "correspondence", "deed", "probate",
+}
+
+
+_GENERIC_STEMS = set(stem(w) for w in RELEVANCE_GENERIC_WORDS)
+
+
+def _distinctive_stems(text):
+    """Stemmed content words minus the relevance-generic list."""
+    return [stem(w) for w in content_words(text)
+            if stem(w) not in _GENERIC_STEMS]
+
+
+def _phrase_set(text):
+    """Stemmed adjacent word pairs from content words.
+
+    Generic words are KEPT here: a subject phrase like "night sky" is
+    two generic words, and the phrase check below decides whether it
+    counts. Stopwords are already removed by content_words.
+    """
+    words = [stem(w) for w in content_words(text)]
+    return {" ".join(words[i:i + 2]) for i in range(len(words) - 1)}
+
+
+def relevance_score(article_title, topic, image_meta):
+    """Score a candidate image against the ARTICLE (not the query).
+
+    Second gate after pick_commons' title gate: the picker scores a
+    candidate against the search query, and a 2-word query can still
+    land a wholly unrelated file. Scoring against the article title +
+    topic catches that class.
+
+    image_meta: dict with "title", "description", "categories" (any may
+    be missing or empty). Deterministic text scoring only — no AI, no
+    extra credits, no network calls.
+
+    Returns (score, detail) where detail is
+    {"score", "shared_words", "shared_phrases", "passed", "reason"}.
+    Pass rule: at least one shared distinctive word (length >= 4, or
+    in RELEVANCE_SHORT_DISTINCTIVE) or one shared two-word phrase
+    (both words distinctive, or in RELEVANCE_SUBJECT_PHRASES).
+    Score = shared words + 2 per shared phrase (for logging only;
+    the pass/fail is the rule above, not a threshold).
+    """
+    meta = image_meta or {}
+    article_text = " ".join([article_title or "", topic or ""])
+    a_words = set(_distinctive_stems(article_text))
+    a_phrases = _phrase_set(article_text)
+    image_text = " ".join([(meta.get(k) or "") for k in
+                           ("title", "description", "categories")])
+    i_words = set(_distinctive_stems(image_text))
+    i_phrases = _phrase_set(image_text)
+    shared_words = sorted(
+        w for w in a_words & i_words
+        if len(w) >= 4 or w in RELEVANCE_SHORT_DISTINCTIVE)
+    shared_phrases = sorted(
+        p for p in a_phrases & i_phrases
+        if p in RELEVANCE_SUBJECT_PHRASES
+        or all(w not in _GENERIC_STEMS for w in p.split(" ")))
+    score = len(shared_words) + 2 * len(shared_phrases)
+    passed = bool(shared_words) or bool(shared_phrases)
+    if passed:
+        bits = shared_words + shared_phrases
+        reason = "shared: " + ", ".join(bits)
+    else:
+        reason = "no shared distinctive word or phrase"
+    return score, {"score": score, "shared_words": shared_words,
+                   "shared_phrases": shared_phrases, "passed": passed,
+                   "reason": reason}
+
+
+def same_name_record_reject(article_title, image_meta, detail):
+    """Same-name / generic-phrase guard. Returns a reject reason, or None.
+
+    Fires only when the relevance pass rests ENTIRELY on one adjacent
+    two-word phrase in both the article title and the image title,
+    with no other shared word or phrase — and the image metadata
+    marks the file as a historical document/record. A portrait of the
+    named person has no record markers and passes; a document about
+    a different same-named person is rejected, as is a document that
+    matched only on a generic phrase ("military record" for a drone
+    story). A same-named portrait of a different person would still
+    pass — the limit of deterministic text scoring, reported honestly,
+    not hidden.
+    """
+    shared_words = detail.get("shared_words") or []
+    shared_phrases = detail.get("shared_phrases") or []
+    # The pass must rest ENTIRELY on one person's name: exactly two
+    # shared distinctive words, sitting next to each other (one
+    # adjacent phrase) in both titles, and no other shared phrase.
+    # The name phrase itself is in shared_phrases (both words
+    # distinctive), so "no other phrase" means every shared phrase
+    # is that name phrase.
+    if len(shared_words) != 2:
+        return None
+    shared = set(shared_words)
+
+    def adjacent_pairs(text):
+        words = [stem(w) for w in content_words(text)]
+        return {" ".join(words[i:i + 2]) for i in range(len(words) - 1)}
+
+    def has_name_pair(pairs):
+        # Either order counts: archival records list "Beckwith, Richard"
+        # while the article writes "Richard Beckwith".
+        return any(set(p.split(" ")) == shared for p in pairs)
+
+    a_pairs = adjacent_pairs(article_title or "")
+    i_pairs = adjacent_pairs((image_meta or {}).get("title", ""))
+    if not has_name_pair(a_pairs) or not has_name_pair(i_pairs):
+        return None
+    name_pair = next(p for p in a_pairs
+                     if set(p.split(" ")) == shared)
+    if any(p != name_pair and set(p.split(" ")) != shared
+           for p in shared_phrases):
+        return None
+    image_text = " ".join([(image_meta or {}).get(k) or "" for k in
+                          ("title", "description", "categories")])
+    i_words = set(stem(w) for w in content_words(image_text))
+    if i_words & SAME_NAME_RECORD_MARKERS:
+        return ("phrase-only match on a historical document/record "
+                "(same-name or generic-phrase collision)")
+    return None
 
 
 def derive_queries(title):
@@ -769,6 +960,13 @@ def commons_search(query):
             "mime": mime,
             "license": lic,
             "artist": re.sub(r"<[^>]+>", "", (em.get("Artist") or {}).get("value", "")).strip(),
+            # Relevance gate evidence (Dec 6, 2026): the file's own
+            # description + categories, fetched in the same call — no
+            # extra request. HTML stripped; categories are |-separated.
+            "description": html.unescape(re.sub(
+                r"<[^>]+>", " ",
+                (em.get("ImageDescription") or {}).get("value", ""))).strip(),
+            "categories": (em.get("Categories") or {}).get("value", ""),
         })
     return results
 
@@ -778,8 +976,11 @@ def is_public_domain(lic):
         lic.lower().strip().startswith("public domain")
 
 
-def pick_commons(query):
+def pick_commons(query, exclude=None):
     """Best Public-domain/CC0 jpeg/png for this query, or None.
+
+    `exclude`: titles (as returned in "title") to skip — the relevance
+    gate uses it to try the next candidate after rejecting one.
 
     Relevance gate: the file's TITLE must share (stemmed) words with the
     query — at least 2 for a 3+ word query, at least 1 for a shorter one
@@ -803,6 +1004,8 @@ def pick_commons(query):
     best = None
     best_score = None
     for r in commons_search(query):
+        if exclude and r["title"] in exclude:
+            continue
         if not is_public_domain(r["license"]):
             continue
         if r["mime"] not in ("image/jpeg", "image/png"):
@@ -942,28 +1145,87 @@ def download_and_store(url, slug, filename, thumburl=""):
 
 
 def find_image_for_article(title, link, slug, dry_run=False):
-    """Search -> download -> store. Returns log entry dict.
+    """Search -> relevance gate -> download -> store. Returns log entry dict.
+
+    Every candidate is scored by relevance_score against the ARTICLE
+    title + topic before download (Dec 6, 2026), then by the
+    same-name guard. A failed candidate tries the next one (max
+    MAX_RELEVANCE_TRIES total); if none passes the item stays a
+    text-only card (status no_match, reason weak_match). A scorer
+    error never fails the aggregate run: it is treated as no match
+    and logged.
 
     NASA fallback is ON for this feed: UFO/UAP stories are sky/space
     stories, and NASA own-images are public domain. Same title gate as
-    Commons — the NASA item's title must share a word with the query.
+    Commons — the NASA item's title must share a word with the query —
+    then the same relevance gate as Commons candidates.
     """
     queries = derive_queries(strip_source_suffix(title))
     tried = []
     result = None
     used_query = None
+    relevance = None
+    rejected = []
+    excluded = set()
+    tries = 0
+
+    def check(candidate, query):
+        """Score one candidate. Returns (passed, detail)."""
+        nonlocal tries
+        try:
+            score, detail = relevance_score(title, "UFOs & UAPs", candidate)
+        except Exception as e:  # noqa: BLE001 - scorer is best-effort
+            print(f"  relevance check failed ({e}); treating as no match")
+            detail = {"score": None, "shared_words": [],
+                      "shared_phrases": [], "passed": False,
+                      "reason": "scorer_error"}
+            rejected.append({"title": candidate.get("title", ""),
+                             "score": None, "reason": "scorer_error",
+                             "query": query})
+            excluded.add(candidate.get("title", ""))
+            tries += 1
+            return False, detail
+        # Same-name guard: a name-only match on a historical
+        # document/record is a same-name collision, not relevance.
+        guard = same_name_record_reject(title, candidate, detail)
+        if guard:
+            detail = dict(detail, passed=False, reason=guard)
+        if detail["passed"]:
+            return True, detail
+        rejected.append({"title": candidate.get("title", ""),
+                         "score": score, "reason": detail["reason"],
+                         "query": query})
+        excluded.add(candidate.get("title", ""))
+        tries += 1
+        print(f"  rejected weak match (score {score}): "
+              f"{candidate.get('title', '')[:70]}")
+        return False, detail
+
     for q in queries:
         tried.append(q)
-        try:
-            result = pick_commons(q)
-        except Exception as e:
-            print(f"  Commons query {q!r} failed: {e}")
+        while tries < MAX_RELEVANCE_TRIES:
+            try:
+                result = pick_commons(q, exclude=excluded)
+            except Exception as e:
+                print(f"  Commons query {q!r} failed: {e}")
+                result = None
+            if not result:
+                break
+            ok, detail = check(result, q)
+            if ok:
+                used_query = q
+                relevance = detail
+                break
             result = None
+            if tries >= MAX_RELEVANCE_TRIES:
+                break
+            time.sleep(0.6)
         if result:
-            used_query = q
+            break
+        if tries >= MAX_RELEVANCE_TRIES:
             break
         time.sleep(0.6)
-    if not result:
+    if not result and tries < MAX_RELEVANCE_TRIES:
         for q in queries[:2]:
             tried.append("nasa:" + q)
             try:
@@ -974,15 +1236,26 @@ def find_image_for_article(title, link, slug, dry_run=False):
             qwords = set(content_words(q))
             nasa = [n for n in nasa
                     if qwords & set(content_words(n["title"]))]
-            if nasa:
-                result = nasa[0]
-                used_query = "nasa:" + q
+            for n in nasa:
+                if tries >= MAX_RELEVANCE_TRIES:
+                    break
+                ok, detail = check(n, "nasa:" + q)
+                if ok:
+                    result = n
+                    used_query = "nasa:" + q
+                    relevance = detail
+                    break
+            if result or tries >= MAX_RELEVANCE_TRIES:
                 break
             time.sleep(0.6)
     if not result:
-        return {"slug": slug, "title": title, "status": "no_match",
-                "queries_tried": tried,
-                "date_checked": time.strftime("%Y-%m-%d")}
+        entry = {"slug": slug, "title": title, "status": "no_match",
+                 "queries_tried": tried,
+                 "date_checked": time.strftime("%Y-%m-%d")}
+        if rejected:
+            entry["no_match_reason"] = "weak_match"
+            entry["rejected"] = rejected
+        return entry
     filename = clean_filename(result["title"]) if result["source"] == "commons" \
         else re.sub(r"[^A-Za-z0-9._-]+", "-", result["title"].lower())[:60].strip("-") + ".jpg"
     rel = f"{slug}/{filename}"
@@ -990,6 +1263,7 @@ def find_image_for_article(title, link, slug, dry_run=False):
     entry = {
         "slug": slug, "title": title, "status": "ok",
         "source": result["source"], "query": used_query,
+        "relevance": relevance,
         "file": rel, "image_url": "/assets/ufo-feed/" + rel,
         "license": result["license"],
         "credit": (f"Image: {parts['credit']} — {parts['license']}, "
@@ -1042,7 +1316,8 @@ def attach_images(articles):
     download_failed) are not re-searched; new items are attempted until
     IMAGE_CAP, the rest wait for the next 12h run."""
     stats = {"attached": 0, "reused": 0, "no_match": 0, "failed": 0,
-             "skipped_by_cap": 0, "skipped_known": 0}
+             "skipped_by_cap": 0, "skipped_known": 0,
+             "rejected_weak_match": 0}
     log = load_image_log()
     attempts = 0
     dirty = False
@@ -1089,6 +1364,9 @@ def attach_images(articles):
                   f"{entry['license']} | {entry['file']}")
         elif entry["status"] == "no_match":
             stats["no_match"] += 1
+            if entry.get("no_match_reason") == "weak_match":
+                stats["rejected_weak_match"] += len(
+                    entry.get("rejected", []))
         else:
             stats["failed"] += 1
     if dirty:
@@ -1205,11 +1483,13 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001 - images are best-effort
             print(f"Image attach failed (feed continues imageless): {exc}")
             img = {"attached": 0, "reused": 0, "no_match": 0, "failed": 0,
-                   "skipped_by_cap": 0, "skipped_known": 0}
+                   "skipped_by_cap": 0, "skipped_known": 0,
+                   "rejected_weak_match": 0}
         print(f"Images: attached {img['attached']}, reused {img['reused']}, "
               f"no match {img['no_match']}, failed {img['failed']}, "
               f"skipped by cap {img['skipped_by_cap']}, "
-              f"skipped (known) {img['skipped_known']}")
+              f"skipped (known) {img['skipped_known']}, "
+              f"weak-match rejections {img['rejected_weak_match']}")
     out_path.write_text(
         json.dumps(articles, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
