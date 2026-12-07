@@ -12,6 +12,7 @@
   var banner=document.getElementById('hero-banner');
   if(!banner) return;
   var captions=[
+    'Disc craft over palm trees \u00b7 Green-tinted capture',
     'Paperboy, 1976 \u00b7 Cigar-shaped UFO overhead \u00b7 Artist\u0027s reconstruction \u00b7 UFO Chronicles Podcast, Ep. 168',
     'Esp\u00edrito Santo, Brazil, May 29, 1991',
     'Triangular CTP Space Systems craft',
