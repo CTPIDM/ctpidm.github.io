@@ -5,3 +5,4 @@ Snapshots of the ctpidm.github.io repo traffic, taken every Monday by the traffi
 | Week | Views (14d) | Unique visitors | Clones (14d) | Unique cloners | Stars | Forks |
 |---|---|---|---|---|---|---|
 | 2026-12-02 | 19 | 1 | 515 | 199 | 0 | 0 |
+| 2026-12-07 | 38 | 2 | 996 | 348 | 0 | 0 |
