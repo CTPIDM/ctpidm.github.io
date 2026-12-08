@@ -8,7 +8,7 @@ draft: false
 ---
 
 <h2 class="sec">You do not need to be a programmer to participate</h2>
-<div class="ufo-rotator" role="img" aria-label="Three CTP orbs"><picture><source media="(max-width: 800px)" srcset="/assets/hero/ctp-orbs-800.jpg" /><img src="/assets/hero/ctp-orbs.jpg" srcset="/assets/hero/ctp-orbs-800.jpg 800w, /assets/hero/ctp-orbs.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Three CTP orbs, white, blue and black" class="is-active" loading="eager" /></picture></div>
+<div class="ufo-rotator" role="img" aria-label="Three CTP orbs"><picture><source media="(max-width: 800px)" srcset="/assets/hero/ctp-orbs-800.jpg" /><img src="/assets/hero/ctp-orbs.jpg" srcset="/assets/hero/ctp-orbs-800.jpg 800w, /assets/hero/ctp-orbs.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Three CTP orbs, white, blue and black" class="is-active" loading="lazy" /></picture></div>
 <p>We are opening the door to people working across the broader Disclosure and consciousness communities. There is a place for researchers, writers, editors, designers, investigators, organizers, subject-matter experts, communicators, developers, and contributors of all kinds.</p>
 <div class="chips">
   <span class="chip">Disclosure activists</span>

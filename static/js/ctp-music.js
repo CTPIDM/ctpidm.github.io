@@ -171,7 +171,11 @@
   var nextBtn = document.getElementById("mpNext");
   /* Default station: Psytrancelicious, first station of the Psy & Goa group. */
   var idx = 18;
+  /* Mobile load speed: the laut.fm iframe is below the fold on phones —
+     load nothing until the player scrolls near the viewport. */
+  var started = false;
   function loadStation(i){
+    started = true;
     idx = (i + STATIONS.length) % STATIONS.length;
     var s = STATIONS[idx];
     var url = widgetURL(s.id);
@@ -191,13 +195,25 @@
   }
   if(prevBtn) prevBtn.addEventListener("click", function(){ loadStation(idx - 1); });
   if(nextBtn) nextBtn.addEventListener("click", function(){ loadStation(idx + 1); });
-  loadStation(idx);
-  /* Rebuild the player when the theme changes, so it keeps matching. */
+  /* Defer the first load until the player is near the viewport; a station
+     toggle (or CTPMusicLoad) before that simply starts it at once. */
+  if(statusEl && !started) statusEl.textContent = "Player loads when it scrolls into view";
+  var musicBlock = document.getElementById("ctp-music");
+  if("IntersectionObserver" in window && musicBlock){
+    var musicIO = new IntersectionObserver(function(entries){
+      if(entries[0] && entries[0].isIntersecting){ musicIO.disconnect(); if(!started) loadStation(idx); }
+    }, { rootMargin: "400px" });
+    musicIO.observe(musicBlock);
+  } else {
+    loadStation(idx);
+  }
+  /* Rebuild the player when the theme changes, so it keeps matching —
+     but only once the player has actually started. */
   if(window.MutationObserver){
     var lastTheme = document.documentElement.getAttribute("data-theme");
     new MutationObserver(function(){
       var t = document.documentElement.getAttribute("data-theme");
-      if(t !== lastTheme){ lastTheme = t; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
+      if(t !== lastTheme){ lastTheme = t; if(!started) return; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
   /* Let the channel menu / Radio Wall / Listen Live buttons switch the widget. */
