@@ -1,4 +1,4 @@
-/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 61
+/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 62
    UFO/UAP and CTP images. True dissolve: the incoming slide goes fully
    opaque UNDERNEATH, the outgoing slide melts away on top over 1s.
    Random auto-advance every 5 seconds (dissolve to a random slide,
@@ -72,7 +72,8 @@
     'Writing lights — Cosmo Special, 1974',
     'Disc over a cliff — Cosmo Special, 1974',
     'Flying saucer over Oregon — Cosmo Special, 1974',
-    'Reticle sighting — Cosmo Special, 1974'
+    'Reticle sighting — Cosmo Special, 1974',
+    'Belgium, 1989\u20131990 \u00b7 Three lights in triangular formation over a night road \u00b7 Artist\u0027s reconstruction'
   ];
   var slides=[].slice.call(banner.querySelectorAll('.hero-slide'));
   var captionEl=document.getElementById('heroCaption');
@@ -138,7 +139,7 @@
     if(manual) restart();
   }
   /* Auto-advance is RANDOM: each automatic step dissolves to a random
-     slide (never the one showing), so the Hero X of 61 counter jumps and
+     slide (never the one showing), so the Hero X of 62 counter jumps and
      the rotation never repeats a pattern. The prev / next arrows and
      swipes stay linear through DOM order as well. */
   function nextHero(){
