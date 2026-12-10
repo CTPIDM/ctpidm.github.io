@@ -23,6 +23,11 @@ draft: false
     .visitors-banner .topic-promo-presents { font-size: clamp(10px, 3.1vw, 14px); letter-spacing: .3em; text-indent: .3em; }
     .visitors-banner .topic-promo-name { font-size: clamp(22px, 7.2vw, 32px); }
   }
+  /* Site banner rotator — above the List/Grid toolbar. Six sister sites,
+     all matching square assets (1024 full / 360 mobile), random every 5s. */
+  #visitors-page .visitors-sites-rotator { max-width: 360px; margin: 0 auto 14px; line-height: 0; }
+  #visitors-page .visitors-sites-rotator a { display: block; line-height: 0; }
+  #visitors-page .visitors-sites-rotator img { display: block; width: 100%; height: auto; }
   /* List format — copied from the Magazine topic page. */
   #visitors-page .topic-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--border-soft); background: var(--surface); font-size: 14px; color: var(--muted); }
   #visitors-page .topic-toolbar-label { font-weight: 700; color: var(--heading); }
@@ -53,6 +58,10 @@ draft: false
 <h2 class="sec">The Visitors — UFOs &amp; UAPs (CTPcraft)</h2>
 <p>The latest UFO and UAP stories from the magazine's cleared feeds, newest first. Every story is published on CTP Magazine, with full credit to the original publisher. <strong>FULL TEXT</strong> stories carry the whole article; <strong>ABSTRACT + LINK</strong> shows the abstract only, with a link to the original; <strong>EXCERPT + LINK</strong> shows a short excerpt, with a prominent link back to the original.</p>
 
+<div class="visitors-sites-rotator" aria-label="CTPVerse sites">
+  <a id="visitors-sites-link" href="https://ctp-eos.github.io/" target="_blank" rel="noopener" title="CTP-EOS — visit the live site"><img id="visitors-sites-img" src="/assets/sites/ctp-eos-triangle-logo.jpg" alt="CTP-EOS" width="360" height="360" loading="lazy"></a>
+</div>
+
 <div class="topic-toolbar" role="group" aria-label="Story view">
   <span class="topic-toolbar-label">View:</span>
   <button type="button" class="topic-view-btn is-active" data-view="list">List</button>
@@ -64,6 +73,7 @@ draft: false
   <div class="module-title">UFOs &amp; UAPs (CTPcraft) — 59 stories</div>
   <div class="module-body">
     <ul class="topic-items" id="visitors-list">
+    <!-- VISITORS-LIST-START -->
         <li class="topic-item">
           <span class="topic-item-meta">Dec 9, 2026 &middot; Podcast UFO (Martin Willis) &middot; <strong>EXCERPT + LINK</strong></span>
           <a class="topic-item-title" href="https://ctp-magazine.github.io/syndicated/806-debra-jordan-kauble-834ff43c/">806. Debra Jordan-Kauble</a>
@@ -318,7 +328,7 @@ Here’s TWZ’s weekly carrier tracker monitoring and visualizing America’s f
         </li>
         <li class="topic-item">
           <span class="topic-item-meta">Nov 24, 2026 &middot; Micah Hanks Program &middot; <strong>EXCERPT + LINK</strong></span>
-          <a class="topic-item-title" href="https://ctp-magazine.github.io/syndicated/sasquatch-disclosure-the-truth-about-the-u-s-government-bigf-3c899380/">Sasquatch Disclosure? The Truth About the U.S. Government \&quot;Bigfoot Files\&quot; | MHP 11.24.26.</a>
+          <a class="topic-item-title" href="https://gralienreport.libsyn.com/sasquatch-disclosure-the-truth-about-the-us-government-bigfoot-files-mhp-112426">Sasquatch Disclosure? The Truth About the U.S. Government \&quot;Bigfoot Files\&quot; | MHP 11.24.26.</a>
           <span class="topic-item-teaser">In a recent bombshell Washington Post article, the public learned of the existence of a small trove of U.S. government files related to the legendary manlike creature known as Sasquatch. Since the Post story appeared online, mainstream media outlets have picked up the story, with some touting the …</span>
           <a class="topic-item-source" href="https://gralienreport.libsyn.com/sasquatch-disclosure-the-truth-about-the-us-government-bigfoot-files-mhp-112426" target="_blank" rel="noopener">Read more at Micah Hanks Program</a>
         </li>
@@ -430,6 +440,7 @@ Here’s TWZ’s weekly carrier tracker monitoring and visualizing America’s f
           <img class="topic-item-thumb" src="https://ctp-magazine.github.io/ctp-magazine-images/images/aliencon-stratton-taylor-knapp-we-re-here-to-help-get-to-the-1217ba1c/Get-to-the-Bottom-of-it-DPLA-5e0c5decb30fd0c28b4851c21e2bae2f.jpg" alt="" loading="lazy"><span class="topic-item-teaser">\&quot;If we don&#x27;t know what it is, tell the American people we don&#x27;t know what it is. Don&#x27;t play these games.\&quot; ~ Jay Stratton ~~~ \&quot;We&#x27;re here to help get to the bottom of what in the world is going on.\&quot; ~ Dr. Travis Taylor ~~~ If you like what you see on my blog, my Twitter and YouTube Channel and …</span>
           <a class="topic-item-source" href="https://www.ufojoe.net/stratton-taylor-knapp/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=aliencon-stratton-taylor-knapp-were-here-to-help-get-to-the-bottom-of-what-in-the-world-is-going-on" target="_blank" rel="noopener">Read more at UFO Joe</a>
         </li>
+    <!-- VISITORS-LIST-END -->
     </ul>
   </div>
 </section>
