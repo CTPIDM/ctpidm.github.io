@@ -58,9 +58,14 @@ draft: false
 <h2 class="sec">The Visitors — UFOs &amp; UAPs (CTPcraft)</h2>
 <p>The latest UFO and UAP stories from the magazine's cleared feeds, newest first. Every story is published on CTP Magazine, with full credit to the original publisher. <strong>FULL TEXT</strong> stories carry the whole article; <strong>ABSTRACT + LINK</strong> shows the abstract only, with a link to the original; <strong>EXCERPT + LINK</strong> shows a short excerpt, with a prominent link back to the original.</p>
 
-<div class="visitors-sites-rotator" aria-label="CTPVerse sites">
-  <a id="visitors-sites-link" href="https://ctp-eos.github.io/" target="_blank" rel="noopener" title="CTP-EOS — visit the live site"><img id="visitors-sites-img" src="/assets/sites/ctp-eos-triangle-logo.jpg" alt="CTP-EOS" width="360" height="360" loading="lazy"></a>
-</div>
+<section class="module" aria-label="Visit elsewhere across the CTPVerse">
+  <div class="module-title">Visit elsewhere across the CTPVerse&trade;</div>
+  <div class="module-body">
+    <div class="visitors-sites-rotator" aria-label="CTPVerse sites">
+      <a id="visitors-sites-link" href="https://ctp-eos.github.io/" target="_blank" rel="noopener" title="CTP-EOS — visit the live site"><img id="visitors-sites-img" src="/assets/sites/ctp-eos-triangle-logo.jpg" alt="CTP-EOS" width="360" height="360" loading="lazy"></a>
+    </div>
+  </div>
+</section>
 
 <div class="topic-toolbar" role="group" aria-label="Story view">
   <span class="topic-toolbar-label">View:</span>
