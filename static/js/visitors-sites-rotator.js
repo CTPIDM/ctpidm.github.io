@@ -6,12 +6,12 @@
    No fade — a plain swap. Starts on CTP-EOS. Only runs on /visitors/. */
 (function(){
   var sites=[
-    {name:'CTP-EOS',href:'https://ctp-eos.github.io/',img:'/assets/sites/ctp-eos-triangle-logo.jpg',mob:'/assets/sites/ctp-eos-triangle-logo-mobile.jpg'},
-    {name:'CTPETEAMS',href:'https://ctpeteams.github.io/',img:'/assets/sites/ctpeteams-logo-400.jpg',mob:'/assets/sites/ctpeteams-logo-400-mobile.jpg'},
-    {name:'CTPENN',href:'https://ctpenn.github.io/',img:'/assets/sites/ctpenn-org-avatar.jpg',mob:'/assets/sites/ctpenn-org-avatar-mobile.jpg'},
-    {name:'CTPVerse',href:'https://ctpverse.github.io/',img:'/assets/sites/ctpverse-org-avatar.jpg',mob:'/assets/sites/ctpverse-org-avatar-mobile.jpg'},
-    {name:'CTP Music',href:'https://ctp-music.github.io/',img:'/assets/sites/ctp-music-org-avatar.jpg',mob:'/assets/sites/ctp-music-org-avatar-mobile.jpg'},
-    {name:'CTP Space Systems',href:'https://ctp-space-systems.github.io/',img:'/assets/sites/ctp-space-systems-org-avatar.jpg',mob:'/assets/sites/ctp-space-systems-org-avatar-mobile.jpg'}
+    {name:'CTP-EOS',href:'https://ctp-eos.github.io/',img:'/assets/sites/ctp-eos-wide.jpg',mob:'/assets/sites/ctp-eos-wide-800.jpg'},
+    {name:'CTPETEAMS',href:'https://ctpeteams.github.io/',img:'/assets/sites/ctpeteams-wide.jpg',mob:'/assets/sites/ctpeteams-wide-800.jpg'},
+    {name:'CTPENN',href:'https://ctpenn.github.io/',img:'/assets/sites/ctpenn-wide.jpg',mob:'/assets/sites/ctpenn-wide-800.jpg'},
+    {name:'CTPVerse',href:'https://ctpverse.github.io/',img:'/assets/sites/ctpverse-wide.jpg',mob:'/assets/sites/ctpverse-wide-800.jpg'},
+    {name:'CTP Music',href:'https://ctp-music.github.io/',img:'/assets/sites/ctp-music-wide.jpg',mob:'/assets/sites/ctp-music-wide-800.jpg'},
+    {name:'CTP Space Systems',href:'https://ctp-space-systems.github.io/',img:'/assets/sites/ctp-space-systems-wide.jpg',mob:'/assets/sites/ctp-space-systems-wide-800.jpg'}
   ];
   var link=document.getElementById('visitors-sites-link');
   var img=document.getElementById('visitors-sites-img');

@@ -25,7 +25,7 @@ draft: false
   }
   /* Site banner rotator — above the List/Grid toolbar. Six sister sites,
      all matching square assets (1024 full / 360 mobile), random every 5s. */
-  #visitors-page .visitors-sites-rotator { max-width: 360px; margin: 0 auto 14px; line-height: 0; }
+  #visitors-page .visitors-sites-rotator { margin: 0; line-height: 0; }
   #visitors-page .visitors-sites-rotator a { display: block; line-height: 0; }
   #visitors-page .visitors-sites-rotator img { display: block; width: 100%; height: auto; }
   /* List format — copied from the Magazine topic page. */
@@ -62,7 +62,7 @@ draft: false
   <div class="module-title">Visit elsewhere across the CTPVerse&trade;</div>
   <div class="module-body">
     <div class="visitors-sites-rotator" aria-label="CTPVerse sites">
-      <a id="visitors-sites-link" href="https://ctp-eos.github.io/" target="_blank" rel="noopener" title="CTP-EOS — visit the live site"><img id="visitors-sites-img" src="/assets/sites/ctp-eos-triangle-logo.jpg" alt="CTP-EOS" width="360" height="360" loading="lazy"></a>
+      <a id="visitors-sites-link" href="https://ctp-eos.github.io/" target="_blank" rel="noopener" title="CTP-EOS — visit the live site"><img id="visitors-sites-img" src="/assets/sites/ctp-eos-wide.jpg" alt="CTP-EOS" width="1200" height="200" loading="lazy"></a>
     </div>
   </div>
 </section>
