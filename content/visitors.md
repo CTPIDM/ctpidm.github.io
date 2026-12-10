@@ -1,5 +1,5 @@
 ---
-title: "The Visitors"
+title: "The Visitors — UFOs & UAPs (CTPcraft)"
 date: 2026-12-10
 description: "The latest UFO and UAP stories from CTP Magazine — The Visitors, newest first."
 layout: standalone
@@ -50,7 +50,7 @@ draft: false
   <span class="topic-promo"><span class="topic-promo-rows"><span class="topic-promo-presents">CTP Magazine Presents</span><span class="topic-promo-name">The Visitors</span></span></span>
 </a>
 
-<h2 class="sec">The Visitors — UFOs &amp; UAPs</h2>
+<h2 class="sec">The Visitors — UFOs &amp; UAPs (CTPcraft)</h2>
 <p>UFO and UAP sightings, disclosure, government records and the phenomena themselves — the evidence, as reported. The latest stories from CTP Magazine's <a href="https://ctp-magazine.github.io/topics/ufos-uaps/" target="_blank" rel="noopener">Visitors section</a>, newest first. Every story is published on CTP Magazine, with full credit to the original publisher. <strong>FULL TEXT</strong> stories carry the whole article; <strong>ABSTRACT + LINK</strong> shows the abstract only, with a link to the original; <strong>EXCERPT + LINK</strong> shows a short excerpt, with a prominent link back to the original.</p>
 
 <div class="topic-toolbar" role="group" aria-label="Story view">
