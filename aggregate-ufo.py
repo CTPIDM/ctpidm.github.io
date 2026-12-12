@@ -166,7 +166,61 @@ def strip_html(text: str) -> str:
     paras = [re.sub(r"\s+", " ", p).strip()
              for p in text.split("\n\n")]
     paras = [p for p in paras if p]
-    return "\n\n".join(paras)
+    return clean_text("\n\n".join(paras))
+
+
+_BOILERPLATE_SENT = re.compile(
+    r"(?i)\b(the post|this post|this article)\b[^.!?]*"
+    r"\b(appeared first on|first appeared on)\b[^.!?]*[.!?]")
+
+
+def clean_text(text: str) -> str:
+    """Grammatical/formatting cleanup for RSS-derived text (titles and
+    excerpts). Preserves the \\n\\n paragraph separators strip_html()
+    produces. Fixes spacing before punctuation, collapses whitespace,
+    drops WordPress boilerplate trailer sentences, drops visibly broken
+    URL tokens, normalises curly quotes to straight, and strips stray
+    encoding artefacts. Wording and meaning are unchanged."""
+    if not text:
+        return ""
+    out = []
+    for para in text.split("\n\n"):
+        p = para.replace("\ufffd", "")
+        # Double-encoded entities survive one unescape pass.
+        p = p.replace("&amp;", "&")
+        p = re.sub(r"\s+", " ", p).strip()
+        if not p:
+            continue
+        # Drop visibly broken URL tokens whose domain was mangled by
+        # sanitisation (e.g. "https://www.: .com/..."): the token ends
+        # in ":" and the next token is the orphaned domain continuation.
+        # This MUST run before the space-before-punctuation fix, which
+        # would otherwise glue the two fragments back together.
+        toks = p.split(" ")
+        kept = []
+        skip_next = False
+        for i, t in enumerate(toks):
+            if skip_next:
+                skip_next = False
+                continue
+            if re.match(r"https?://\S*[:]$", t):
+                if i + 1 < len(toks) and toks[i + 1].startswith("."):
+                    skip_next = True
+                continue
+            kept.append(t)
+        p = " ".join(kept)
+        # Space before punctuation ("TWZ ." -> "TWZ.").
+        p = re.sub(r"\s+([.,;:!?])", r"\1", p)
+        # WordPress boilerplate trailer sentences.
+        p = _BOILERPLATE_SENT.sub("", p)
+        # Normalise curly quotes to straight, collapse long dot runs.
+        p = (p.replace("\u2018", "'").replace("\u2019", "'")
+               .replace("\u201c", '"').replace("\u201d", '"'))
+        p = re.sub(r"\.{4,}", "...", p)
+        p = re.sub(r"\s+", " ", p).strip()
+        if p:
+            out.append(p)
+    return "\n\n".join(out)
 
 
 def parse_date(raw: str):
