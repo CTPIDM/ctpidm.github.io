@@ -75,10 +75,16 @@ draft: false
 </div>
 
 <section class="module" aria-label="UFOs &amp; UAPs (CTPcraft)">
-  <div class="module-title">UFOs &amp; UAPs (CTPcraft) — 60 stories</div>
+  <div class="module-title">UFOs &amp; UAPs (CTPcraft) — 61 stories</div>
   <div class="module-body">
     <ul class="topic-items" id="visitors-list">
     <!-- VISITORS-LIST-START -->
+        <li class="topic-item">
+          <span class="topic-item-meta">Dec 11, 2026 &middot; The Darkives &middot; <strong>EXCERPT + LINK</strong></span>
+          <a class="topic-item-title" href="https://ctp-magazine.github.io/syndicated/pentagon-s-ninth-ufo-release-includes-a-1952-sighting-over-n-d776f16e/">Pentagon’s ninth UFO release includes a 1952 sighting over Newport News</a>
+          <span class="topic-item-teaser">The Pentagon’s All-domain Anomaly Resolution Office published its ninth release of declassified UFO case files, adding 46 cases covering 1949 to 2023 — including a June 1952 sighting over Newport News, Virginia.</span>
+          <a class="topic-item-source" href="https://thedarkives.org/news/story/pentagons-ninth-ufo-release-includes-a-1952-sighting-over-newport-news" target="_blank" rel="noopener">Read more at The Darkives</a>
+        </li>
         <li class="topic-item">
           <span class="topic-item-meta">Dec 11, 2026 &middot; Whitley Strieber's Unknown Country &middot; <strong>EXCERPT + LINK</strong></span>
           <a class="topic-item-title" href="https://ctp-magazine.github.io/syndicated/alien-abduction-the-afterlife-and-the-mystery-of-who-we-real-c7dd72af/">Alien Abduction, the Afterlife and the Mystery of Who We Really Are</a>
