@@ -1,7 +1,16 @@
 <script src="/js/main.js" defer></script>
+<script src="/js/ticker-tape.js" defer></script>
 <script src="/js/ufo-rotator.js" defer></script>
 <script src="/js/hero.js" defer></script>
 <script src="/js/sponsored-ads.js" defer></script>
 <script src="/js/sites-rotator.js" defer></script>
 <script src="/js/visitors-sites-rotator.js" defer></script>
 <script src="/js/ctp-music.js?v=20261202" defer></script>
+{{ if .IsHome }}
+<script src="/assets/js/modplayer/utils.js" defer></script>
+<script src="/assets/js/modplayer/pt.js" defer></script>
+<script src="/assets/js/modplayer/st3.js" defer></script>
+<script src="/assets/js/modplayer/ft2.js" defer></script>
+<script src="/assets/js/modplayer/player.js" defer></script>
+<script src="/js/non-radio.js" defer></script>
+{{ end }}

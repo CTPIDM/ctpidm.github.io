@@ -1127,12 +1127,23 @@
          same control as the CTPVerse Dashboard */
       .width-btn{margin-left:auto; flex:none; padding:7px 10px}
 
+      /* Ticker tape — scrolling market ticker under the nav strip */
+      .ticker-tape{margin:0; background:#000; line-height:0; overflow:hidden}
+      .ticker-tape .tradingview-widget-container{width:100%}
+
       /* Three-column layout */
       .layout{display:grid; grid-template-columns:196px minmax(0,1fr) 252px; gap:10px; margin-top:10px; align-items:start}
       .col{min-width:0}
       /* The right column stretches the full height of the layout row; the
          CTP Music module sits at its top and scrolls with the page */
       .col-right{align-self:stretch}
+      /* Sticky side columns (desktop 3-column layout only): the left Main
+         Menu and right sidebar stay beside the content while scrolling;
+         mobile keeps its stacked order. Same rule as the Disclosure Meter
+         preview. */
+      @media (min-width:1081px){
+        .col-left,.col-right{position:sticky;top:10px;align-self:start}
+      }
 
       /* Nuke blocks */
       .block{background:var(--surface); border:1px solid var(--border-soft); margin-bottom:14px}
