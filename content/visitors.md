@@ -75,10 +75,16 @@ draft: false
 </div>
 
 <section class="module" aria-label="UFOs &amp; UAPs (CTPcraft)">
-  <div class="module-title">UFOs &amp; UAPs (CTPcraft) — 59 stories</div>
+  <div class="module-title">UFOs &amp; UAPs (CTPcraft) — 60 stories</div>
   <div class="module-body">
     <ul class="topic-items" id="visitors-list">
     <!-- VISITORS-LIST-START -->
+        <li class="topic-item">
+          <span class="topic-item-meta">Dec 11, 2026 &middot; Whitley Strieber's Unknown Country &middot; <strong>EXCERPT + LINK</strong></span>
+          <a class="topic-item-title" href="https://ctp-magazine.github.io/syndicated/alien-abduction-the-afterlife-and-the-mystery-of-who-we-real-c7dd72af/">Alien Abduction, the Afterlife and the Mystery of Who We Really Are</a>
+          <span class="topic-item-teaser">What if the close encounter experience is about something far more profound than extraterrestrial visitation? What if it involves the very nature of the human soul and our relationship to life and death?</span>
+          <a class="topic-item-source" href="https://unknowncountry.com/dreamland/alien-abduction-the-afterlife-and-the-mystery-of-who-we-really-are/" target="_blank" rel="noopener">Read more at Whitley Strieber's Unknown Country</a>
+        </li>
         <li class="topic-item">
           <span class="topic-item-meta">Dec 9, 2026 &middot; Podcast UFO (Martin Willis) &middot; <strong>EXCERPT + LINK</strong></span>
           <a class="topic-item-title" href="https://ctp-magazine.github.io/syndicated/806-debra-jordan-kauble-834ff43c/">806. Debra Jordan-Kauble</a>
