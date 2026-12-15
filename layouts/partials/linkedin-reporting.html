@@ -257,6 +257,14 @@
       stat('Updated',d.updated,'Daily GA pull')+
       '</div></div>'+
       hbars('Devices — visitors',d.devices,'device','activeUsers')+'</div>';
+    var rt=d.realtime||[];
+    if(rt.length){
+      html+='<div style="margin-bottom:14px">'+chart('Active now — last 30 minutes',
+        rt.map(function(x){return '-'+x.minutesAgo+'m';}),
+        [{name:'Active users',color:'var(--link)',values:rt.map(function(x){return x.activeUsers||0;})},
+         {name:'Pageviews',color:'var(--heading)',values:rt.map(function(x){return x.screenPageViews||0;})}],
+        {mode:'bars',toggle:true})+'</div>';
+    }
     if(daily.length){
       html+='<div style="margin-bottom:14px">'+chart('Site traffic over time — visitors, sessions, pageviews',
         daily.map(function(x){return String(x.date).slice(5);}),
@@ -267,6 +275,7 @@
     }
     html+='<div class="lr-grid">'+hbars('Sources — sessions',d.sources,'source','sessions')+
       hbars('Top pages — pageviews',d.top_pages,'page','screenPageViews')+'</div>';
+    if(!daily.length&&!rt.length){html+='<p class="lr-note">Analytics switched on 2026-12-15; Google is still processing the first data. Charts populate from the daily pull as figures land.</p>';}
     html+='<p class="lr-note">Google Analytics 4, updated '+esc(d.updated)+'. Real GA data only. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p>';
     panel.innerHTML=html;
   }

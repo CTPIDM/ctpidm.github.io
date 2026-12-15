@@ -1,6 +1,7 @@
 {
  "status": "ok",
  "updated": "2026-12-15",
+ "realtime": [],
  "range": "last 28 days",
  "totals": {
   "visitors": 0,
