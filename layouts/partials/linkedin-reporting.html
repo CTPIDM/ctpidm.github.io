@@ -32,9 +32,12 @@
 @keyframes lr-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#linkedin-reporting .dm-track{animation:none}}
 
-#linkedin-reporting .lr-chart{margin-top:14px}
+#linkedin-reporting .lr-chart{margin-top:14px;padding:18px 20px 14px;background:linear-gradient(180deg,var(--blue-wash),var(--surface) 55%)}
+#linkedin-reporting .lr-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:0 0 8px}
+#linkedin-reporting .lr-chart-head h3{margin:0;font-size:17px;letter-spacing:.01em}
+#linkedin-reporting .lr-chart-body{padding:4px 2px 0}
 #linkedin-reporting .lr-chart svg{display:block;width:100%;height:auto}
-#linkedin-reporting .lr-mode{display:inline-flex;gap:0;margin:0 0 10px}
+#linkedin-reporting .lr-mode{display:inline-flex;gap:0;margin:0;margin-left:auto;flex:none}
 #linkedin-reporting .lr-mode button{appearance:none;background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--border-soft);font:inherit;font-weight:bold;font-size:12.5px;letter-spacing:.05em;padding:7px 14px;min-height:2.25rem;cursor:pointer}
 #linkedin-reporting .lr-mode button:first-child{border-radius:4px 0 0 4px}
 #linkedin-reporting .lr-mode button:last-child{border-radius:0 4px 4px 0;border-left:0}
@@ -42,7 +45,7 @@
 #linkedin-reporting .lr-mode button:focus-visible{outline:2px solid var(--line);outline-offset:2px;position:relative;z-index:1}
 #linkedin-reporting .lr-mode button[aria-pressed="true"]{background:var(--link);color:var(--surface);border-color:var(--link)}
 #linkedin-reporting .lr-mode button[aria-pressed="true"]:hover{color:var(--surface);filter:brightness(1.12)}
-#linkedin-reporting .lr-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--muted)}
+#linkedin-reporting .lr-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);font-size:12.5px;color:var(--muted)}
 #linkedin-reporting .lr-legend span{display:inline-flex;align-items:center;gap:6px}
 #linkedin-reporting .lr-swatch{display:inline-block;width:12px;height:12px;border:1px solid var(--border-soft)}
 #linkedin-reporting .lr-hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;margin:0 0 9px;font-size:13px}
@@ -50,7 +53,7 @@
 #linkedin-reporting .lr-hbar .lr-hcount{font-weight:700;color:var(--heading);white-space:nowrap}
 #linkedin-reporting .lr-hbar .lr-htrack{grid-column:1/-1;height:12px;border:1px solid var(--border-soft);border-radius:3px;background:var(--surface);overflow:hidden}
 #linkedin-reporting .lr-hbar .lr-hfill{height:100%;background:var(--link);border-radius:2px}
-@media (max-width:700px){#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(5),#linkedin-reporting .lr-rows td:nth-child(5){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
+@media (max-width:700px){#linkedin-reporting .lr-chart{padding:14px 12px 10px}#linkedin-reporting .lr-chart-head h3{font-size:15px}#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(5),#linkedin-reporting .lr-rows td:nth-child(5){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
 </style>
 <section class="block" id="linkedin-reporting" aria-label="LinkedIn Reporting">
   <div class="block-title">LinkedIn Reporting &mdash; {{ $m.linkedin.page }}</div>
@@ -151,16 +154,16 @@
     if(mode==='bars'){
       var sr=series[0],max=Math.max.apply(null,sr.values.concat([1])),step=cw/labels.length,bw=Math.min(54,step*0.6);
       sr.values.forEach(function(v,i){var bh=ch*frac(v,max),x=padL+step*i+(step-bw)/2,y=padT+ch-bh;
-        svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+sr.color+'"><title>'+esc(labels[i])+' · '+num(v)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--heading)">'+num(v)+'</text>';});
+        svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+sr.color+'"><title>'+esc(labels[i])+' · '+num(v)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--heading)">'+num(v)+'</text>';});
     }else{
       series.forEach(function(sr){
         var max=Math.max.apply(null,sr.values.concat([1])),pts=[];
         sr.values.forEach(function(v,i){var x=labels.length>1?padL+cw*i/(labels.length-1):padL+cw/2;var y=padT+ch-ch*frac(v,max);pts.push(x+','+y);});
         svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+sr.color+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
-        pts.forEach(function(pt,i){var a=pt.split(',');svg+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="var(--surface)" stroke="'+sr.color+'" stroke-width="4"><title>'+esc(labels[i])+' · '+num(sr.values[i])+'</title></circle><text x="'+a[0]+'" y="'+(Number(a[1])-11)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--heading)">'+num(sr.values[i])+'</text>';});
+        pts.forEach(function(pt,i){var a=pt.split(',');svg+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="var(--surface)" stroke="'+sr.color+'" stroke-width="4"><title>'+esc(labels[i])+' · '+num(sr.values[i])+'</title></circle><text x="'+a[0]+'" y="'+(Number(a[1])-11)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--heading)">'+num(sr.values[i])+'</text>';});
       });
     }
-    labels.forEach(function(l,i){var x=mode==='bars'?padL+cw*(i+0.5)/labels.length:(labels.length>1?padL+cw*i/(labels.length-1):padL+cw/2);svg+='<text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+esc(l)+'</text>';});
+    labels.forEach(function(l,i){var x=mode==='bars'?padL+cw*(i+0.5)/labels.length:(labels.length>1?padL+cw*i/(labels.length-1):padL+cw/2);svg+='<text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="11.5" fill="var(--muted)">'+esc(l)+'</text>';});
     return svg+'</svg>';
   }
   function chart(title,labels,series,opts){
@@ -168,7 +171,7 @@
     var id='lr-chart-'+(++chartSeq);chartData[id]={labels:labels,series:series,logScale:!!opts.logScale};
     var legend=series.map(function(sr){return '<span><i class="lr-swatch" style="background:'+sr.color+'"></i>'+esc(sr.name)+'</span>';}).join('');
     var toggle=opts.toggle?'<div class="lr-mode" role="group" aria-label="Chart display"><button type="button" data-mode="bars" aria-pressed="'+(mode==='bars')+'">Bars</button><button type="button" data-mode="lines" aria-pressed="'+(mode==='lines')+'">Lines</button></div>':'';
-    return '<div class="lr-card lr-chart" id="'+id+'">'+toggle+'<h3>'+esc(title)+'</h3><div class="lr-chart-body">'+chartSVG(labels,series,mode,opts.logScale)+'</div><div class="lr-legend">'+legend+'</div></div>';
+    return '<div class="lr-card lr-chart" id="'+id+'"><div class="lr-chart-head"><h3>'+esc(title)+'</h3>'+toggle+'</div><div class="lr-chart-body">'+chartSVG(labels,series,mode,opts.logScale)+'</div><div class="lr-legend">'+legend+'</div></div>';
   }
   root.addEventListener('click',function(e){
     var btn=e.target.closest?e.target.closest('.lr-mode button'):null;if(!btn)return;
@@ -177,7 +180,7 @@
     card.querySelector('.lr-chart-body').innerHTML=chartSVG(d.labels,d.series,btn.getAttribute('data-mode'),d.logScale);
   });
   if(window.__lrOverview){
-    document.getElementById('lr-overview-chart').innerHTML=chart('Reach & engagement — lifetime totals, LinkedIn API',window.__lrOverview.labels,[{name:'Count (log scale) — separate lifetime totals, not a time series',color:'var(--link)',values:window.__lrOverview.values}],{mode:'bars',logScale:true});
+    document.getElementById('lr-overview-chart').innerHTML=chart('Reach & engagement — lifetime totals, LinkedIn API',window.__lrOverview.labels,[{name:'Count (log scale) — separate lifetime totals, not a time series',color:'var(--link)',values:window.__lrOverview.values}],{mode:'bars',logScale:true,toggle:true});
   }
   function postsChart(posts){
     if(!posts||!posts.length) return '';
