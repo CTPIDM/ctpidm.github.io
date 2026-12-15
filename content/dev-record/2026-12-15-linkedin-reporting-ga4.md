@@ -10,6 +10,6 @@ summary: "LinkedIn Reporting toggle live with real API data and Bars | Lines cha
 - Buttons, chart series, grid, labels and panels are locked to the site template CSS variables across all themes — no hardcoded colours in the reporting block.
 - Reporting only: comments on the LinkedIn page stay off. Engagement is reported as numbers.
 - Hero rotator captions fixed. The photos were correct; the captions had drifted — 62 captions for 73 slides meant every caption from slide 6 onward sat on the wrong photo and the last 11 slides were blank. Captions now derive from each slide's own alt text, so a caption cannot drift onto another photo when slides are inserted. All 73 slides audited.
-- Google Analytics 4 is wired site-wide under CTP Energy, measuring the site itself — visitors, sources, top pages, devices — alongside the LinkedIn showcase reporting. A Site performance view was added to the reporting block; it shows real GA data only as it collects, no placeholder figures.
+- Google Analytics 4 is wired site-wide, measuring the site itself — visitors, sources, top pages, devices — alongside the LinkedIn showcase reporting. A Site performance view was added to the reporting block; it shows real GA data only as it collects, no placeholder figures.
 - Privacy policy updated for GA4 (cookies, aggregate collection, opt-out) and linked in the footer on every page: /privacy/.
 - The CTP Disclosure Meter LinkedIn app was approved for Community Management API Development Tier access.
