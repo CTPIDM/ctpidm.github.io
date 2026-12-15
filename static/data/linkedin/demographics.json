@@ -1,0 +1,203 @@
+{
+ "status": "ok",
+ "view": "demographics",
+ "updated": "2026-12-15",
+ "organization": "urn:li:organization:116056463",
+ "followers_total": 66,
+ "breakdowns": {
+  "Industry": [
+   {
+    "name": "Computer Software",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Management Consulting",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Higher Education",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Research",
+    "followers": 4,
+    "organic": 4,
+    "paid": 0
+   },
+   {
+    "name": "Defense & Space",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Entertainment",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Civil Engineering",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   }
+  ],
+  "Seniority": [
+   {
+    "name": "Senior",
+    "followers": 19,
+    "organic": 19,
+    "paid": 0
+   },
+   {
+    "name": "Entry",
+    "followers": 15,
+    "organic": 15,
+    "paid": 0
+   },
+   {
+    "name": "Director",
+    "followers": 7,
+    "organic": 7,
+    "paid": 0
+   },
+   {
+    "name": "CXO",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Owner",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Manager",
+    "followers": 3,
+    "organic": 3,
+    "paid": 0
+   },
+   {
+    "name": "Unpaid",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "VP",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ],
+  "Function": [
+   {
+    "name": "Business Development",
+    "followers": 14,
+    "organic": 14,
+    "paid": 0
+   },
+   {
+    "name": "Engineering",
+    "followers": 9,
+    "organic": 9,
+    "paid": 0
+   },
+   {
+    "name": "Research",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Sales",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Education",
+    "followers": 3,
+    "organic": 3,
+    "paid": 0
+   },
+   {
+    "name": "Operations",
+    "followers": 3,
+    "organic": 3,
+    "paid": 0
+   },
+   {
+    "name": "Administrative",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Information Technology",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   }
+  ],
+  "Company size": [
+   {
+    "name": "201–500 employees",
+    "followers": 10,
+    "organic": 10,
+    "paid": 0
+   },
+   {
+    "name": "10,001+ employees",
+    "followers": 8,
+    "organic": 8,
+    "paid": 0
+   },
+   {
+    "name": "51–200 employees",
+    "followers": 7,
+    "organic": 7,
+    "paid": 0
+   },
+   {
+    "name": "11–50 employees",
+    "followers": 6,
+    "organic": 6,
+    "paid": 0
+   },
+   {
+    "name": "2–10 employees",
+    "followers": 6,
+    "organic": 6,
+    "paid": 0
+   },
+   {
+    "name": "501–1,000 employees",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "1 employee",
+    "followers": 4,
+    "organic": 4,
+    "paid": 0
+   },
+   {
+    "name": "1,001–5,000 employees",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ]
+ }
+}

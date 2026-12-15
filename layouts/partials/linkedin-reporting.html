@@ -1,0 +1,187 @@
+{{ $m := .Site.Data.disclosure_meter }}
+<style>
+#linkedin-reporting a{overflow-wrap:anywhere}
+#linkedin-reporting .lr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#linkedin-reporting .lr-tab{appearance:none;border:1px solid var(--border-soft);background:var(--btn-bg);color:var(--text);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px}
+#linkedin-reporting .lr-tab[aria-selected="true"]{background:var(--link);color:var(--surface);border-color:var(--link)}
+#linkedin-reporting .lr-tab .lr-lz{font-weight:400;font-size:11px;opacity:.75;margin-left:5px}
+#linkedin-reporting .lr-panel{display:none}
+#linkedin-reporting .lr-panel.on{display:block}
+#linkedin-reporting .lr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#linkedin-reporting .lr-card{border:1px solid var(--border-soft);background:var(--surface);border-radius:10px;padding:14px 16px}
+#linkedin-reporting .lr-card h3{margin:0 0 10px;font-size:16px;color:var(--heading)}
+#linkedin-reporting .lr-card h3 span{color:var(--muted);font-weight:400;font-size:13px}
+#linkedin-reporting .lr-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+#linkedin-reporting .lr-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+#linkedin-reporting .lr-value{font-size:30px;font-weight:700;line-height:1.15;color:var(--heading)}
+#linkedin-reporting .lr-sub{font-size:12px;color:var(--muted)}
+#linkedin-reporting .lr-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+#linkedin-reporting .lr-lazy{border:1px dashed var(--border-soft);border-radius:10px;padding:22px 16px;text-align:center;color:var(--muted);line-height:1.55}
+#linkedin-reporting .lr-lazy b{color:var(--heading)}
+#linkedin-reporting .lr-rows{width:100%;border-collapse:collapse;font-size:14px}
+#linkedin-reporting .lr-rows td,#linkedin-reporting .lr-rows th{padding:9px 6px;border-bottom:1px solid var(--border-soft);text-align:left;overflow-wrap:anywhere}
+#linkedin-reporting .lr-rows th{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+#linkedin-reporting .lr-rows td.lr-num{white-space:nowrap;text-align:right}
+#linkedin-reporting .dm-ticker{overflow:hidden;white-space:nowrap;background:var(--blue-wash);border:1px solid var(--border-soft);border-left:4px solid var(--link);border-radius:8px;padding:10px 0;margin:0 0 14px}
+#linkedin-reporting .dm-track{display:inline-block;animation:lr-scroll 26s linear infinite}
+#linkedin-reporting .dm-track span{font-size:15px;margin-right:10px}
+#linkedin-reporting .dm-track b{color:var(--link)}
+#linkedin-reporting .dm-track i{color:var(--muted);font-style:normal;margin-right:10px}
+@keyframes lr-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#linkedin-reporting .dm-track{animation:none}}
+@media (max-width:700px){#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
+</style>
+<section class="block" id="linkedin-reporting" aria-label="LinkedIn Reporting">
+  <div class="block-title">LinkedIn Reporting &mdash; {{ $m.linkedin.page }}</div>
+  <div class="block-body">
+    <p>How far the disclosure message is spreading on LinkedIn. Pick a view &mdash; each one loads only when opened, so the homepage stays light.</p>
+    <div class="lr-tabs" role="tablist" aria-label="LinkedIn reporting views">
+      <button type="button" class="lr-tab" role="tab" aria-selected="true" data-p="overview">Overview</button>
+      <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="posts" data-src="/data/linkedin/posts.json">Posts<span class="lr-lz">loads on open</span></button>
+      <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="followers" data-src="/data/linkedin/followers.json">Followers<span class="lr-lz">loads on open</span></button>
+      <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="demographics" data-src="/data/linkedin/demographics.json">Demographics<span class="lr-lz">loads on open</span></button>
+      <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="meter" data-src="/data/disclosure_meter.json">Disclosure Meter<span class="lr-lz">loads on open</span></button>
+    </div>
+
+    <div class="lr-panel on" id="lr-p-overview" role="tabpanel">
+      <div class="lr-grid">
+        <div class="lr-card">
+          <h3>LinkedIn <span>&mdash; {{ $m.linkedin.page }}</span></h3>
+          <div class="lr-stats">
+            <div><div class="lr-label">Searches this week</div><div class="lr-value">{{ $m.linkedin.searches_this_week }}</div><div class="lr-sub">Page notification, Dec 2, 2026</div></div>
+            <div><div class="lr-label">Followers</div><div class="lr-value">{{ $m.linkedin.followers }}</div><div class="lr-sub">LinkedIn API, {{ $m.updated }}</div></div>
+            <div><div class="lr-label">Page views</div><div class="lr-value">{{ $m.linkedin.page_views }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="lr-label">Impressions &middot; Clicks</div><div class="lr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.impressions }} &middot; {{ $m.linkedin.clicks }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
+          </div>
+        </div>
+        <div class="lr-card">
+          <h3>At a glance</h3>
+          <div class="lr-stats">
+            <div><div class="lr-label">Reporting views</div><div class="lr-value">5</div><div class="lr-sub">Toggle above, lazy-loaded</div></div>
+            <div><div class="lr-label">Page-load cost</div><div class="lr-value">1</div><div class="lr-sub">Only this Overview panel</div></div>
+            <div><div class="lr-label">Updated</div><div class="lr-value" style="font-size:20px;padding-top:6px">{{ $m.updated }}</div><div class="lr-sub">Refreshes on the data run</div></div>
+            <div><div class="lr-label">Source</div><div class="lr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="lr-sub">Community Management, dev tier</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="lr-note">Overview is the only panel in the initial page load. Posts, Followers, Demographics and the Disclosure Meter each fetch a separate small JSON file on first open and are cached after that.</p>
+    </div>
+
+    <div class="lr-panel" id="lr-p-posts" role="tabpanel"><div class="lr-lazy"><b>Posts</b> &mdash; loads when opened.</div></div>
+    <div class="lr-panel" id="lr-p-followers" role="tabpanel"><div class="lr-lazy"><b>Followers</b> &mdash; loads when opened.</div></div>
+    <div class="lr-panel" id="lr-p-demographics" role="tabpanel"><div class="lr-lazy"><b>Demographics</b> &mdash; loads when opened.</div></div>
+    <div class="lr-panel" id="lr-p-meter" role="tabpanel"><div class="lr-lazy"><b>Disclosure Meter</b> &mdash; loads when opened.</div></div>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.getElementById('linkedin-reporting');
+  if(!root) return;
+  var loaded={};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function awaiting(panel,title,msg){
+    panel.innerHTML='<div class="lr-lazy"><b>'+esc(title)+'</b> &mdash; awaiting authorization.<br>'+esc(msg||'')+'</div>';
+  }
+  function stat(label,value,sub){
+    return '<div><div class="lr-label">'+esc(label)+'</div><div class="lr-value">'+esc(value)+'</div><div class="lr-sub">'+esc(sub)+'</div></div>';
+  }
+  function renderMeter(panel,d){
+    var li=d.linkedin||{},gh=d.github||{};
+    var tick='<span><b>'+esc(li.searches_this_week)+'</b> searches this week</span><i>&bull;</i><span><b>'+esc(li.followers)+'</b> LinkedIn followers</span><i>&bull;</i><span><b>'+esc(gh.views_14d)+'</b> repo views &middot; 14 days</span><i>&bull;</i><span><b>'+esc(gh.clones_14d)+'</b> clones &middot; 14 days</span><i>&bull;</i>';
+    panel.innerHTML=
+      '<p>How far the disclosure message is spreading &mdash; LinkedIn on top, GitHub below. Updated as the numbers come in.</p>'+
+      '<div class="dm-ticker" aria-label="Disclosure Meter ticker"><div class="dm-track">'+tick+tick+'</div></div>'+
+      '<div class="lr-grid">'+
+      '<div class="lr-card"><h3>LinkedIn <span>&mdash; '+esc(li.page)+'</span></h3><div class="lr-stats">'+
+        stat('Searches this week',li.searches_this_week,'First week tracked')+
+        stat('Followers',li.followers,'Page followers')+
+        stat('Page views',li.page_views,'Lifetime, LinkedIn API')+
+        stat('Impressions · Clicks',(li.impressions||'—')+' · '+(li.clicks||'—'),'Lifetime, LinkedIn API')+
+      '</div><p class="lr-note">Searches figure from the page notification, Dec 2, 2026. Followers checked Dec 2, 2026. The searches number only moves when a new notification is logged; the rest refresh once the LinkedIn connection is authorized.</p></div>'+
+      '<div class="lr-card"><h3>GitHub <span>&mdash; '+esc(gh.org)+' / '+esc(gh.repo)+'</span></h3><div class="lr-stats">'+
+        stat('Repo views · 14 days',gh.views_14d,gh.uniques_14d+' unique visitor')+
+        stat('Clones · 14 days',gh.clones_14d,gh.cloners_14d+' unique cloners')+
+        stat('Stars · site repo',gh.stars_repo,gh.stars_org+' star across the CTPIDM org')+
+        stat('Forks · site repo',gh.forks_repo,'Open-source movement, early days')+
+      '</div><p class="lr-note">Source: GitHub repo traffic, last 14 days, checked Dec 2, 2026. GitHub only keeps 14 days of traffic, so the meter snapshots it regularly to build the history.</p></div>'+
+      '</div>'+
+      '<p class="lr-note">Last updated '+esc(d.updated)+'. No Facebook section &mdash; there is no Disclosure Movement page there to measure yet.</p>';
+  }
+  function renderRows(panel,title,rows){
+    if(!rows||!rows.length){awaiting(panel,title,'No data yet.');return;}
+    var keys=Object.keys(rows[0]);
+    var html='<div class="lr-card"><h3>'+esc(title)+'</h3><table class="lr-rows"><thead><tr>';
+    keys.forEach(function(k){html+='<th>'+esc(k)+'</th>';});
+    html+='</tr></thead><tbody>';
+    rows.forEach(function(r){html+='<tr>';keys.forEach(function(k){html+='<td>'+esc(r[k])+'</td>';});html+='</tr>';});
+    panel.innerHTML=html+'</tbody></table></div>';
+  }
+  function num(n){return Number(n||0).toLocaleString('en-US');}
+  function renderPosts(panel,d){
+    var L=d.lifetime||{};
+    var html='<div class="lr-grid" style="margin-bottom:14px"><div class="lr-card"><h3>Lifetime <span>&mdash; '+(d.total_posts||0)+' posts</span></h3><div class="lr-stats">'+
+      stat('Impressions',num(L.impressions),num(L.unique_impressions)+' unique')+
+      stat('Clicks',num(L.clicks),'Engagement '+(L.engagement_pct||0)+'%')+
+      stat('Reactions',num(L.reactions),'Lifetime')+
+      stat('Shares',num(L.shares),'Lifetime')+
+      '</div></div><div class="lr-card"><h3>Recent posts</h3><p class="lr-note">Latest '+(d.posts||[]).length+' posts with per-post impressions, clicks and engagement. Updated '+esc(d.updated)+'.</p></div></div>';
+    html+='<div class="lr-card"><table class="lr-rows"><thead><tr><th>Date</th><th>Post</th><th>Impr.</th><th>Clicks</th><th>React.</th><th>Engage</th></tr></thead><tbody>';
+    (d.posts||[]).forEach(function(p){
+      html+='<tr><td class="lr-num">'+esc(p.date)+'</td><td><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></td><td>'+num(p.impressions)+'</td><td>'+num(p.clicks)+'</td><td>'+num(p.reactions)+'</td><td>'+esc(p.engagement_pct)+'%</td></tr>';
+    });
+    panel.innerHTML=html+'</tbody></table></div>';
+  }
+  function renderFollowers(panel,d){
+    panel.innerHTML='<div class="lr-grid"><div class="lr-card"><h3>Followers</h3><div class="lr-stats">'+
+      stat('Total followers',num(d.followers_total),'Updated '+d.updated)+
+      stat('Organic',num(d.organic),'Paid '+num(d.paid)+' · seniority breakdown')+
+      stat('Page views',num(d.page_views),'Lifetime')+
+      stat('Desktop · Mobile',num(d.page_views_desktop)+' · '+num(d.page_views_mobile),'Page views split')+
+      '</div></div><div class="lr-card"><h3>Growth</h3><p class="lr-note">Follower total is read live from LinkedIn on each data run. The growth series builds from these snapshots over time.</p></div></div>';
+  }
+  function renderDemographics(panel,d){
+    var html='<div class="lr-grid">';
+    Object.keys(d.breakdowns||{}).forEach(function(cat){
+      var rows=d.breakdowns[cat]||[]; var max=rows.length?rows[0].followers:1;
+      html+='<div class="lr-card"><h3>'+esc(cat)+'</h3><table class="lr-rows"><tbody>';
+      rows.forEach(function(r){
+        var pct=Math.round(100*r.followers/max);
+        html+='<tr><td>'+esc(r.name)+'</td><td style="width:38%"><div style="height:10px;background:var(--border-soft);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:'+pct+'%;background:var(--link)"></i></div></td><td>'+num(r.followers)+'</td></tr>';
+      });
+      html+='</tbody></table></div>';
+    });
+    panel.innerHTML=html+'</div><p class="lr-note">Top follower breakdowns from LinkedIn, updated '+esc(d.updated)+'. Counts are followers in each group; groups overlap, so they do not sum to the follower total.</p>';
+  }
+  function load(tab){
+    var name=tab.getAttribute('data-p'),src=tab.getAttribute('data-src');
+    if(!src||loaded[name]) return;
+    loaded[name]=true;
+    var panel=document.getElementById('lr-p-'+name);
+    panel.innerHTML='<div class="lr-lazy">Loading&hellip;</div>';
+    fetch(src,{headers:{'Accept':'application/json'}}).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function(d){
+      if(name==='meter'){renderMeter(panel,d);return;}
+      if(d.status==='awaiting_authorization'){awaiting(panel,tab.textContent.replace('loads on open','').trim(),d.message);return;}
+      if(name==='posts'){renderPosts(panel,d);return;}
+      if(name==='followers'){renderFollowers(panel,d);return;}
+      if(name==='demographics'){renderDemographics(panel,d);return;}
+      renderRows(panel,name,d.rows||[]);
+    }).catch(function(){
+      loaded[name]=false;
+      panel.innerHTML='<div class="lr-lazy"><b>Couldn&rsquo;t load.</b><br>Try opening this view again.</div>';
+    });
+  }
+  root.querySelectorAll('.lr-tab').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      root.querySelectorAll('.lr-tab').forEach(function(x){x.setAttribute('aria-selected','false');});
+      tab.setAttribute('aria-selected','true');
+      root.querySelectorAll('.lr-panel').forEach(function(p){p.classList.remove('on');});
+      document.getElementById('lr-p-'+tab.getAttribute('data-p')).classList.add('on');
+      var lz=tab.querySelector('.lr-lz'); if(lz) lz.remove();
+      load(tab);
+    });
+  });
+})();
+</script>
