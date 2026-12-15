@@ -1,4 +1,4 @@
-/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 62
+/* CTPIDM hero carousel — CTPVerse-style rotating banner over the 73
    UFO/UAP and CTP images. True dissolve: the incoming slide goes fully
    opaque UNDERNEATH, the outgoing slide melts away on top over 1s.
    Random auto-advance every 5 seconds (dissolve to a random slide,
@@ -11,70 +11,25 @@
 (function(){
   var banner=document.getElementById('hero-banner');
   if(!banner) return;
-  var captions=[
-    'Disc craft over palm trees \u00b7 Green-tinted capture',
-    'Paperboy, 1976 \u00b7 Cigar-shaped UFO overhead \u00b7 Artist\u0027s reconstruction \u00b7 UFO Chronicles Podcast, Ep. 168',
-    'Esp\u00edrito Santo, Brazil, May 29, 1991',
-    'Triangular CTP Space Systems craft',
-    'Mixquic, Mexico, November 2, 2004',
-    'The Rocket Tyranny Equation infographic',
-    'Beijing, China, February 3, 1995',
-    'CTP Space Systems, CTP Space Cruiser',
-    'Kannarraville, Utah, USA, June 6, 1996',
-    'Resofactor and CTP Craft',
-    'Santa Monica, California, USA, 1990',
-    'C-Energy orbs',
-    'Scottsdale, Arizona, USA, October 3, 1995',
-    'Sun and Earth, gravity',
-    'Topanga Canyon, California, USA, 1997',
-    'UFO over airport, second view',
-    'Gulf Breeze, Florida, USA, 1994',
-    'CTP Space Cruiser\u2122',
-    'Denver, Colorado, USA, 1991',
-    'CTPcraft w/ CEMAS\u2122 Arrays',
-    'Tepoztl\u00e1n, Mexico, June 7, 1992',
-    'CTPcraft maneuvers',
-    'Fyffe, Alabama, USA, 1976',
-    'CTP space cruiser',
-    'Bryce Canyon, Utah, USA, July 1996',
-    'CTP gravitics \u2014 manned space travel, transformed',
-    'Milan, Italy, November 27, 2004',
-    'CTP Energy Science \u2014 the book',
-    'Milan, Italy, May 8, 2005',
-    'CTP-EOS Installer',
-    'Canaima, Venezuela, 1990',
-    'CTP EXO \u2014 next-gen exo-space exploration',
-    'Cylindrical craft \u2014 CTP Spaceliner\u2122 \u2014 New York, 1950',
-    'CTP Industrial Space Platform \u2014 blueprint',
-    'CTP and the telescope',
-    'CTP University lecture hall',
-    'CTP Spaceliner\u2122',
-    'CTP diamond craft',
-    'CTP Space Systems platform',
-    'CTP Space Systems diamond craft',
-    'Three CTP orbs, white, blue and black',
-    'CE entity, chrome with green glowing eyes and green holographic data panels',
-    'Wireframe CE entity in profile holding a glowing orb with a small figure inside, above the clouds',
-    'UFOs over the White House',
-    'Silver disc UFO over snow-capped mountains',
-    'CTP craft CEMAS arrays',
-    'Bright orb craft in a grey sky',
-    'Dark disc craft with dome and blue light',
-    'Metallic sphere craft in a cloudy blue sky',
-    'Classic saucer craft with dome',
-    'Dark sphere craft above trees',
-    'Dark disc craft in a grey sky',
-    'Distant orb craft above trees',
-    'Bright sphere craft above a power line',
-    'Red disc near St. George — Cosmo Special, 1974',
-    'Flying saucer visiting a temple — Cosmo Special, 1974',
-    'UFO light trails — Cosmo Special, 1974',
-    'Writing lights — Cosmo Special, 1974',
-    'Disc over a cliff — Cosmo Special, 1974',
-    'Flying saucer over Oregon — Cosmo Special, 1974',
-    'Reticle sighting — Cosmo Special, 1974',
-    'Belgium, 1989\u20131990 \u00b7 Three lights in triangular formation over a night road \u00b7 Artist\u0027s reconstruction'
+  /* Captions are derived from each slide's own img alt text, so a caption
+     can never drift onto the wrong photo when slides are inserted or
+     appended (the old index-aligned array did exactly that: 62 captions
+     for 73 slides, every caption from slide 6 on sat on the wrong image
+     and slides 63-73 were blank). Richer wording for three slides is
+     keyed by alt-text prefix, not by position. */
+  var captionOverrides=[
+    ['Disc-shaped UFO over palm trees', 'Disc craft over palm trees \u00b7 Green-tinted capture'],
+    ['Paperboy, 1976', 'Paperboy, 1976 \u00b7 Cigar-shaped UFO overhead \u00b7 Artist\u0027s reconstruction \u00b7 UFO Chronicles Podcast, Ep. 168'],
+    ['Belgium, 1989', 'Belgium, 1989\u20131990 \u00b7 Three lights in triangular formation over a night road \u00b7 Artist\u0027s reconstruction']
   ];
+  function captionFor(slide){
+    var img=slide.querySelector('img');
+    var alt=img ? (img.getAttribute('alt')||'') : '';
+    for(var i=0;i<captionOverrides.length;i++){
+      if(alt.indexOf(captionOverrides[i][0])===0) return captionOverrides[i][1];
+    }
+    return alt;
+  }
   var slides=[].slice.call(banner.querySelectorAll('.hero-slide'));
   var captionEl=document.getElementById('heroCaption');
   var countEl=document.getElementById('heroCount');
@@ -134,12 +89,12 @@
         if(link){ link.setAttribute('tabindex','-1'); link.style.pointerEvents='none'; }
       }
     });
-    if(captionEl) captionEl.textContent=captions[heroIdx]||'';
+    if(captionEl) captionEl.textContent=captionFor(nextSlide);
     if(countEl) countEl.textContent='Hero '+(heroIdx+1)+' of '+slides.length;
     if(manual) restart();
   }
   /* Auto-advance is RANDOM: each automatic step dissolves to a random
-     slide (never the one showing), so the Hero X of 62 counter jumps and
+     slide (never the one showing), so the Hero X of 73 counter jumps and
      the rotation never repeats a pattern. The prev / next arrows and
      swipes stay linear through DOM order as well. */
   function nextHero(){
