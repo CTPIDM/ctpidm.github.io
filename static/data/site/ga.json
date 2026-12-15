@@ -1,7 +1,6 @@
 {
  "status": "collecting",
  "updated": "2026-12-15",
- "measurement_id": "G-VVHB0243PE",
  "since": "2026-12-15",
  "message": "GA4 switched on 2026-12-15 and is collecting. Daily pull awaits Data API access (service account Viewer)."
 }

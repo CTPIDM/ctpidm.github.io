@@ -2,7 +2,6 @@
  "status": "ok",
  "view": "demographics",
  "updated": "2026-12-15",
- "organization": "urn:li:organization:116056463",
  "followers_total": 66,
  "breakdowns": {
   "Industry": [
@@ -151,7 +150,7 @@
   ],
   "Company size": [
    {
-    "name": "201–500 employees",
+    "name": "201\u2013500 employees",
     "followers": 10,
     "organic": 10,
     "paid": 0
@@ -163,25 +162,25 @@
     "paid": 0
    },
    {
-    "name": "51–200 employees",
+    "name": "51\u2013200 employees",
     "followers": 7,
     "organic": 7,
     "paid": 0
    },
    {
-    "name": "11–50 employees",
+    "name": "11\u201350 employees",
     "followers": 6,
     "organic": 6,
     "paid": 0
    },
    {
-    "name": "2–10 employees",
+    "name": "2\u201310 employees",
     "followers": 6,
     "organic": 6,
     "paid": 0
    },
    {
-    "name": "501–1,000 employees",
+    "name": "501\u20131,000 employees",
     "followers": 5,
     "organic": 5,
     "paid": 0
@@ -193,7 +192,7 @@
     "paid": 0
    },
    {
-    "name": "1,001–5,000 employees",
+    "name": "1,001\u20135,000 employees",
     "followers": 1,
     "organic": 1,
     "paid": 0
