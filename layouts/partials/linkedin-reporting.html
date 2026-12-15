@@ -14,6 +14,9 @@
 #linkedin-reporting .lr-card h3{margin:0 0 10px;font-size:16px;color:var(--heading)}
 #linkedin-reporting .lr-card h3 span{color:var(--muted);font-weight:400;font-size:13px}
 #linkedin-reporting .lr-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+#linkedin-reporting .lr-site{width:100%;box-sizing:border-box}
+#linkedin-reporting .lr-site-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+#linkedin-reporting .lr-site-stats .lr-value{overflow-wrap:anywhere}
 #linkedin-reporting .lr-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 #linkedin-reporting .lr-value{font-size:30px;font-weight:700;line-height:1.15;color:var(--heading)}
 #linkedin-reporting .lr-sub{font-size:12px;color:var(--muted)}
@@ -53,7 +56,7 @@
 #linkedin-reporting .lr-hbar .lr-hcount{font-weight:700;color:var(--heading);white-space:nowrap}
 #linkedin-reporting .lr-hbar .lr-htrack{grid-column:1/-1;height:12px;border:1px solid var(--border-soft);border-radius:3px;background:var(--surface);overflow:hidden}
 #linkedin-reporting .lr-hbar .lr-hfill{height:100%;background:var(--link);border-radius:2px}
-@media (max-width:700px){#linkedin-reporting .lr-chart{padding:14px 12px 10px}#linkedin-reporting .lr-chart-head h3{font-size:15px}#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(5),#linkedin-reporting .lr-rows td:nth-child(5){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
+@media (max-width:700px){#linkedin-reporting .lr-site-stats{grid-template-columns:1fr 1fr}#linkedin-reporting .lr-chart{padding:14px 12px 10px}#linkedin-reporting .lr-chart-head h3{font-size:15px}#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(5),#linkedin-reporting .lr-rows td:nth-child(5){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
 </style>
 <section class="block" id="linkedin-reporting" aria-label="LinkedIn Reporting">
   <div class="block-title">LinkedIn Reporting &mdash; {{ $m.linkedin.page }}</div>
@@ -246,17 +249,18 @@
   }
   function renderSite(panel,d){
     if(d.status!=='ok'){
-      panel.innerHTML='<div class="lr-card"><h3>Site performance <span>Google Analytics 4</span></h3><p class="lr-note" style="margin-top:0">Site analytics switched on '+(esc(d.since||'2026-12-15'))+' and is now collecting. Visitor, session, pageview, source and device numbers appear here from the daily Google Analytics pull &mdash; real GA data only, no placeholder figures. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p></div>';
+      panel.innerHTML='<div class="lr-card lr-site"><h3>Site performance <span>Google Analytics 4</span></h3><p class="lr-note" style="margin-top:0">Site analytics switched on '+(esc(d.since||'2026-12-15'))+' and is now collecting. Visitor, session, pageview, source and device numbers appear here from the daily Google Analytics pull &mdash; real GA data only, no placeholder figures. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p></div>';
       return;
     }
     var t=d.totals||{},daily=d.daily||[];
-    var html='<div class="lr-grid" style="margin-bottom:14px"><div class="lr-card"><h3>Site performance <span>Google Analytics 4 &mdash; '+esc(d.range||'')+'</span></h3><div class="lr-stats">'+
+    var html='<div class="lr-card lr-site" style="margin-bottom:14px"><h3>Site performance <span>Google Analytics 4 &mdash; '+esc(d.range||'')+'</span></h3><div class="lr-site-stats">'+
       stat('Visitors',num(t.visitors),'Active users')+
       stat('Sessions',num(t.sessions),'Visits')+
       stat('Pageviews',num(t.pageviews),'Pages viewed')+
       stat('Updated',d.updated,'Daily GA pull')+
-      '</div></div>'+
-      hbars('Devices — visitors',d.devices,'device','activeUsers')+'</div>';
+      '</div></div>';
+    var dev=hbars('Devices — visitors',d.devices,'device','activeUsers');
+    if(dev){html+='<div style="margin-bottom:14px">'+dev+'</div>';}
     var rt=d.realtime||[];
     if(rt.length){
       html+='<div style="margin-bottom:14px">'+chart('Active now — last 30 minutes',
