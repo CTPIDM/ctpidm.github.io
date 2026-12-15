@@ -57,10 +57,10 @@
         <div class="lr-card">
           <h3>At a glance</h3>
           <div class="lr-stats">
-            <div><div class="lr-label">Reporting views</div><div class="lr-value">5</div><div class="lr-sub">Toggle above, lazy-loaded</div></div>
-            <div><div class="lr-label">Page-load cost</div><div class="lr-value">1</div><div class="lr-sub">Only this Overview panel</div></div>
+            <div><div class="lr-label">Total posts</div><div class="lr-value">{{ $m.linkedin.total_posts }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="lr-label">Reactions &middot; Shares</div><div class="lr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.reactions }} &middot; {{ $m.linkedin.shares }}</div><div class="lr-sub">Engagement {{ $m.linkedin.engagement_pct }}%</div></div>
             <div><div class="lr-label">Updated</div><div class="lr-value" style="font-size:20px;padding-top:6px">{{ $m.updated }}</div><div class="lr-sub">Refreshes on the data run</div></div>
-            <div><div class="lr-label">Source</div><div class="lr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="lr-sub">Community Management, dev tier</div></div>
+            <div><div class="lr-label">Source</div><div class="lr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="lr-sub">Org 116056463, live data run</div></div>
           </div>
         </div>
       </div>
