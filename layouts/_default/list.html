@@ -8,9 +8,13 @@
               <img src="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v8-800.jpg" srcset="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v8-800.jpg 800w, https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v8.jpg 1920w" sizes="(max-width:800px) 100vw, 800px" alt="CTPIDM Presents — CTP Is Disclosure Movement Articles" width="1920" height="1281" style="width:100%;height:auto;display:block;margin-bottom:12px" />
               <h2 class="sec">Articles from the CTP Is Disclosure Movement repository</h2>
               {{ .Content }}
-              <div style="display:flex;justify-content:flex-end;gap:6px;margin:12px 0" role="group" aria-label="Articles view">
-                <button type="button" id="articles-list-btn" aria-pressed="false" style="background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--border-soft);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit">List</button>
-                <button type="button" id="articles-grid-btn" aria-pressed="true" style="background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--border-soft);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit">Grid</button>
+              <div class="articles-toolbar" role="group" aria-label="Articles view">
+                <span class="articles-toolbar-label">View:</span>
+                <span class="articles-view-toggle">
+                  <button type="button" id="articles-list-btn" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>List</button>
+                  <button type="button" id="articles-grid-btn" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>Grid</button>
+                </span>
+                <span class="articles-toolbar-note">{{ len .Pages }} articles</span>
               </div>
               <div id="articles-wrap" class="articles-grid">
               {{ range .Pages.ByDate.Reverse }}
@@ -27,6 +31,17 @@
               {{ end }}
               </div>
               <style>
+              /* Featured List/Grid toolbar, Magazine/FIN-DSP style, theme-locked. */
+              .articles-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0;padding:12px 14px;border:1px solid var(--border-soft);background:var(--surface)}
+              .articles-toolbar-label{font-size:16px;font-weight:700;color:var(--heading)}
+              .articles-view-toggle{display:inline-flex;border:1px solid var(--border-soft);border-radius:6px;overflow:hidden}
+              .articles-view-toggle button{display:inline-flex;align-items:center;gap:8px;padding:10px 26px;border:0;background:var(--btn-bg);color:var(--btn-text);cursor:pointer;font:inherit;font-size:16px;font-weight:700;line-height:1}
+              .articles-view-toggle button+button{border-left:1px solid var(--border-soft)}
+              .articles-view-toggle button svg{width:16px;height:16px;flex:none;fill:currentColor}
+              .articles-view-toggle button:hover{color:var(--link-hover)}
+              .articles-view-toggle button:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+              .articles-toolbar-note{margin-left:auto;font-size:14px;font-weight:700;color:var(--heading)}
+              @media(max-width:700px){.articles-toolbar{gap:10px;padding:10px}.articles-view-toggle{flex:1}.articles-view-toggle button{flex:1;justify-content:center;padding:12px 10px}.articles-toolbar-note{margin-left:0}}
               .articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
               .articles-list{display:flex;flex-direction:column;gap:10px}
               .articles-list .article-card a{display:flex;align-items:stretch}
@@ -34,6 +49,7 @@
               .articles-list .article-card-body{flex:1;min-width:0}
               @media(max-width:700px){.articles-grid{grid-template-columns:1fr}.articles-list .article-card a{flex-direction:column}.articles-list .article-card img{width:100%;flex:none}}
               #articles-list-btn[aria-pressed="true"],#articles-grid-btn[aria-pressed="true"]{background:var(--link);color:var(--surface)}
+              #articles-list-btn[aria-pressed="true"]:hover,#articles-grid-btn[aria-pressed="true"]:hover{color:var(--surface)}
               </style>
               <script>
               (function(){var w=document.getElementById('articles-wrap'),l=document.getElementById('articles-list-btn'),g=document.getElementById('articles-grid-btn');
