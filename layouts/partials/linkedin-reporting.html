@@ -267,7 +267,7 @@
     }
     html+='<div class="lr-grid">'+hbars('Sources — sessions',d.sources,'source','sessions')+
       hbars('Top pages — pageviews',d.top_pages,'page','screenPageViews')+'</div>';
-    html+='<p class="lr-note">Google Analytics 4, property '+esc(d.property_id)+', updated '+esc(d.updated)+'. Real GA data only. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p>';
+    html+='<p class="lr-note">Google Analytics 4, updated '+esc(d.updated)+'. Real GA data only. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p>';
     panel.innerHTML=html;
   }
   function load(tab){
