@@ -45,6 +45,11 @@
 #linkedin-reporting .lr-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--muted)}
 #linkedin-reporting .lr-legend span{display:inline-flex;align-items:center;gap:6px}
 #linkedin-reporting .lr-swatch{display:inline-block;width:12px;height:12px;border:1px solid var(--border-soft)}
+#linkedin-reporting .lr-hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;margin:0 0 9px;font-size:13px}
+#linkedin-reporting .lr-hbar .lr-hname{overflow-wrap:anywhere;color:var(--heading)}
+#linkedin-reporting .lr-hbar .lr-hcount{font-weight:700;color:var(--heading);white-space:nowrap}
+#linkedin-reporting .lr-hbar .lr-htrack{grid-column:1/-1;height:12px;border:1px solid var(--border-soft);border-radius:3px;background:var(--surface);overflow:hidden}
+#linkedin-reporting .lr-hbar .lr-hfill{height:100%;background:var(--link);border-radius:2px}
 @media (max-width:700px){#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(5),#linkedin-reporting .lr-rows td:nth-child(5){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
 </style>
 <section class="block" id="linkedin-reporting" aria-label="LinkedIn Reporting">
@@ -158,10 +163,12 @@
     labels.forEach(function(l,i){var x=mode==='bars'?padL+cw*(i+0.5)/labels.length:(labels.length>1?padL+cw*i/(labels.length-1):padL+cw/2);svg+='<text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+esc(l)+'</text>';});
     return svg+'</svg>';
   }
-  function lineChart(title,labels,series,logScale){
-    var id='lr-chart-'+(++chartSeq);chartData[id]={labels:labels,series:series,logScale:!!logScale};
+  function chart(title,labels,series,opts){
+    opts=opts||{};var mode=opts.mode||'lines';
+    var id='lr-chart-'+(++chartSeq);chartData[id]={labels:labels,series:series,logScale:!!opts.logScale};
     var legend=series.map(function(sr){return '<span><i class="lr-swatch" style="background:'+sr.color+'"></i>'+esc(sr.name)+'</span>';}).join('');
-    return '<div class="lr-card lr-chart" id="'+id+'"><div class="lr-mode" role="group" aria-label="Chart display"><button type="button" data-mode="bars" aria-pressed="false">Bars</button><button type="button" data-mode="lines" aria-pressed="true">Lines</button></div><h3>'+esc(title)+'</h3><div class="lr-chart-body">'+chartSVG(labels,series,'lines',logScale)+'</div><div class="lr-legend">'+legend+'</div></div>';
+    var toggle=opts.toggle?'<div class="lr-mode" role="group" aria-label="Chart display"><button type="button" data-mode="bars" aria-pressed="'+(mode==='bars')+'">Bars</button><button type="button" data-mode="lines" aria-pressed="'+(mode==='lines')+'">Lines</button></div>':'';
+    return '<div class="lr-card lr-chart" id="'+id+'">'+toggle+'<h3>'+esc(title)+'</h3><div class="lr-chart-body">'+chartSVG(labels,series,mode,opts.logScale)+'</div><div class="lr-legend">'+legend+'</div></div>';
   }
   root.addEventListener('click',function(e){
     var btn=e.target.closest?e.target.closest('.lr-mode button'):null;if(!btn)return;
@@ -170,14 +177,16 @@
     card.querySelector('.lr-chart-body').innerHTML=chartSVG(d.labels,d.series,btn.getAttribute('data-mode'),d.logScale);
   });
   if(window.__lrOverview){
-    document.getElementById('lr-overview-chart').innerHTML=lineChart('Reach & engagement — lifetime, LinkedIn API',window.__lrOverview.labels,[{name:'Count (log scale)',color:'var(--link)',values:window.__lrOverview.values}],true);
+    document.getElementById('lr-overview-chart').innerHTML=chart('Reach & engagement — lifetime totals, LinkedIn API',window.__lrOverview.labels,[{name:'Count (log scale) — separate lifetime totals, not a time series',color:'var(--link)',values:window.__lrOverview.values}],{mode:'bars',logScale:true});
   }
   function postsChart(posts){
     if(!posts||!posts.length) return '';
-    return '<div style="margin-bottom:14px">'+lineChart('Recent posts — impressions and engagement lines',
-      posts.map(function(p){return String(p.date).slice(5);}),
-      [{name:'Impressions per post',color:'var(--link)',values:posts.map(function(p){return p.impressions||0;})},
-       {name:'Engagement % (own scale)',color:'var(--blue-mid)',values:posts.map(function(p){return p.engagement_pct||0;})}])+'</div>';
+    var chrono=posts.slice().reverse();
+    return '<div style="margin-bottom:14px">'+chart('Recent posts over time — impressions & engagement',
+      chrono.map(function(p){return String(p.date).slice(5);}),
+      [{name:'Impressions per post',color:'var(--link)',values:chrono.map(function(p){return p.impressions||0;})},
+       {name:'Engagement % (own scale, lines view)',color:'var(--blue-mid)',values:chrono.map(function(p){return p.engagement_pct||0;})}],
+      {mode:'lines',toggle:true})+'</div>';
   }
   function renderPosts(panel,d){
     var L=d.lifetime||{};
@@ -194,23 +203,29 @@
     panel.innerHTML=html+'</tbody></table></div>';
   }
   function renderFollowers(panel,d){
+    var hist=(d.history||[]).filter(function(h){return h&&h.date&&h.followers!=null;});
+    var growth=hist.length>=2?chart('Followers over time',hist.map(function(h){return String(h.date).slice(5);}),
+      [{name:'Followers',color:'var(--link)',values:hist.map(function(h){return h.followers||0;})}],
+      {mode:'lines',toggle:true}):'';
     panel.innerHTML='<div class="lr-grid"><div class="lr-card"><h3>Followers</h3><div class="lr-stats">'+
       stat('Total followers',num(d.followers_total),'Updated '+d.updated)+
-      stat('Organic',num(d.organic),'Paid '+num(d.paid)+' · seniority breakdown')+
+      stat('Organic',num(d.organic),'Paid '+num(d.paid))+
       stat('Page views',num(d.page_views),'Lifetime')+
       stat('Desktop · Mobile',num(d.page_views_desktop)+' · '+num(d.page_views_mobile),'Page views split')+
-      '</div></div>'+lineChart('Page views & followers line',['Mobile views','Desktop views','Organic','Paid'],[{name:'Count',color:'var(--link)',values:[d.page_views_mobile||0,d.page_views_desktop||0,d.organic||0,d.paid||0]}])+'</div><p class="lr-note">Real API split, updated '+esc(d.updated)+'. Growth line builds from daily snapshots.</p>';
+      '</div></div>'+growth+
+      chart('Page views & follower split — lifetime totals',['Mobile views','Desktop views','Organic','Paid'],[{name:'Count — separate totals, not a time series',color:'var(--link)',values:[d.page_views_mobile||0,d.page_views_desktop||0,d.organic||0,d.paid||0]}],{mode:'bars'})+
+      '</div><p class="lr-note">Real API split, updated '+esc(d.updated)+'. Follower growth line uses dated snapshots (Dec 2, 2026 page figure, then daily API snapshots) and builds from here.</p>';
   }
   function renderDemographics(panel,d){
     var html='<div class="lr-grid">';
     Object.keys(d.breakdowns||{}).forEach(function(cat){
       var rows=d.breakdowns[cat]||[]; var max=rows.length?rows[0].followers:1;
-      html+=lineChart(cat+' followers line',rows.map(function(r){return r.name;}),[{name:'Followers',color:'var(--link)',values:rows.map(function(r){return r.followers||0;})}])+'<div class="lr-card"><h3>'+esc(cat)+'</h3><table class="lr-rows"><tbody>';
+      html+='<div class="lr-card"><h3>'+esc(cat)+' <span>— followers by group</span></h3>';
       rows.forEach(function(r){
-        var pct=Math.round(100*r.followers/max);
-        html+='<tr><td>'+esc(r.name)+'</td><td>'+num(r.followers)+'</td></tr>';
+        var pct=Math.max(2,Math.round(100*(r.followers||0)/max));
+        html+='<div class="lr-hbar"><span class="lr-hname">'+esc(r.name)+'</span><span class="lr-hcount">'+num(r.followers)+'</span><span class="lr-htrack"><span class="lr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
       });
-      html+='</tbody></table></div>';
+      html+='</div>';
     });
     panel.innerHTML=html+'</div><p class="lr-note">Top follower breakdowns from LinkedIn, updated '+esc(d.updated)+'. Counts are followers in each group; groups overlap, so they do not sum to the follower total.</p>';
   }

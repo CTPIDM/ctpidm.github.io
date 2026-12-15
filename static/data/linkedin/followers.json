@@ -8,5 +8,17 @@
  "paid": 0,
  "page_views": 221,
  "page_views_desktop": 95,
- "page_views_mobile": 126
+ "page_views_mobile": 126,
+ "history": [
+  {
+   "date": "2026-12-02",
+   "followers": 65,
+   "source": "page figure logged Dec 2, 2026"
+  },
+  {
+   "date": "2026-12-15",
+   "followers": 66,
+   "source": "LinkedIn API"
+  }
+ ]
 }
