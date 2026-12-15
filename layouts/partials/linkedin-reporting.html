@@ -29,7 +29,18 @@
 #linkedin-reporting .dm-track i{color:var(--muted);font-style:normal;margin-right:10px}
 @keyframes lr-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#linkedin-reporting .dm-track{animation:none}}
-@media (max-width:700px){#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
+
+#linkedin-reporting .lr-chart{margin-top:14px}
+#linkedin-reporting .lr-chart svg{display:block;width:100%;height:auto}
+#linkedin-reporting .lr-bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+#linkedin-reporting .lr-track{height:16px;background:var(--border-soft);border-radius:8px;overflow:hidden}
+#linkedin-reporting .lr-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--link),var(--heading))}
+#linkedin-reporting .lr-bar-val{text-align:right;font-weight:700;color:var(--heading)}
+#linkedin-reporting .lr-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+#linkedin-reporting .lr-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--link);vertical-align:-1px;margin-right:5px}
+#linkedin-reporting .lr-swatch.line{background:var(--heading);height:3px;border-radius:2px;vertical-align:middle}
+@media (max-width:700px){#linkedin-reporting .lr-bar-row{grid-template-columns:84px 1fr 52px;font-size:12px}}
+@media (max-width:700px){#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(5),#linkedin-reporting .lr-rows td:nth-child(5){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
 </style>
 <section class="block" id="linkedin-reporting" aria-label="LinkedIn Reporting">
   <div class="block-title">LinkedIn Reporting &mdash; {{ $m.linkedin.page }}</div>
@@ -63,6 +74,16 @@
             <div><div class="lr-label">Source</div><div class="lr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="lr-sub">Org 116056463, live data run</div></div>
           </div>
         </div>
+      </div>
+      
+      <div class="lr-card lr-chart">
+        <h3>Reach &amp; engagement <span>&mdash; lifetime, LinkedIn API</span></h3>
+        <div class="lr-bar-row"><span>Impressions</span><div class="lr-track"><div class="lr-fill" style="width:100%"></div></div><span class="lr-bar-val">{{ $m.linkedin.impressions }}</span></div>
+        <div class="lr-bar-row"><span>Clicks</span><div class="lr-track"><div class="lr-fill" style="width:2.8%"></div></div><span class="lr-bar-val">{{ $m.linkedin.clicks }}</span></div>
+        <div class="lr-bar-row"><span>Page views</span><div class="lr-track"><div class="lr-fill" style="width:0.46%"></div></div><span class="lr-bar-val">{{ $m.linkedin.page_views }}</span></div>
+        <div class="lr-bar-row"><span>Reactions</span><div class="lr-track"><div class="lr-fill" style="width:0.38%"></div></div><span class="lr-bar-val">{{ $m.linkedin.reactions }}</span></div>
+        <div class="lr-bar-row"><span>Followers</span><div class="lr-track"><div class="lr-fill" style="width:0.14%"></div></div><span class="lr-bar-val">{{ $m.linkedin.followers }}</span></div>
+        <p class="lr-note">Bars scaled to lifetime impressions ({{ $m.linkedin.impressions }}). Engagement {{ $m.linkedin.engagement_pct }}% &middot; {{ $m.linkedin.total_posts }} posts.</p>
       </div>
       <p class="lr-note">Overview is the only panel in the initial page load. Posts, Followers, Demographics and the Disclosure Meter each fetch a separate small JSON file on first open and are cached after that.</p>
     </div>
@@ -117,6 +138,31 @@
     panel.innerHTML=html+'</tbody></table></div>';
   }
   function num(n){return Number(n||0).toLocaleString('en-US');}
+
+  function barRow(label,value,max){
+    var pct=max>0?Math.max(1.5,100*value/max):0;
+    return '<div class="lr-bar-row"><span>'+esc(label)+'</span><div class="lr-track"><div class="lr-fill" style="width:'+pct+'%"></div></div><span class="lr-bar-val">'+num(value)+'</span></div>';
+  }
+  function postsChart(posts){
+    if(!posts||!posts.length) return '';
+    var W=720,H=240,padL=36,padR=36,padT=18,padB=34,cw=W-padL-padR,ch=H-padT-padB;
+    var maxI=Math.max.apply(null,posts.map(function(p){return p.impressions||0;}).concat([1]));
+    var maxE=Math.max.apply(null,posts.map(function(p){return p.engagement_pct||0;}).concat([1]));
+    var step=cw/posts.length,bw=Math.min(42,step*0.58),pts=[];
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart of impressions per recent post with engagement line">';
+    for(var g=0;g<=4;g++){var gy=padT+ch*g/4;svg+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="var(--border-soft)" stroke-width="1"/><text x="'+(padL-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+Math.round(maxI*(1-g/4))+'</text>';}
+    posts.forEach(function(p,i){
+      var x=padL+step*i+(step-bw)/2,bh=ch*(p.impressions||0)/maxI,y=padT+ch-bh;
+      svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="var(--link)"><title>'+esc(p.date)+' · '+num(p.impressions)+' impressions</title></rect>';
+      svg+='<text x="'+(x+bw/2)+'" y="'+(y-5)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--heading)">'+num(p.impressions)+'</text>';
+      svg+='<text x="'+(x+bw/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+esc(String(p.date).slice(5))+'</text>';
+      pts.push((x+bw/2)+','+(padT+ch-ch*(p.engagement_pct||0)/maxE));
+    });
+    svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--heading)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach(function(pt){var a=pt.split(',');svg+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4" fill="var(--surface)" stroke="var(--heading)" stroke-width="3"/>';});
+    svg+='</svg>';
+    return '<div class="lr-card lr-chart" style="margin-bottom:14px"><h3>Recent posts <span>&mdash; impressions bars, engagement line</span></h3>'+svg+'<div class="lr-legend"><span><i class="lr-swatch"></i>Impressions per post</span><span><i class="lr-swatch line"></i>Engagement % (own scale, max '+maxE+'%)</span></div></div>';
+  }
   function renderPosts(panel,d){
     var L=d.lifetime||{};
     var html='<div class="lr-grid" style="margin-bottom:14px"><div class="lr-card"><h3>Lifetime <span>&mdash; '+(d.total_posts||0)+' posts</span></h3><div class="lr-stats">'+
@@ -125,7 +171,7 @@
       stat('Reactions',num(L.reactions),'Lifetime')+
       stat('Shares',num(L.shares),'Lifetime')+
       '</div></div><div class="lr-card"><h3>Recent posts</h3><p class="lr-note">Latest '+(d.posts||[]).length+' posts with per-post impressions, clicks and engagement. Updated '+esc(d.updated)+'.</p></div></div>';
-    html+='<div class="lr-card"><table class="lr-rows"><thead><tr><th>Date</th><th>Post</th><th>Impr.</th><th>Clicks</th><th>React.</th><th>Engage</th></tr></thead><tbody>';
+    html+=postsChart(d.posts||[]);html+='<div class="lr-card"><table class="lr-rows"><thead><tr><th>Date</th><th>Post</th><th>Impr.</th><th>Clicks</th><th>React.</th><th>Engage</th></tr></thead><tbody>';
     (d.posts||[]).forEach(function(p){
       html+='<tr><td class="lr-num">'+esc(p.date)+'</td><td><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></td><td>'+num(p.impressions)+'</td><td>'+num(p.clicks)+'</td><td>'+num(p.reactions)+'</td><td>'+esc(p.engagement_pct)+'%</td></tr>';
     });
@@ -137,7 +183,7 @@
       stat('Organic',num(d.organic),'Paid '+num(d.paid)+' · seniority breakdown')+
       stat('Page views',num(d.page_views),'Lifetime')+
       stat('Desktop · Mobile',num(d.page_views_desktop)+' · '+num(d.page_views_mobile),'Page views split')+
-      '</div></div><div class="lr-card"><h3>Growth</h3><p class="lr-note">Follower total is read live from LinkedIn on each data run. The growth series builds from these snapshots over time.</p></div></div>';
+      '</div></div><div class="lr-card"><h3>Page views &amp; followers</h3>'+barRow('Mobile views',d.page_views_mobile,Math.max(d.page_views_mobile||0,d.page_views_desktop||0,1))+barRow('Desktop views',d.page_views_desktop,Math.max(d.page_views_mobile||0,d.page_views_desktop||0,1))+barRow('Organic followers',d.organic,Math.max(d.followers_total||0,1))+barRow('Paid followers',d.paid,Math.max(d.followers_total||0,1))+'<p class="lr-note">Real API split, updated '+esc(d.updated)+'. No follower growth series yet &mdash; it builds from daily snapshots, so no line is drawn until there are dated points.</p></div></div>';
   }
   function renderDemographics(panel,d){
     var html='<div class="lr-grid">';
