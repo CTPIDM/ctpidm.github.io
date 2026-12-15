@@ -5,7 +5,7 @@
           <section class="block" aria-label="Articles">
             <div class="block-title">Articles</div>
             <div class="block-body">
-              <img src="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v8-800.jpg" srcset="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v8-800.jpg 800w, https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v8.jpg 1920w" sizes="(max-width:800px) 100vw, 800px" alt="CTPIDM Presents — CTP Is Disclosure Movement Articles" width="1920" height="1281" style="width:100%;height:auto;display:block;margin-bottom:12px" />
+              <img src="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v9-800.jpg" srcset="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v9-800.jpg 800w, https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/ctpidm-presents-articles-hero-v9.jpg 1920w" sizes="(max-width:800px) 100vw, 800px" alt="CTPIDM™ Presents — CTP Is Disclosure Movement Articles" width="1920" height="1281" style="width:100%;height:auto;display:block;margin-bottom:12px" />
               <h2 class="sec">Articles from the CTP Is Disclosure Movement repository</h2>
               {{ .Content }}
               <div class="articles-toolbar" role="group" aria-label="Articles view">
@@ -17,7 +17,7 @@
               {{ range .Pages.ByDate.Reverse }}
                 <article class="article-card" style="border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;background:var(--surface)">
                   <a href="{{ .RelPermalink }}" style="display:block;text-decoration:none">
-                    <img src="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/{{ .File.BaseFileName }}.jpg" alt="{{ .Title }}" width="800" height="450" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover" />
+                    <img src="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-articles/{{ .File.BaseFileName }}-nobar.jpg" alt="{{ .Title }}" width="800" height="450" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover" />
                     <span class="article-card-body" style="display:block;padding:10px 12px">
                       <strong style="display:block;color:var(--heading);overflow-wrap:anywhere">{{ .Title }}</strong>
                       <span class="small muted" style="display:block;margin:4px 0">{{ .Date.Format "2 January 2006" }}</span>
