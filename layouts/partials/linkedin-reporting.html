@@ -65,7 +65,7 @@
       <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="followers" data-src="/data/linkedin/followers.json">Followers</button>
       <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="demographics" data-src="/data/linkedin/demographics.json">Demographics</button>
       <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="meter" data-src="/data/disclosure_meter.json">Disclosure Meter</button>
-      <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="site">Site</button>
+      <button type="button" class="lr-tab" role="tab" aria-selected="false" data-p="site" data-src="/data/site/ga.json">Site</button>
     </div>
 
     <div class="lr-panel on" id="lr-p-overview" role="tabpanel">
@@ -99,7 +99,7 @@
     <div class="lr-panel" id="lr-p-followers" role="tabpanel"><div class="lr-lazy"><b>Followers</b> &mdash; loads when opened.</div></div>
     <div class="lr-panel" id="lr-p-demographics" role="tabpanel"><div class="lr-lazy"><b>Demographics</b> &mdash; loads when opened.</div></div>
     <div class="lr-panel" id="lr-p-meter" role="tabpanel"><div class="lr-lazy"><b>Disclosure Meter</b> &mdash; loads when opened.</div></div>
-    <div class="lr-panel" id="lr-p-site" role="tabpanel"><div class="lr-card"><h3>Site performance <span>Google Analytics 4</span></h3><p class="lr-note" style="margin-top:0">Site analytics switched on 2026-12-15 and is now collecting. Visitor, session, pageview, source and device numbers will appear here once the daily Google Analytics data pull is wired &mdash; real GA data only, no placeholder figures. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p></div></div>
+    <div class="lr-panel" id="lr-p-site" role="tabpanel"><div class="lr-lazy"><b>Site</b> &mdash; loads when opened.</div></div>
   </div>
 </section>
 <script>
@@ -234,6 +234,42 @@
     });
     panel.innerHTML=html+'</div><p class="lr-note">Top follower breakdowns from LinkedIn, updated '+esc(d.updated)+'. Counts are followers in each group; groups overlap, so they do not sum to the follower total.</p>';
   }
+  function hbars(title,rows,nameKey,valKey){
+    if(!rows||!rows.length) return '';
+    var max=Math.max.apply(null,rows.map(function(r){return r[valKey]||0;}).concat([1]));
+    var html='<div class="lr-card"><h3>'+esc(title)+'</h3>';
+    rows.forEach(function(r){
+      var pct=Math.max(2,Math.round(100*(r[valKey]||0)/max));
+      html+='<div class="lr-hbar"><span class="lr-hname">'+esc(r[nameKey])+'</span><span class="lr-hcount">'+num(r[valKey])+'</span><span class="lr-htrack"><span class="lr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
+    });
+    return html+'</div>';
+  }
+  function renderSite(panel,d){
+    if(d.status!=='ok'){
+      panel.innerHTML='<div class="lr-card"><h3>Site performance <span>Google Analytics 4</span></h3><p class="lr-note" style="margin-top:0">Site analytics switched on '+(esc(d.since||'2026-12-15'))+' and is now collecting. Visitor, session, pageview, source and device numbers appear here from the daily Google Analytics pull &mdash; real GA data only, no placeholder figures. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p></div>';
+      return;
+    }
+    var t=d.totals||{},daily=d.daily||[];
+    var html='<div class="lr-grid" style="margin-bottom:14px"><div class="lr-card"><h3>Site performance <span>Google Analytics 4 &mdash; '+esc(d.range||'')+'</span></h3><div class="lr-stats">'+
+      stat('Visitors',num(t.visitors),'Active users')+
+      stat('Sessions',num(t.sessions),'Visits')+
+      stat('Pageviews',num(t.pageviews),'Pages viewed')+
+      stat('Updated',d.updated,'Daily GA pull')+
+      '</div></div>'+
+      hbars('Devices — visitors',d.devices,'device','activeUsers')+'</div>';
+    if(daily.length){
+      html+='<div style="margin-bottom:14px">'+chart('Site traffic over time — visitors, sessions, pageviews',
+        daily.map(function(x){return String(x.date).slice(5);}),
+        [{name:'Visitors',color:'var(--link)',values:daily.map(function(x){return x.activeUsers||0;})},
+         {name:'Sessions',color:'var(--blue-mid)',values:daily.map(function(x){return x.sessions||0;})},
+         {name:'Pageviews',color:'var(--heading)',values:daily.map(function(x){return x.screenPageViews||0;})}],
+        {mode:'lines',toggle:true})+'</div>';
+    }
+    html+='<div class="lr-grid">'+hbars('Sources — sessions',d.sources,'source','sessions')+
+      hbars('Top pages — pageviews',d.top_pages,'page','screenPageViews')+'</div>';
+    html+='<p class="lr-note">Google Analytics 4, property '+esc(d.property_id)+', updated '+esc(d.updated)+'. Real GA data only. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p>';
+    panel.innerHTML=html;
+  }
   function load(tab){
     var name=tab.getAttribute('data-p'),src=tab.getAttribute('data-src');
     if(!src||loaded[name]) return;
@@ -249,6 +285,7 @@
       if(name==='posts'){renderPosts(panel,d);return;}
       if(name==='followers'){renderFollowers(panel,d);return;}
       if(name==='demographics'){renderDemographics(panel,d);return;}
+      if(name==='site'){renderSite(panel,d);return;}
       renderRows(panel,name,d.rows||[]);
     }).catch(function(){
       loaded[name]=false;
