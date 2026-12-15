@@ -1,6 +1,14 @@
 {
- "status": "collecting",
+ "status": "ok",
  "updated": "2026-12-15",
- "since": "2026-12-15",
- "message": "GA4 switched on 2026-12-15 and is collecting. Daily pull awaits Data API access (service account Viewer)."
+ "range": "last 28 days",
+ "totals": {
+  "visitors": 0,
+  "sessions": 0,
+  "pageviews": 0
+ },
+ "daily": [],
+ "sources": [],
+ "top_pages": [],
+ "devices": []
 }
