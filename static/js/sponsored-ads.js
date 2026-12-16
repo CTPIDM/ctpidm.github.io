@@ -106,7 +106,10 @@
   function restart(){ start(); }
   if(prevBtn) prevBtn.addEventListener('click',function(){ showAd(step(-1),true); });
   if(nextBtn) nextBtn.addEventListener('click',function(){ showAd(step(1),true); });
-  /* Auto-rotate period: no hover/focus pause. */
+  /* Hover pauses; mouse OFF releases by advancing immediately, then
+     auto-rotate continues every 11s. No off mode. */
+  viewport.addEventListener('mouseenter',stop);
+  viewport.addEventListener('mouseleave',function(){ nextAd(); start(); });
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
   showAd(0,false);
   start();
