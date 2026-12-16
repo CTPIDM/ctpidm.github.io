@@ -12,13 +12,13 @@ draft: false
 <form id="contact-form" novalidate>
 <label class="cf-label" for="cf-recipient">Send to</label>
 <select class="cf-input" id="cf-recipient" name="recipient" required>
-<option value="info">General Info</option>
-<option value="volunteer">Volunteer</option>
-<option value="ctpeos">CTP-EOS Support</option>
 <optgroup label="Staff">
 <option value="resofactor">Resofactor — Founder</option>
 <option value="richard">Richard Crucknol — Investor Documents</option>
 </optgroup>
+<option value="info">General Info</option>
+<option value="volunteer">Volunteer</option>
+<option value="ctpeos">CTP-EOS Support</option>
 </select>
 <label class="cf-label" for="cf-name">Your name</label>
 <input class="cf-input" id="cf-name" name="name" type="text" autocomplete="name" maxlength="120" required />
