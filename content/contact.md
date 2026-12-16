@@ -34,6 +34,8 @@ draft: false
 <label class="cf-label" for="cf-message">Message</label>
 <textarea class="cf-input" id="cf-message" name="message" rows="8" maxlength="8000" required></textarea>
 <div class="cf-hp" aria-hidden="true"><label>Website<input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGzHuZKKuM_86jwj" data-theme="auto" style="margin-top:14px"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <button class="btn cf-submit" type="submit">Send message</button>
 <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
 </form>
@@ -70,6 +72,7 @@ draft: false
       subject:document.getElementById('cf-subject').value.trim(),
       message:document.getElementById('cf-message').value.trim(),
       website:document.getElementById('cf-website').value,
+      turnstileToken:(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'',
       started:started
     };
     if(!payload.name||!payload.subject||!payload.message||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)){
@@ -84,6 +87,7 @@ draft: false
       btn.disabled=false;
       if(out.j&&out.j.ok){status.textContent='Message sent. Thank you.';form.reset();started=Date.now();}
       else if(out.j&&out.j.error==='not_configured'){status.textContent='Form sending is not live yet — please email ctpidm@ctp-energy.com meanwhile.';}
+      else if(out.j&&out.j.error==='turnstile'){status.textContent='Bot check did not pass. Please try again.';if(window.turnstile)turnstile.reset();}
       else if(out.j&&out.j.error==='rate_limited'){status.textContent='Too many messages from this connection. Please wait and try again.';}
       else{status.textContent='Message could not be sent. Please email ctpidm@ctp-energy.com.';}
     }).catch(function(){
