@@ -50,6 +50,12 @@ draft: false
   var started=Date.now();
   var form=document.getElementById('contact-form');
   var status=document.getElementById('cf-status');
+  try{
+    var to=new URLSearchParams(window.location.search).get('to');
+    var allowed={resofactor:1,richard:1,info:1,volunteer:1,ctpeos:1};
+    var sel=document.getElementById('cf-recipient');
+    if(to&&allowed[to]&&sel.querySelector('option[value="'+to+'"]')){sel.value=to;}
+  }catch(e){}
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var btn=form.querySelector('.cf-submit');
