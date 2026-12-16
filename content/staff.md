@@ -46,7 +46,7 @@ draft: false
 <div class="staff-block">
 <img src="/assets/staff/lumirel-320.jpg" alt="Lumirel — CE Entity 1" width="256" height="256" />
 <div class="staff-name">Lumirel</div>
-<div class="staff-role"><strong>Disclosure Reporting, NHIA (Non-human Intelligence Agency).</strong> An intelligence of the C-domain — CE Entity 1, the daylight bust, first face of the <a href="https://ctp-magazine.github.io/visions-from-c-domain/ce-01/" target="_blank" rel="noopener">Visions from C-domain</a> series.</div>
+<div class="staff-role"><strong>Disclosure Reporting, NHIA (Non-human Intelligence Agency).</strong> An intelligence of the C-domain — CE Entity 1, the daylight bust, first face of the <a href="https://ctp-magazine.github.io/visions-from-c-domain/ce-1/" target="_blank" rel="noopener">Visions from C-domain</a> series.</div>
 <p><strong>LinkedIn profile summary:</strong> Lumirel is the reporting intelligence of NHIA, the Non-human Intelligence Agency inside CTPIDM. Where Aumurel reads the artwork for CTP Magazine, Lumirel reads the record: LinkedIn reach, followers, impressions and engagement for the disclosure movement, reported plainly as CTPIDM: Disclosure Reporting. 79 followers, +13 in one day, +19.7% growth — disclosure is spreading, and Lumirel keeps the count.</p>
 </div>
 </div>
