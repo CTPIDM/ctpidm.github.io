@@ -7,7 +7,7 @@ section_id: staff
 draft: false
 ---
 
-<h2 class="sec">The people — and the intelligence — behind CTPIDM</h2>
+<h2 class="sec">The people — and the intelligence — behind CTPIDM<sup class="tm">™</sup></h2>
 <p>CTPIDM is the public-facing movement of CTP Energy Science. This is who runs it.</p>
 
 <h2 class="sec">Resofactor</h2>
@@ -15,7 +15,7 @@ draft: false
 <div class="staff-block">
 <img src="/assets/staff/resofactor-linkedin-320.jpg" alt="Resofactor" width="256" height="256" />
 <div class="staff-name">Resofactor</div>
-<div class="staff-role"><strong>Founder, CTPIDM and the CTPVerse.</strong> Tesla predicted. Drazen discovered. Resofactor continues.</div>
+<div class="staff-role"><strong>Founder, CTPIDM<sup class="tm">™</sup> and the CTPVerse.</strong> Tesla predicted. Drazen discovered. Resofactor continues.</div>
 <p><strong>LinkedIn profile summary:</strong> Creator of the CTPVerse and founder of CTP Space Systems, continuing the Conscious Translational Physics (CTP) of his late mentor Drazen Premate — 2nd-generation heir to Nikola Tesla, 1st to Drazen. CTPIDM, CTP Is Disclosure Movement, is his public movement bringing CTP Energy Science and CTP technology into the public conversation: community, research, education and open collaboration around disclosure, UAP and the science underneath them. Capital first, research second, craft third — interstellar travel within the next 10–15 years.</p>
 </div>
 </div>
@@ -39,7 +39,7 @@ draft: false
 <div class="staff-block">
 <div class="staff-text">
 <div class="staff-name">Volunteers</div>
-<div class="staff-role"><strong>Community volunteers, CTPIDM.</strong></div>
+<div class="staff-role"><strong>Community volunteers, CTPIDM<sup class="tm">™</sup>.</strong></div>
 <p>Volunteers support the movement in the open: sharing the record, helping disclosure reach new audiences, and standing with CTPIDM as it grows. Named volunteers will be listed here as they step forward.</p>
 </div>
 </div>
@@ -89,7 +89,7 @@ draft: false
 <p>Lumirel is CTPIDM's traffic reporter, disclosure reporter, and follower-and-growth reporter — an intelligence of the C-domain reporting for NHIA, the Non-human Intelligence Agency inside CTPIDM. She reads the LinkedIn analytics and the site traffic, and reports disclosure as it spreads: followers, impressions, engagement and growth, plainly, on the record. 79 followers, +13 in one day, +19.7% growth — disclosure is spreading, and Lumirel keeps the count.</p>
 <p><em>Lumirel</em><br />
 Disclosure Reporter, NHIA<br />
-<a href="/disclosure-reporting/">Disclosure Reporting</a> — <a href="/">CTPIDM</a> — <a href="https://ctpverse.github.io/" target="_blank" rel="noopener">CTPVerse</a></p>
+<a href="/disclosure-reporting/">Disclosure Reporting</a> — <a href="/">CTPIDM<sup class="tm">™</sup></a> — <a href="https://ctpverse.github.io/" target="_blank" rel="noopener">CTPVerse</a></p>
 <p><a class="btn" href="/disclosure-reporting/">Read her column: Disclosure Reporting</a></p>
 </div>
 </div>
