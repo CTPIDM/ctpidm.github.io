@@ -9,7 +9,7 @@ draft: false
 ---
 
 <h2 class="sec">The wider movement behind CTPIDM<sup class="tm">™</sup></h2>
-<p>The core staff — Resofactor, Richard Crucknol, and NHIA — are on the <a href="/staff/">Staff</a> page. This is the organization around them: the volunteers and fellows who stand with the movement in the open.</p>
+<p>The core staff — Resofactor, Richard Crucknol, and NHIA — are on the <a href="/staff/">Staff</a> page. This is the organization around them: the volunteers and fellows who stand with the movement in the open. To step forward as a volunteer or fellow, contact <a href="mailto:ctpidm@ctp-energy.com">ctpidm@ctp-energy.com</a>.</p>
 
 <h2 class="sec">Volunteers</h2>
 <div class="staff-toolbar"><span class="staff-toolbar-label">View:</span><button type="button" class="staff-view-btn" data-staff-view="volunteers-list" aria-pressed="false">List</button><button type="button" class="staff-view-btn" data-staff-view="volunteers-grid" aria-pressed="true">Grid</button></div>
@@ -68,4 +68,4 @@ draft: false
 })();
 </script>
 
-<p>Core staff: <a href="/staff/">Staff</a>. Contact the movement at <a href="mailto:info@ctp-energy.com">info@ctp-energy.com</a>.</p>
+<p>Core staff: <a href="/staff/">Staff</a>. Organization contact: <a href="mailto:ctpidm@ctp-energy.com">ctpidm@ctp-energy.com</a>.</p>
