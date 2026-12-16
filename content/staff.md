@@ -1,14 +1,14 @@
 ---
 title: "Staff"
 date: 2026-12-16
-description: "The staff of CTPIDM — CTP Is Disclosure Movement: Resofactor, Richard Crucknol, volunteers, and NHIA, the Non-human Intelligence Agency, with Lumirel reporting on disclosure."
+description: "The core staff of CTPIDM — CTP Is Disclosure Movement: Resofactor, Richard Crucknol, and NHIA, the Non-human Intelligence Agency, with Lumirel reporting on disclosure."
 layout: standalone
 section_id: staff
 draft: false
 ---
 
 <h2 class="sec">The people — and the intelligence — behind CTPIDM<sup class="tm">™</sup></h2>
-<p>CTPIDM is the public-facing movement of CTP Energy Science. This is who runs it.</p>
+<p>CTPIDM is the public-facing movement of CTP Energy Science. This is the core staff who run it. The wider movement — CTP Volunteers and fellows from other organizations and sites — is on the <a href="/organization/">Organization</a> page.</p>
 
 <h2 class="sec">Resofactor</h2>
 <div class="staff-grid">
@@ -33,20 +33,8 @@ draft: false
 </div>
 </div>
 
-<h2 class="sec">Volunteers</h2>
-<div class="staff-toolbar"><span class="staff-toolbar-label">View:</span><button type="button" class="staff-view-btn" data-staff-view="volunteers-list" aria-pressed="false">List</button><button type="button" class="staff-view-btn" data-staff-view="volunteers-grid" aria-pressed="true">Grid</button></div>
-<div class="staff-grid staff-view-grid" id="staff-volunteers">
-<div class="staff-block">
-<div class="staff-text">
-<div class="staff-name">Volunteers</div>
-<div class="staff-role"><strong>Community volunteers, CTPIDM<sup class="tm">™</sup>.</strong></div>
-<p>Volunteers support the movement in the open: sharing the record, helping disclosure reach new audiences, and standing with CTPIDM as it grows. Named volunteers will be listed here as they step forward.</p>
-</div>
-</div>
-</div>
-
 <style>
-/* Grid/List toggle for Employees + Volunteers: same toolbar style as Articles, theme-locked. */
+/* Grid/List toggle for Employees: same toolbar style as Articles, theme-locked. */
 .staff-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--border-soft);background:var(--surface);font-size:14px;color:var(--text-2)}
 .staff-toolbar-label{font-weight:700;color:var(--heading)}
 .staff-toolbar .staff-view-btn{padding:6px 14px;border:1px solid var(--border-soft);background:var(--surface);color:var(--text-2);cursor:pointer;font:inherit;font-weight:700}
@@ -63,7 +51,7 @@ draft: false
 </style>
 <script>
 (function(){
-  ['employees','volunteers'].forEach(function(sec){
+  ['employees'].forEach(function(sec){
     var w=document.getElementById('staff-'+sec);
     var btns=document.querySelectorAll('[data-staff-view^="'+sec+'-"]');
     function set(v){

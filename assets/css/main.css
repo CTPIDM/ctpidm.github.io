@@ -1177,6 +1177,7 @@
       .menu li:last-child{border-bottom:none}
       .menu a{display:block; padding:8px 4px; font-weight:bold; font-size:12.5px}
       .menu a:hover{background:var(--blue-wash); text-decoration:none}
+      .menu a.is-active{background:var(--blue-wash); text-decoration:none}
       .menu .hint{display:block; font-weight:normal; font-size:11px; color:var(--muted)}
 
       /* LinkedIn pages directory (right column) */
@@ -1647,6 +1648,8 @@
       .staff-grid .staff-block .staff-name { font-size: 22px; }
       .staff-grid .staff-block .staff-role { font-size: 15px; }
       @media (max-width: 640px) { .staff-grid .staff-block img { width: 200px; height: 200px; } }
+      /* Dev Record writer photo: standard 64px writer format, never the big staff avatar. */
+      .entry-footer .staff-block img { width: 64px; height: 64px; }
       .entry-footer .muse-banner { display: block; margin: 12px 0 0; line-height: 0; }
       .entry-footer .muse-banner img { display: block; max-width: 100%; height: auto; width: auto; }
       .entry-footer a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
