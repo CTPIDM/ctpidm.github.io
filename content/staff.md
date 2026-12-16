@@ -7,6 +7,7 @@ section_id: staff
 draft: false
 ---
 
+<img src="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-staff/ctpidm-presents-staff-org-hero-800.jpg" srcset="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-staff/ctpidm-presents-staff-org-hero-800.jpg 800w, https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-staff/ctpidm-presents-staff-org-hero.jpg 1920w" sizes="(max-width:800px) 100vw, 800px" alt="CTP Is Disclosure Movement™ Presents — Our Staff and Org: Founder, Employees, NHIA" width="1920" height="1281" style="width:100%;height:auto;display:block;margin-bottom:12px" />
 <h2 class="sec">The people — and the intelligence — behind CTPIDM<sup class="tm">™</sup></h2>
 <p>CTPIDM is the public-facing movement of CTP Energy Science. This is the core staff who run it. The wider movement — CTP Volunteers and fellows from other organizations and sites — is on the <a href="/organization/">Organization</a> page.</p>
 
