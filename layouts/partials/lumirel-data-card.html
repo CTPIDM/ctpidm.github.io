@@ -1,0 +1,53 @@
+{{/* Lumirel Disclosure Reporting data card — HTML/CSS, theme variables
+     only (zero hardcoded colors), so it matches all 72 site themes
+     with no image asset. Numbers come from the article front matter:
+     followers, previous_followers, posts, impressions, clicks,
+     reactions, shares, engagement. The PNG (front matter image:)
+     remains only for the LinkedIn post + OG/Twitter link preview.
+     Call: {{ partial "lumirel-data-card.html" (dict "page" . "compact" false) }}
+     Contrast (swept across all 72 themes in assets/css/main.css):
+     --text on --surface min 4.75:1, --text-2 on --surface min 4.76:1,
+     --link-hover on --surface min 7.24:1, --muted bars min 3.93:1. */}}
+{{- $p := .page -}}
+{{- $compact := .compact | default false -}}
+{{- with $p.Params.followers -}}
+{{- $followers := . -}}
+{{- $prev := $p.Params.previous_followers | default 0 -}}
+{{- $delta := sub $followers $prev -}}
+{{- $pct := 0.0 -}}
+{{- if gt $prev 0 }}{{ $pct = mul (div (float $delta) (float $prev)) 100.0 }}{{ end -}}
+{{- $barH := cond $compact 62 92 -}}
+{{- $prevH := $barH -}}
+{{- if gt $followers 0 }}{{ $prevH = int (math.Round (mul (div (float $prev) (float $followers)) (float $barH))) }}{{ end -}}
+<div class="lumirel-data-card" role="img" aria-label="Disclosure Reporting data: {{ $followers }} followers, up {{ $delta }} in one day, {{ printf "%.1f" $pct }} percent growth, from {{ $prev }} yesterday. {{ $p.Params.posts }} posts, {{ $p.Params.impressions }} impressions, {{ $p.Params.clicks }} clicks, {{ $p.Params.reactions }} reactions, {{ $p.Params.shares }} shares, {{ $p.Params.engagement }} percent engagement." style="background:var(--surface);border:1px solid var(--border-soft);color:var(--text);padding:{{ cond $compact "10px 12px" "14px 16px" }};box-sizing:border-box;width:100%">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--border-soft);padding-bottom:6px;margin-bottom:10px">
+    <span style="font-family:'Orbitron',Tahoma,Verdana,sans-serif;font-weight:800;font-size:{{ cond $compact "15px" "17px" }};letter-spacing:.06em;color:var(--link-hover)">CTPIDM<sup class="tm">™</sup></span>
+    <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)">Disclosure Reporting</span>
+  </div>
+  <div style="font-family:'Orbitron',Tahoma,Verdana,sans-serif;line-height:1.05">
+    <span style="font-size:{{ cond $compact "40px" "54px" }};font-weight:900;color:var(--text)">{{ $followers }}</span>
+    <span style="font-size:{{ cond $compact "16px" "20px" }};font-weight:800;letter-spacing:.05em;color:var(--link-hover)"> FOLLOWERS</span>
+  </div>
+  <div style="font-family:'Orbitron',Tahoma,Verdana,sans-serif;font-size:{{ cond $compact "14px" "16px" }};font-weight:800;letter-spacing:.04em;color:var(--link-hover);margin:6px 0 12px">+{{ $delta }} IN ONE DAY · +{{ printf "%.1f" $pct }}% GROWTH</div>
+  <div style="display:flex;align-items:flex-end;gap:22px;margin-bottom:12px">
+    <div style="text-align:center">
+      <div style="font-family:'Orbitron',Tahoma,Verdana,sans-serif;font-size:15px;font-weight:800;color:var(--text-2);margin-bottom:4px">{{ $prev }}</div>
+      <div style="width:58px;height:{{ $prevH }}px;background:var(--muted);margin:0 auto"></div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--text-2);margin-top:5px">YESTERDAY</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'Orbitron',Tahoma,Verdana,sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px">{{ $followers }}</div>
+      <div style="width:58px;height:{{ $barH }}px;background:var(--link-hover);margin:0 auto"></div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--text);margin-top:5px">TODAY</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;border-top:1px solid var(--border-soft);padding-top:10px">
+    {{- range $s := slice (dict "v" (lang.FormatNumber 0 $p.Params.posts) "l" "Posts") (dict "v" (lang.FormatNumber 0 $p.Params.impressions) "l" "Impressions") (dict "v" (lang.FormatNumber 0 $p.Params.clicks) "l" "Clicks") (dict "v" (lang.FormatNumber 0 $p.Params.reactions) "l" "Reactions") (dict "v" (lang.FormatNumber 0 $p.Params.shares) "l" "Shares") (dict "v" (printf "%v%%" $p.Params.engagement) "l" "Engagement") }}
+    <div>
+      <div style="font-family:'Orbitron',Tahoma,Verdana,sans-serif;font-size:{{ cond $compact "14px" "16px" }};font-weight:800;color:var(--text)">{{ $s.v }}</div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)">{{ $s.l }}</div>
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}

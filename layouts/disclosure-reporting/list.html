@@ -16,7 +16,7 @@
               {{ range .Pages.ByDate.Reverse }}
                 <article class="article-card" style="border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;background:var(--surface)">
                   <a href="{{ .RelPermalink }}" style="display:block;text-decoration:none">
-                    <img src="{{ .Params.image | default "/assets/staff/lumirel-320.jpg" }}" alt="Disclosure Reporting data" width="800" height="450" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover" />
+                    <span class="ldc-slot" style="display:block">{{ if .Params.followers }}{{ partial "lumirel-data-card.html" (dict "page" . "compact" true) }}{{ else }}<img src="{{ .Params.image | default "/assets/staff/lumirel-320.jpg" }}" alt="Disclosure Reporting data" width="800" height="450" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover" />{{ end }}</span>
                     <span class="article-card-body" style="display:block;padding:10px 12px">
                       <strong style="display:block;color:var(--heading);overflow-wrap:anywhere">{{ .Title }}</strong>
                       <span class="small muted" style="display:block;margin:4px 0">{{ .Date.Format "2 January 2006" }} — Lumirel, NHIA</span>
@@ -35,8 +35,9 @@
               .articles-list{display:flex;flex-direction:column;gap:10px}
               .articles-list .article-card a{display:flex;align-items:stretch}
               .articles-list .article-card img{width:200px;flex:0 0 200px;height:auto}
+              .articles-list .article-card .ldc-slot{width:280px;flex:0 0 280px}
               .articles-list .article-card-body{flex:1;min-width:0}
-              @media(max-width:700px){.articles-grid{grid-template-columns:1fr}.articles-list .article-card a{flex-direction:column}.articles-list .article-card img{width:100%;flex:none}}
+              @media(max-width:700px){.articles-grid{grid-template-columns:1fr}.articles-list .article-card a{flex-direction:column}.articles-list .article-card img{width:100%;flex:none}.articles-list .article-card .ldc-slot{width:100%;flex:none}}
               #dr-list-btn[aria-pressed="true"],#dr-grid-btn[aria-pressed="true"]{background:var(--blue-wash);color:var(--link-hover);border-color:var(--link-hover)}
               </style>
               <script>
