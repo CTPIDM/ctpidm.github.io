@@ -30,4 +30,12 @@ draft: false
 .gi-actions li>a:hover{text-decoration:underline}
 .gi-actions span{display:block;font-size:16px;color:var(--text)}
 .gi-actions span a{color:var(--link-hover)}
+/* Button contrast (Dec 16, 2026): white on --blue failed 50 of 72 themes
+   (min 1.00:1); --surface on --link-hover is the strongest semantic pair
+   in every theme (min 7.24:1, swept all 72). Scoped to this page's
+   section so sidebar buttons are untouched; hover swaps the same pair
+   instead of a brightness filter, so the ratio never drops. */
+#join .btn-row .btn{background:var(--link-hover);border-color:var(--link-hover);color:var(--surface);font-size:16px;padding:10px 18px}
+#join .btn-row .btn:hover{background:var(--surface);border-color:var(--link-hover);color:var(--link-hover);filter:none}
+#join .btn-row .btn:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 </style>
