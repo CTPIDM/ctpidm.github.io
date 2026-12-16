@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+          <section class="block" aria-label="Disclosure Reporting">
+            <div class="block-title">Disclosure Reporting</div>
+            <div class="block-body">
+              <h2 class="sec">{{ .Title }}</h2>
+              <p class="small muted">{{ .Date.Format "2 January 2006" }} — Lumirel, Disclosure Reporter, NHIA</p>
+              <img src="/assets/staff/lumirel-320.jpg" alt="Lumirel" width="320" height="320" style="float:left;width:min(220px,48%);height:auto;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--border-soft);border-radius:6px;margin:4px 14px 10px 0" />
+              {{ .Content }}
+              {{ partial "lumirel-credentials.html" . }}
+              <div class="btn-row" style="margin-top:14px;clear:both">
+                <a class="btn" href="/disclosure-reporting/">All Disclosure Reporting</a>
+                <a class="btn" href="/">CTPIDM home</a>
+              </div>
+            </div>
+          </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

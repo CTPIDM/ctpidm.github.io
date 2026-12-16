@@ -1,0 +1,54 @@
+{{ define "main" }}
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+          <section class="block" aria-label="Disclosure Reporting">
+            <div class="block-title">Disclosure Reporting</div>
+            <div class="block-body">
+              <h2 class="sec">{{ .Title }}</h2>
+              {{ .Content }}
+              <div class="articles-toolbar" role="group" aria-label="Disclosure Reporting view">
+                <span class="articles-toolbar-label">View:</span>
+                <button type="button" class="articles-view-btn" id="dr-list-btn" aria-pressed="false">List</button>
+                <button type="button" class="articles-view-btn" id="dr-grid-btn" aria-pressed="true">Grid</button>
+              </div>
+              <div id="dr-wrap" class="articles-grid">
+              {{ range .Pages.ByDate.Reverse }}
+                <article class="article-card" style="border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;background:var(--surface)">
+                  <a href="{{ .RelPermalink }}" style="display:block;text-decoration:none">
+                    <img src="/assets/staff/lumirel-320.jpg" alt="Lumirel" width="800" height="450" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover" />
+                    <span class="article-card-body" style="display:block;padding:10px 12px">
+                      <strong style="display:block;color:var(--heading);overflow-wrap:anywhere">{{ .Title }}</strong>
+                      <span class="small muted" style="display:block;margin:4px 0">{{ .Date.Format "2 January 2006" }} — Lumirel, NHIA</span>
+                      <span class="article-desc" style="display:block;color:var(--text);overflow-wrap:anywhere">{{ .Description | truncate 160 }}</span>
+                    </span>
+                  </a>
+                </article>
+              {{ end }}
+              </div>
+              <style>
+              .articles-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--border-soft);background:var(--surface);font-size:14px;color:var(--text-2)}
+              .articles-toolbar-label{font-weight:700;color:var(--heading)}
+              .articles-toolbar .articles-view-btn{padding:6px 14px;border:1px solid var(--border-soft);background:var(--surface);color:var(--text-2);cursor:pointer;font:inherit;font-weight:700}
+              .articles-toolbar .articles-view-btn:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+              .articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+              .articles-list{display:flex;flex-direction:column;gap:10px}
+              .articles-list .article-card a{display:flex;align-items:stretch}
+              .articles-list .article-card img{width:200px;flex:0 0 200px;height:auto}
+              .articles-list .article-card-body{flex:1;min-width:0}
+              @media(max-width:700px){.articles-grid{grid-template-columns:1fr}.articles-list .article-card a{flex-direction:column}.articles-list .article-card img{width:100%;flex:none}}
+              #dr-list-btn[aria-pressed="true"],#dr-grid-btn[aria-pressed="true"]{background:var(--blue-wash);color:var(--link-hover);border-color:var(--link-hover)}
+              </style>
+              <script>
+              (function(){var w=document.getElementById('dr-wrap'),l=document.getElementById('dr-list-btn'),g=document.getElementById('dr-grid-btn');
+              function set(v){w.className=v==='list'?'articles-list':'articles-grid';l.setAttribute('aria-pressed',v==='list');g.setAttribute('aria-pressed',v==='grid');try{localStorage.setItem('ctpidm-disclosure-reporting-view',v)}catch(e){}}
+              l.addEventListener('click',function(){set('list')});g.addEventListener('click',function(){set('grid')});
+              var saved='grid';try{saved=localStorage.getItem('ctpidm-disclosure-reporting-view')||'grid'}catch(e){}set(saved);})();
+              </script>
+              {{ partial "lumirel-credentials.html" . }}
+            </div>
+          </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
