@@ -20,6 +20,10 @@ draft: false
 <option value="info">General Info</option>
 <option value="volunteer">Volunteer</option>
 <option value="ctpeos">CTP-EOS Support</option>
+<option value="investors">Investors</option>
+<option value="media">Media</option>
+<option value="privacy">Privacy</option>
+<option value="advertising">Advertising</option>
 </select>
 <label class="cf-label" for="cf-name">Your name</label>
 <input class="cf-input" id="cf-name" name="name" type="text" autocomplete="name" maxlength="120" required />
@@ -52,7 +56,7 @@ draft: false
   var status=document.getElementById('cf-status');
   try{
     var to=new URLSearchParams(window.location.search).get('to');
-    var allowed={resofactor:1,richard:1,info:1,volunteer:1,ctpeos:1};
+    var allowed={resofactor:1,richard:1,info:1,volunteer:1,ctpeos:1,investors:1,media:1,privacy:1,advertising:1};
     var sel=document.getElementById('cf-recipient');
     if(to&&allowed[to]&&sel.querySelector('option[value="'+to+'"]')){sel.value=to;}
   }catch(e){}
