@@ -17,7 +17,8 @@ draft: false
 <img src="/assets/staff/resofactor-linkedin-320.jpg" alt="Resofactor" width="256" height="256" />
 <div class="staff-name">Resofactor</div>
 <div class="staff-role"><strong>Founder, CTPIDM<sup class="tm">™</sup> and the CTPVerse.</strong> Tesla predicted. Drazen discovered. Resofactor continues.</div>
-<p><strong>LinkedIn profile summary:</strong> Creator of the CTPVerse and founder of CTP Space Systems, continuing the Conscious Translational Physics (CTP) of his late mentor Drazen Premate — 2nd-generation heir to Nikola Tesla, 1st to Drazen. CTPIDM, CTP Is Disclosure Movement, is his public movement bringing CTP Energy Science and CTP technology into the public conversation: community, research, education and open collaboration around disclosure, UAP and the science underneath them. Capital first, research second, craft third — interstellar travel within the next 10–15 years.</p>
+<p><strong>LinkedIn profile summary:</strong> Creator of the CTPVerse and founder of CTP Space Systems, continuing the Conscious Translational Physics (CTP) of his late mentor Drazen Premate — 2nd-generation heir to Nikola Tesla, 1st to Drazen.</p>
+<p>CTPIDM, CTP Is Disclosure Movement, is his public movement bringing CTP Energy Science and CTP technology into the public conversation: community, research, education and open collaboration around disclosure, UAP and the science underneath them. Capital first, research second, craft third — interstellar travel within the next 10–15 years.</p>
 </div>
 </div>
 
@@ -29,7 +30,8 @@ draft: false
 <div class="staff-text">
 <div class="staff-name">Richard Crucknol</div>
 <div class="staff-role"><strong>Investor Documents, CTP.</strong> <a href="https://www.linkedin.com/in/richard-crucknol-a096546/" target="_blank" rel="noopener">LinkedIn</a></div>
-<p><strong>LinkedIn profile summary:</strong> Richard Crucknol works with Resofactor on the investor-facing side of CTP — preparing and forwarding CTP documents for investors, and carrying the CTP story to the people who can act on it. His work sits where the science meets capital: the documents, briefings and introductions that put Conscious Translational Physics in front of direct check writers and decision makers.</p>
+<p><strong>LinkedIn profile summary:</strong> Richard Crucknol works with Resofactor on the investor-facing side of CTP — preparing and forwarding CTP documents for investors, and carrying the CTP story to the people who can act on it.</p>
+<p>As an early stage venture builder contributing to CTP's Mission, his work sits where the science meets capital: the documents, briefings and introductions that put Conscious Translational Physics in front of direct check writers and decision makers.</p>
 </div>
 </div>
 </div>
