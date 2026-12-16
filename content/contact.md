@@ -7,6 +7,7 @@ section_id: contact
 draft: false
 ---
 
+<img src="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-contact/ctpidm-presents-contact-hero-800.jpg" srcset="https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-contact/ctpidm-presents-contact-hero-800.jpg 800w, https://ctp-magazine.github.io/ctp-magazine-images/images/ctpidm-contact/ctpidm-presents-contact-hero.jpg 1920w" sizes="(max-width:800px) 100vw, 800px" alt="Contact CTPIDM™" width="1920" height="1281" style="width:100%;height:auto;display:block;margin-bottom:12px" />
 <h2 class="sec">Send a message</h2>
 <p>Choose who the message goes to. It is delivered to that person only — addresses are not published, which keeps the bots out.</p>
 <form id="contact-form" novalidate>
