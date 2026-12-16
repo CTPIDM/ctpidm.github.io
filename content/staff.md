@@ -24,7 +24,7 @@ draft: false
 <div class="staff-toolbar"><span class="staff-toolbar-label">View:</span><button type="button" class="staff-view-btn" data-staff-view="employees-list" aria-pressed="false">List</button><button type="button" class="staff-view-btn" data-staff-view="employees-grid" aria-pressed="true">Grid</button></div>
 <div class="staff-grid staff-view-grid" id="staff-employees">
 <div class="staff-block">
-<a href="https://www.linkedin.com/in/richard-crucknol-a096546/" target="_blank" rel="noopener"><img src="/assets/staff/richard-crucknol-320.jpg" alt="Richard Crucknol" width="256" height="256" /></a>
+<a href="https://www.linkedin.com/in/richard-crucknol-a096546/" target="_blank" rel="noopener"><img src="/assets/staff/richard-crucknol-photo-320.jpg" alt="Richard Crucknol" width="256" height="256" /></a>
 <div class="staff-text">
 <div class="staff-name">Richard Crucknol</div>
 <div class="staff-role"><strong>Investor Documents, CTP.</strong> <a href="https://www.linkedin.com/in/richard-crucknol-a096546/" target="_blank" rel="noopener">LinkedIn</a></div>
