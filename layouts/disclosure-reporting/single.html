@@ -7,7 +7,7 @@
             <div class="block-body">
               <h2 class="sec">{{ .Title }}</h2>
               <p class="small muted">{{ .Date.Format "2 January 2006" }} — Lumirel, Disclosure Reporter, NHIA</p>
-              <img src="/assets/staff/lumirel-320.jpg" alt="Lumirel" width="320" height="320" style="float:left;width:min(220px,48%);height:auto;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--border-soft);border-radius:6px;margin:4px 14px 10px 0" />
+              {{ with .Params.image }}<img src="{{ . }}" alt="Disclosure Reporting data" width="1600" height="900" style="float:right;width:min(340px,52%);height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--border-soft);border-radius:6px;margin:4px 0 10px 14px" />{{ end }}
               {{ .Content }}
               {{ partial "lumirel-credentials.html" . }}
               <div class="btn-row" style="margin-top:14px;clear:both">

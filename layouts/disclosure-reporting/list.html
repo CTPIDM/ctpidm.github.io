@@ -16,7 +16,7 @@
               {{ range .Pages.ByDate.Reverse }}
                 <article class="article-card" style="border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;background:var(--surface)">
                   <a href="{{ .RelPermalink }}" style="display:block;text-decoration:none">
-                    <img src="/assets/staff/lumirel-320.jpg" alt="Lumirel" width="800" height="450" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover" />
+                    <img src="{{ .Params.image | default "/assets/staff/lumirel-320.jpg" }}" alt="Disclosure Reporting data" width="800" height="450" loading="lazy" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover" />
                     <span class="article-card-body" style="display:block;padding:10px 12px">
                       <strong style="display:block;color:var(--heading);overflow-wrap:anywhere">{{ .Title }}</strong>
                       <span class="small muted" style="display:block;margin:4px 0">{{ .Date.Format "2 January 2006" }} — Lumirel, NHIA</span>
