@@ -1215,6 +1215,11 @@
       .btn:hover{border-color:var(--hover-border); text-decoration:none}
       .btn-primary{background:var(--blue); border-color:var(--line); color:#ffffff}
       .btn-primary:hover{color:#ffffff; filter:brightness(1.12)}
+      /* Sidebar support buttons (GoFundMe/PayPal): white on var(--blue) washed out
+         on light themes. Same readable pair as Get Involved #join buttons. */
+      .support-actions .btn-primary{background:var(--link-hover); border-color:var(--link-hover); color:var(--surface); max-width:100%; white-space:normal; text-align:center; line-height:1.4}
+      .support-actions .btn-primary:hover{background:var(--surface); border-color:var(--link-hover); color:var(--link-hover); filter:none}
+      .support-actions .btn-primary:focus-visible{outline:3px solid var(--line); outline-offset:2px}
       .btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
 
       /* Muse referral banner — centre column, under Featured Artist, full centre-column width */
