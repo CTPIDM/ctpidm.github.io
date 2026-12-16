@@ -9,13 +9,18 @@
 <script>(function(){try{var VALID=['ctp-phase-i','club-ctp-light','club-ctp-medium','club-ctp-medium-dark','club-ctp-dark','calamares','eos','eos-light','eos-medium','eos-medium-dark','eos-dark','space-cadet-light','space-cadet-medium','space-cadet-medium-dark','space-cadet-dark','founder','founder-light','founder-medium','founder-medium-dark','founder-dark','midnight-blue','midnight','ctpeteams','ctpeteams-ii','ctpenn','ctpenn-ii','tecknotronic-psy','tecknotronic-matrix','ctpix','cdomain-light','cdomain-medium','cdomain-medium-dark','cdomain-dark','cdomain-singularity','cdomain-singularity-light','cdomain-singularity-medium','cdomain-singularity-medium-dark','cdomain-singularity-dark','frey-light','frey-medium','frey-medium-dark','frey-dark','light','medium','dark','nuke-dark','matrix','amber','catppuccin','cerulean','synthwave','dracula','nord','cyberpunk','tokyonight','solarized','void-signal','plasma-field','cathode-green','deep-current','convergence','convergence-light','convergence-medium','convergence-medium-dark','convergence-dark','corporate','l-files-dark','l-files-white','l-files-ctp-light','l-files-ctp-medium','l-files-ctp-medium-dark','l-files-ctp-dark'];var t=localStorage.getItem('ctpidm-theme');if(t&&VALID.indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <link rel="icon" href="{{ "assets/branding/ctpidm-org-avatar.jpg" | relURL }}" />
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
-<title>CTPIDM — CTP Is Disclosure Movement</title>
+{{ if .IsHome }}<title>CTPIDM — CTP Is Disclosure Movement</title>
 <meta name="description" content="CTPIDM — CTP Is Disclosure Movement, the public-facing movement of CTP Energy Science. Community, research, education and open collaboration around CTP and disclosure." />
-<meta property="og:type" content="website" />
+{{ else }}<title>{{ .Title }} | CTPIDM — CTP Is Disclosure Movement</title>
+<meta name="description" content="{{ .Description | default "CTPIDM — CTP Is Disclosure Movement, the public-facing movement of CTP Energy Science." }}" />
+{{ end }}<link rel="canonical" href="{{ .Permalink }}" />
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
 <meta property="og:site_name" content="CTPIDM — CTP Is Disclosure Movement" />
-<meta property="og:title" content="Ready for the next BIG thing in space? Disclosure is from private industry." />
+{{ if .IsHome }}<meta property="og:title" content="Ready for the next BIG thing in space? Disclosure is from private industry." />
 <meta property="og:description" content="CTPIDM — CTP Is Disclosure Movement. Your disclosure is from private industry." />
-<meta property="og:url" content="https://ctpidm.github.io/" />
+{{ else }}<meta property="og:title" content="{{ .Title }}" />
+<meta property="og:description" content="{{ .Description | default "CTPIDM — CTP Is Disclosure Movement. Your disclosure is from private industry." }}" />
+{{ end }}<meta property="og:url" content="{{ .Permalink }}" />
 {{ if .Params.image }}<meta property="og:image" content="{{ .Params.image | absURL }}" />
 <meta property="og:image:alt" content="{{ .Title }}" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -25,8 +30,11 @@
 {{ else }}<meta property="og:image" content="https://ctp-magazine.github.io/ctp-magazine-images/images/ctp-spaceliners/ctp-spaceliner-diagonal-ctpidm.jpg" />
 <meta property="og:image:alt" content="CTP spaceliner disc craft" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ready for the next BIG thing in space? Disclosure is from private industry." />
+{{ if .IsHome }}<meta name="twitter:title" content="Ready for the next BIG thing in space? Disclosure is from private industry." />
 <meta name="twitter:description" content="CTPIDM — CTP Is Disclosure Movement. Your disclosure is from private industry." />
+{{ else }}<meta name="twitter:title" content="{{ .Title }}" />
+<meta name="twitter:description" content="{{ .Description | default "CTPIDM — CTP Is Disclosure Movement. Your disclosure is from private industry." }}" />
+{{ end }}
 <meta name="twitter:image" content="https://ctp-magazine.github.io/ctp-magazine-images/images/ctp-spaceliners/ctp-spaceliner-diagonal-ctpidm.jpg" />
 {{ end }}
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
