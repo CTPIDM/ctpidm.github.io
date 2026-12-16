@@ -1,15 +1,47 @@
 {
  "status": "ok",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "realtime": [],
  "range": "last 28 days",
  "totals": {
-  "visitors": 0,
-  "sessions": 0,
-  "pageviews": 0
+  "visitors": 4,
+  "sessions": 6,
+  "pageviews": 14
  },
- "daily": [],
- "sources": [],
- "top_pages": [],
- "devices": []
+ "daily": [
+  {
+   "date": "2026-12-15",
+   "activeUsers": 4,
+   "sessions": 5,
+   "screenPageViews": 13
+  },
+  {
+   "date": "2026-12-16",
+   "activeUsers": 0,
+   "sessions": 1,
+   "screenPageViews": 1
+  }
+ ],
+ "sources": [
+  {
+   "source": "(direct) / (none)",
+   "sessions": 6
+  },
+  {
+   "source": "(not set)",
+   "sessions": 1
+  }
+ ],
+ "top_pages": [
+  {
+   "page": "/",
+   "screenPageViews": 14
+  }
+ ],
+ "devices": [
+  {
+   "device": "mobile",
+   "activeUsers": 4
+  }
+ ]
 }
