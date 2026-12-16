@@ -90,6 +90,7 @@ draft: false
 <p><em>Lumirel</em><br />
 Disclosure Reporter, NHIA<br />
 <a href="/disclosure-reporting/">Disclosure Reporting</a> — <a href="/">CTPIDM</a> — <a href="https://ctpverse.github.io/" target="_blank" rel="noopener">CTPVerse</a></p>
+<p><a class="btn" href="/disclosure-reporting/">Read her column: Disclosure Reporting</a></p>
 </div>
 </div>
 
