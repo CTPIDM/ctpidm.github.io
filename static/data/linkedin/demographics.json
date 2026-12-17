@@ -2,7 +2,7 @@
  "status": "ok",
  "view": "demographics",
  "updated": "2026-12-17",
- "followers_total": 79,
+ "followers_total": 78,
  "breakdowns": {
   "Industry": [
    {
@@ -384,13 +384,13 @@
     "paid": 0
    },
    {
-    "name": "2–10 employees",
+    "name": "11–50 employees",
     "followers": 6,
     "organic": 6,
     "paid": 0
    },
    {
-    "name": "11–50 employees",
+    "name": "2–10 employees",
     "followers": 6,
     "organic": 6,
     "paid": 0
@@ -419,73 +419,85 @@
   "Visitors by seniority": [
    {
     "name": "Senior",
-    "views": 104,
-    "desktop": 59,
-    "mobile": 45
+    "views": 105,
+    "desktop": 58,
+    "mobile": 47
    },
    {
     "name": "Entry",
-    "views": 37,
-    "desktop": 15,
-    "mobile": 22
+    "views": 36,
+    "desktop": 13,
+    "mobile": 23
    },
    {
     "name": "Director",
-    "views": 8,
+    "views": 14,
     "desktop": 0,
-    "mobile": 8
+    "mobile": 14
    },
    {
     "name": "Owner",
-    "views": 8,
+    "views": 10,
     "desktop": 0,
-    "mobile": 8
+    "mobile": 10
    }
   ],
   "Visitors by function": [
    {
     "name": "Arts and Design",
-    "views": 46,
-    "desktop": 46,
+    "views": 45,
+    "desktop": 45,
     "mobile": 0
    },
    {
     "name": "Business Development",
-    "views": 34,
-    "desktop": 0,
+    "views": 41,
+    "desktop": 7,
     "mobile": 34
    },
    {
-    "name": "Operations",
-    "views": 22,
-    "desktop": 0,
-    "mobile": 22
+    "name": "Information Technology",
+    "views": 17,
+    "desktop": 8,
+    "mobile": 9
    },
    {
-    "name": "Engineering",
+    "name": "Operations",
     "views": 15,
     "desktop": 0,
     "mobile": 15
+   },
+   {
+    "name": "Engineering",
+    "views": 14,
+    "desktop": 0,
+    "mobile": 14
+   },
+   {
+    "name": "Program and Project Management",
+    "views": 10,
+    "desktop": 10,
+    "mobile": 0
    }
   ],
   "Visitors by company size": [
    {
     "name": "2–10 employees",
-    "views": 73,
-    "desktop": 49,
-    "mobile": 24
+    "views": 77,
+    "desktop": 51,
+    "mobile": 26
    },
    {
     "name": "10,001+ employees",
-    "views": 16,
+    "views": 17,
     "desktop": 0,
-    "mobile": 16
+    "mobile": 17
    },
    {
     "name": "51–200 employees",
-    "views": 12,
+    "views": 13,
     "desktop": 0,
-    "mobile": 12
+    "mobile": 13
    },
    {
     "name": "11–50 employees",
