@@ -1,13 +1,7 @@
 {
  "status": "ok",
  "updated": "2026-12-17",
- "realtime": [
-  {
-   "minutesAgo": "05",
-   "activeUsers": 1,
-   "screenPageViews": 2
-  }
- ],
+ "realtime": [],
  "range": "last 28 days",
  "totals": {
   "visitors": 10,
