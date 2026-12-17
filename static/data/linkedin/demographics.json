@@ -1,7 +1,7 @@
 {
  "status": "ok",
  "view": "demographics",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "followers_total": 79,
  "breakdowns": {
   "Industry": [
@@ -51,6 +51,162 @@
     "name": "Aviation & Aerospace",
     "followers": 2,
     "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Airlines/Aviation",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Logistics & Supply Chain",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Facilities Services",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Mechanical Or Industrial Engineering",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Internet",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Law Practice",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Legal Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Leisure, Travel & Tourism",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Hospitality",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Banking",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Financial Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Real Estate",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Investment Management",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Automotive",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Machinery",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Mining & Metals",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Oil & Energy",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Education Management",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "International Affairs",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Government Administration",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Information Technology & Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Market Research",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Electrical & Electronic Manufacturing",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Online Media",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Computer & Network Security",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Wholesale",
+    "followers": 1,
+    "organic": 1,
     "paid": 0
    }
   ],
@@ -152,6 +308,60 @@
     "followers": 2,
     "organic": 2,
     "paid": 0
+   },
+   {
+    "name": "Legal",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Arts and Design",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Entrepreneurship",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Finance",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Marketing",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Media and Communication",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Product Management",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Program and Project Management",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Customer Success and Support",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
    }
   ],
   "Company size": [
@@ -202,6 +412,92 @@
     "followers": 1,
     "organic": 1,
     "paid": 0
+   }
+  ]
+ },
+ "visitor_breakdowns": {
+  "Visitors by seniority": [
+   {
+    "name": "Senior",
+    "views": 104,
+    "desktop": 59,
+    "mobile": 45
+   },
+   {
+    "name": "Entry",
+    "views": 37,
+    "desktop": 15,
+    "mobile": 22
+   },
+   {
+    "name": "Director",
+    "views": 8,
+    "desktop": 0,
+    "mobile": 8
+   },
+   {
+    "name": "Owner",
+    "views": 8,
+    "desktop": 0,
+    "mobile": 8
+   }
+  ],
+  "Visitors by function": [
+   {
+    "name": "Arts and Design",
+    "views": 46,
+    "desktop": 46,
+    "mobile": 0
+   },
+   {
+    "name": "Business Development",
+    "views": 34,
+    "desktop": 0,
+    "mobile": 34
+   },
+   {
+    "name": "Operations",
+    "views": 22,
+    "desktop": 0,
+    "mobile": 22
+   },
+   {
+    "name": "Engineering",
+    "views": 15,
+    "desktop": 0,
+    "mobile": 15
+   }
+  ],
+  "Visitors by company size": [
+   {
+    "name": "2–10 employees",
+    "views": 73,
+    "desktop": 49,
+    "mobile": 24
+   },
+   {
+    "name": "10,001+ employees",
+    "views": 16,
+    "desktop": 0,
+    "mobile": 16
+   },
+   {
+    "name": "51–200 employees",
+    "views": 12,
+    "desktop": 0,
+    "mobile": 12
+   },
+   {
+    "name": "11–50 employees",
+    "views": 9,
+    "desktop": 0,
+    "mobile": 9
+   },
+   {
+    "name": "201–500 employees",
+    "views": 9,
+    "desktop": 9,
+    "mobile": 0
    }
   ]
  }

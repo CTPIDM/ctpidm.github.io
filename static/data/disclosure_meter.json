@@ -13,17 +13,23 @@
  },
  "linkedin": {
   "followers": 79,
-  "followers_source": "LinkedIn API, 2026-12-16",
+  "followers_source": "LinkedIn API, 2026-12-17",
   "page": "CTP is Disclosure Movement",
   "searches_source": "LinkedIn page notification, Dec 2, 2026",
   "searches_this_week": 339,
-  "page_views": 221,
-  "impressions": 48454,
-  "clicks": 1353,
-  "reactions": 184,
+  "page_views": 226,
+  "impressions": 48548,
+  "clicks": 1361,
+  "reactions": 185,
   "shares": 21,
-  "engagement_pct": 3.22,
-  "total_posts": 431
+  "engagement_pct": 3.23,
+  "total_posts": 432,
+  "unique_impressions": 33662,
+  "comments": 1,
+  "comment_mentions": 0,
+  "share_mentions": 0,
+  "page_views_desktop": 96,
+  "page_views_mobile": 130
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }

@@ -1,13 +1,63 @@
 {
  "status": "ok",
  "view": "followers",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "followers_total": 79,
  "organic": 56,
  "paid": 0,
- "page_views": 221,
- "page_views_desktop": 95,
- "page_views_mobile": 126,
+ "page_views": 226,
+ "page_views_desktop": 96,
+ "page_views_mobile": 130,
+ "page_views_by_section": [
+  {
+   "name": "Overview",
+   "views": 159,
+   "desktop": 88,
+   "mobile": 71
+  },
+  {
+   "name": "About",
+   "views": 67,
+   "desktop": 8,
+   "mobile": 59
+  },
+  {
+   "name": "Jobs",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "Products",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "People",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "Life at",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "Careers",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "Insights",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  }
+ ],
  "history": [
   {
    "date": "2026-12-02",
@@ -21,6 +71,11 @@
   },
   {
    "date": "2026-12-16",
+   "followers": 79,
+   "source": "LinkedIn API"
+  },
+  {
+   "date": "2026-12-17",
    "followers": 79,
    "source": "LinkedIn API"
   }

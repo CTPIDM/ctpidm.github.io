@@ -56,7 +56,20 @@
 #linkedin-reporting .lr-hbar .lr-hcount{font-weight:700;color:var(--heading);white-space:nowrap}
 #linkedin-reporting .lr-hbar .lr-htrack{grid-column:1/-1;height:12px;border:1px solid var(--border-soft);border-radius:3px;background:var(--surface);overflow:hidden}
 #linkedin-reporting .lr-hbar .lr-hfill{height:100%;background:var(--link);border-radius:2px}
-@media (max-width:700px){#linkedin-reporting .lr-site-stats{grid-template-columns:1fr 1fr}#linkedin-reporting .lr-chart{padding:14px 12px 10px}#linkedin-reporting .lr-chart-head h3{font-size:15px}#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(5),#linkedin-reporting .lr-rows td:nth-child(5){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
+@media (max-width:700px){#linkedin-reporting .lr-site-stats{grid-template-columns:1fr 1fr}#linkedin-reporting .lr-chart{padding:14px 12px 10px}#linkedin-reporting .lr-chart-head h3{font-size:15px}#linkedin-reporting .lr-rows th:nth-child(4),#linkedin-reporting .lr-rows td:nth-child(4),#linkedin-reporting .lr-rows th:nth-child(7),#linkedin-reporting .lr-rows td:nth-child(7),#linkedin-reporting .lr-rows th:nth-child(8),#linkedin-reporting .lr-rows td:nth-child(8){display:none}#linkedin-reporting .lr-grid{grid-template-columns:1fr}#linkedin-reporting .lr-value{font-size:26px}#linkedin-reporting .lr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
+
+/* LinkedIn-analytics layout: underline tabs, metric bubble row, chart, breakdowns */
+#linkedin-reporting .lr-tabs{gap:2px;border-bottom:2px solid var(--border-soft);margin:0 0 16px}
+#linkedin-reporting .lr-tab{border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);padding:11px 18px 9px;border-bottom:3px solid transparent;margin-bottom:-2px}
+#linkedin-reporting .lr-tab:hover{color:var(--heading);background:var(--blue-wash)}
+#linkedin-reporting .lr-tab[aria-selected="true"]{background:transparent;color:var(--link);border-bottom-color:var(--link)}
+#linkedin-reporting .lr-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#linkedin-reporting .lr-stats>div{border:1px solid var(--border-soft);border-radius:12px;padding:12px 14px;background:var(--surface)}
+#linkedin-reporting .lr-site-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#linkedin-reporting .lr-site-stats>div{border:1px solid var(--border-soft);border-radius:12px;padding:12px 14px;background:var(--surface)}
+#lr-p-overview .lr-grid{grid-template-columns:1fr}
+#linkedin-reporting .lr-card>h3{font-size:17px;padding-bottom:8px;border-bottom:1px solid var(--border-soft)}
+@media (max-width:700px){#linkedin-reporting .lr-tab{flex:1 1 30%;padding:10px 6px 8px}}
 </style>
 <section class="block" id="linkedin-reporting" aria-label="LinkedIn Reporting">
   <div class="block-title">LinkedIn Reporting &mdash; {{ $m.linkedin.page }}</div>
@@ -80,6 +93,8 @@
             <div><div class="lr-label">Followers</div><div class="lr-value">{{ $m.linkedin.followers }}</div><div class="lr-sub">LinkedIn API, {{ $m.updated }}</div></div>
             <div><div class="lr-label">Page views</div><div class="lr-value">{{ $m.linkedin.page_views }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
             <div><div class="lr-label">Impressions &middot; Clicks</div><div class="lr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.impressions }} &middot; {{ $m.linkedin.clicks }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="lr-label">Unique impressions</div><div class="lr-value">{{ $m.linkedin.unique_impressions }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="lr-label">Page views split</div><div class="lr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.page_views_desktop }} &middot; {{ $m.linkedin.page_views_mobile }}</div><div class="lr-sub">Desktop &middot; Mobile</div></div>
           </div>
         </div>
         <div class="lr-card">
@@ -87,6 +102,8 @@
           <div class="lr-stats">
             <div><div class="lr-label">Total posts</div><div class="lr-value">{{ $m.linkedin.total_posts }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
             <div><div class="lr-label">Reactions &middot; Shares</div><div class="lr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.reactions }} &middot; {{ $m.linkedin.shares }}</div><div class="lr-sub">Engagement {{ $m.linkedin.engagement_pct }}%</div></div>
+            <div><div class="lr-label">Comments</div><div class="lr-value">{{ $m.linkedin.comments }}</div><div class="lr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="lr-label">Mentions</div><div class="lr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.comment_mentions }} &middot; {{ $m.linkedin.share_mentions }}</div><div class="lr-sub">In comments &middot; In shares</div></div>
             <div><div class="lr-label">Updated</div><div class="lr-value" style="font-size:20px;padding-top:6px">{{ $m.updated }}</div><div class="lr-sub">Refreshes on the data run</div></div>
             <div><div class="lr-label">Source</div><div class="lr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="lr-sub">Live data run</div></div>
           </div>
@@ -95,7 +112,7 @@
       
       <div id="lr-overview-chart"></div>
       <script>window.__lrOverview={labels:["Impressions","Clicks","Page views","Reactions","Followers"],values:[{{ $m.linkedin.impressions }},{{ $m.linkedin.clicks }},{{ $m.linkedin.page_views }},{{ $m.linkedin.reactions }},{{ $m.linkedin.followers }}]};</script>
-      <p class="lr-note">Overview is the only panel in the initial page load. Posts, Followers, Demographics and the Disclosure Meter each fetch a separate small JSON file on first open and are cached after that.</p>
+      <p class="lr-note">Overview is the only panel in the initial page load. Posts, Followers, Demographics, the Disclosure Meter and Site each fetch a separate small JSON file on first open and are cached after that.</p>
     </div>
 
     <div class="lr-panel" id="lr-p-posts" role="tabpanel"><div class="lr-lazy"><b>Posts</b> &mdash; loads when opened.</div></div>
@@ -129,6 +146,12 @@
         stat('Followers',li.followers,'Page followers')+
         stat('Page views',li.page_views,'Lifetime, LinkedIn API')+
         stat('Impressions · Clicks',(li.impressions||'—')+' · '+(li.clicks||'—'),'Lifetime, LinkedIn API')+
+        stat('Unique impressions',num(li.unique_impressions),'Lifetime, LinkedIn API')+
+        stat('Reactions · Shares',num(li.reactions)+' · '+num(li.shares),'Engagement '+(li.engagement_pct||0)+'%')+
+        stat('Comments',num(li.comments),'Lifetime, LinkedIn API')+
+        stat('Mentions',num(li.comment_mentions)+' · '+num(li.share_mentions),'In comments · In shares')+
+        stat('Total posts',num(li.total_posts),'Lifetime, LinkedIn API')+
+        stat('Page views split',num(li.page_views_desktop)+' · '+num(li.page_views_mobile),'Desktop · Mobile')+
       '</div><p class="lr-note">Searches figure from the page notification, Dec 2, 2026. Followers checked Dec 2, 2026. The searches number only moves when a new notification is logged; the rest refresh once the LinkedIn connection is authorized.</p></div>'+
       '<div class="lr-card"><h3>GitHub <span>&mdash; '+esc(gh.org)+' / '+esc(gh.repo)+'</span></h3><div class="lr-stats">'+
         stat('Repo views · 14 days',gh.views_14d,gh.uniques_14d+' unique visitor')+
@@ -203,10 +226,12 @@
       stat('Clicks',num(L.clicks),'Engagement '+(L.engagement_pct||0)+'%')+
       stat('Reactions',num(L.reactions),'Lifetime')+
       stat('Shares',num(L.shares),'Lifetime')+
+      stat('Comments',num(L.comments),'Lifetime')+
+      stat('Mentions',num(L.comment_mentions)+' · '+num(L.share_mentions),'In comments · In shares')+
       '</div></div><div class="lr-card"><h3>Recent posts</h3><p class="lr-note">Latest '+(d.posts||[]).length+' posts with per-post impressions, clicks and engagement. Updated '+esc(d.updated)+'.</p></div></div>';
-    html+=postsChart(d.posts||[]);html+='<div class="lr-card"><table class="lr-rows"><thead><tr><th>Date</th><th>Post</th><th>Impr.</th><th>Clicks</th><th>React.</th><th>Engage</th></tr></thead><tbody>';
+    html+=postsChart(d.posts||[]);html+='<div class="lr-card"><table class="lr-rows"><thead><tr><th>Date</th><th>Post</th><th>Impr.</th><th>Unique</th><th>Clicks</th><th>React.</th><th>Comments</th><th>Shares</th><th>Engage</th></tr></thead><tbody>';
     (d.posts||[]).forEach(function(p){
-      html+='<tr><td class="lr-num">'+esc(p.date)+'</td><td><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></td><td>'+num(p.impressions)+'</td><td>'+num(p.clicks)+'</td><td>'+num(p.reactions)+'</td><td>'+esc(p.engagement_pct)+'%</td></tr>';
+      html+='<tr><td class="lr-num">'+esc(p.date)+'</td><td><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></td><td>'+num(p.impressions)+'</td><td>'+num(p.unique_impressions)+'</td><td>'+num(p.clicks)+'</td><td>'+num(p.reactions)+'</td><td>'+num(p.comments)+'</td><td>'+num(p.shares)+'</td><td>'+esc(p.engagement_pct)+'%</td></tr>';
     });
     panel.innerHTML=html+'</tbody></table></div>';
   }
@@ -222,20 +247,31 @@
       stat('Desktop · Mobile',num(d.page_views_desktop)+' · '+num(d.page_views_mobile),'Page views split')+
       '</div></div>'+growth+
       chart('Page views & follower split — lifetime totals',['Mobile views','Desktop views','Organic','Paid'],[{name:'Count — separate totals, not a time series',color:'var(--link)',values:[d.page_views_mobile||0,d.page_views_desktop||0,d.organic||0,d.paid||0]}],{mode:'bars'})+
-      '</div><p class="lr-note">Real API split, updated '+esc(d.updated)+'. Follower growth line uses dated snapshots (Dec 2, 2026 page figure, then daily API snapshots) and builds from here.</p>';
+      '</div>'+(d.page_views_by_section?'<div style="margin-top:14px">'+hbars('Page views by section',d.page_views_by_section.map(function(x){return {name:x.name+' ('+num(x.desktop)+' desktop · '+num(x.mobile)+' mobile)',views:x.views};}),'name','views')+'</div>':'')+
+      '<p class="lr-note">Real API split, updated '+esc(d.updated)+'. Follower growth line uses dated snapshots (Dec 2, 2026 page figure, then daily API snapshots) and builds from here.</p>';
   }
   function renderDemographics(panel,d){
-    var html='<div class="lr-grid">';
+    var html='<p class="lr-note" style="margin:0 0 12px"><b>'+num(d.followers_total)+' followers</b> total. Every group the LinkedIn API returns is listed, with organic / paid split.</p><div class="lr-grid">';
     Object.keys(d.breakdowns||{}).forEach(function(cat){
       var rows=d.breakdowns[cat]||[]; var max=rows.length?rows[0].followers:1;
       html+='<div class="lr-card"><h3>'+esc(cat)+' <span>— followers by group</span></h3>';
       rows.forEach(function(r){
         var pct=Math.max(2,Math.round(100*(r.followers||0)/max));
-        html+='<div class="lr-hbar"><span class="lr-hname">'+esc(r.name)+'</span><span class="lr-hcount">'+num(r.followers)+'</span><span class="lr-htrack"><span class="lr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
+        html+='<div class="lr-hbar"><span class="lr-hname">'+esc(r.name)+'</span><span class="lr-hcount">'+num(r.followers)+' <span style="font-weight:400;color:var(--muted)">('+num(r.organic)+' org · '+num(r.paid)+' paid)</span></span><span class="lr-htrack"><span class="lr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
       });
       html+='</div>';
     });
-    panel.innerHTML=html+'</div><p class="lr-note">Top follower breakdowns from LinkedIn, updated '+esc(d.updated)+'. Counts are followers in each group; groups overlap, so they do not sum to the follower total.</p>';
+    Object.keys(d.visitor_breakdowns||{}).forEach(function(cat){
+      var rows=d.visitor_breakdowns[cat]||[]; if(!rows.length) return;
+      var max=rows[0].views||1;
+      html+='<div class="lr-card"><h3>'+esc(cat)+' <span>— page views</span></h3>';
+      rows.forEach(function(r){
+        var pct=Math.max(2,Math.round(100*(r.views||0)/max));
+        html+='<div class="lr-hbar"><span class="lr-hname">'+esc(r.name)+'</span><span class="lr-hcount">'+num(r.views)+' <span style="font-weight:400;color:var(--muted)">('+num(r.desktop)+' desktop · '+num(r.mobile)+' mobile)</span></span><span class="lr-htrack"><span class="lr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
+      });
+      html+='</div>';
+    });
+    panel.innerHTML=html+'</div><p class="lr-note">Follower and page-visitor breakdowns from LinkedIn, updated '+esc(d.updated)+'. Counts are followers in each group; groups overlap, so they do not sum to the follower total.</p>';
   }
   function hbars(title,rows,nameKey,valKey){
     if(!rows||!rows.length) return '';
@@ -277,8 +313,33 @@
          {name:'Pageviews',color:'var(--heading)',values:daily.map(function(x){return x.screenPageViews||0;})}],
         {mode:'lines',toggle:true})+'</div>';
     }
+    var sm=d.summary||{};
+    if(Object.keys(sm).length){
+      function pct(v){return (Math.round((v||0)*1000)/10)+'%';}
+      function dur(v){v=Math.round(v||0);return Math.floor(v/60)+'m '+(v%60)+'s';}
+      html+='<div class="lr-card lr-site" style="margin-bottom:14px"><h3>All site metrics <span>Google Analytics 4 &mdash; '+esc(d.range||'')+'</span></h3><div class="lr-site-stats">'+
+        stat('Total users',num(sm.totalUsers),'All users')+
+        stat('New users',num(sm.newUsers),'First visit')+
+        stat('Active users',num(sm.activeUsers),'Engaged or returning')+
+        stat('Engaged sessions',num(sm.engagedSessions),'10s+, conversion, or 2+ views')+
+        stat('Engagement rate',pct(sm.engagementRate),'Engaged / all sessions')+
+        stat('Avg session',dur(sm.averageSessionDuration),'Average duration')+
+        stat('Bounce rate',pct(sm.bounceRate),'Not engaged')+
+        stat('Events',num(sm.eventCount),'All events')+
+        stat('Key events',num(sm.keyEvents),'Conversions')+
+        stat('Pages / session',(Math.round((sm.screenPageViewsPerSession||0)*100)/100),'Pageviews per session')+
+        stat('Sessions / user',(Math.round((sm.sessionsPerUser||0)*100)/100),'Sessions per active user')+
+        '</div></div>';
+    }
     html+='<div class="lr-grid">'+hbars('Sources — sessions',d.sources,'source','sessions')+
-      hbars('Top pages — pageviews',d.top_pages,'page','screenPageViews')+'</div>';
+      hbars('Top pages — pageviews',d.top_pages,'page','screenPageViews')+
+      hbars('Channels — sessions',d.channels,'channel','sessions')+
+      hbars('Landing pages — sessions',d.landing_pages,'page','sessions')+
+      hbars('Countries — sessions',d.countries,'country','sessions')+
+      hbars('Cities — sessions',d.cities,'city','sessions')+
+      hbars('Browsers — sessions',d.browsers,'browser','sessions')+
+      hbars('Operating systems — sessions',d.systems,'system','sessions')+
+      hbars('Events — count',d.events,'event','eventCount')+'</div>';
     if(!daily.length&&!rt.length){html+='<p class="lr-note">Analytics switched on 2026-12-15; Google is still processing the first data. Charts populate from the daily pull as figures land.</p>';}
     html+='<p class="lr-note">Google Analytics 4, updated '+esc(d.updated)+'. Real GA data only. See the <a href="/privacy/">privacy policy</a> for what is collected and how to opt out.</p>';
     panel.innerHTML=html;

@@ -1,12 +1,18 @@
 {
  "status": "ok",
- "updated": "2026-12-16",
- "realtime": [],
+ "updated": "2026-12-17",
+ "realtime": [
+  {
+   "minutesAgo": "05",
+   "activeUsers": 1,
+   "screenPageViews": 2
+  }
+ ],
  "range": "last 28 days",
  "totals": {
-  "visitors": 4,
-  "sessions": 6,
-  "pageviews": 14
+  "visitors": 10,
+  "sessions": 21,
+  "pageviews": 40
  },
  "daily": [
   {
@@ -17,15 +23,15 @@
   },
   {
    "date": "2026-12-16",
-   "activeUsers": 0,
-   "sessions": 1,
-   "screenPageViews": 1
+   "activeUsers": 6,
+   "sessions": 16,
+   "screenPageViews": 27
   }
  ],
  "sources": [
   {
    "source": "(direct) / (none)",
-   "sessions": 6
+   "sessions": 21
   },
   {
    "source": "(not set)",
@@ -35,13 +41,216 @@
  "top_pages": [
   {
    "page": "/",
-   "screenPageViews": 14
+   "screenPageViews": 29
+  },
+  {
+   "page": "/staff/",
+   "screenPageViews": 7
+  },
+  {
+   "page": "/blog/",
+   "screenPageViews": 3
+  },
+  {
+   "page": "/ecosystem/",
+   "screenPageViews": 1
   }
  ],
  "devices": [
   {
    "device": "mobile",
-   "activeUsers": 4
+   "activeUsers": 5
+  },
+  {
+   "device": "desktop",
+   "activeUsers": 3
+  }
+ ],
+ "summary": {
+  "totalUsers": 8,
+  "newUsers": 8,
+  "activeUsers": 8,
+  "engagedSessions": 11,
+  "engagementRate": 0.5238095238095238,
+  "averageSessionDuration": 313.26547619047625,
+  "bounceRate": 0.47619047619047616,
+  "eventCount": 84,
+  "keyEvents": 0,
+  "screenPageViewsPerSession": 1.9047619047619047,
+  "sessionsPerUser": 2.625
+ },
+ "countries": [
+  {
+   "country": "United States",
+   "activeUsers": 3,
+   "sessions": 16
+  },
+  {
+   "country": "(not set)",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Belarus",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Germany",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Seychelles",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Singapore",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "cities": [
+  {
+   "city": "San Antonio",
+   "activeUsers": 1,
+   "sessions": 6
+  },
+  {
+   "city": "Tampa",
+   "activeUsers": 1,
+   "sessions": 6
+  },
+  {
+   "city": "Covington",
+   "activeUsers": 1,
+   "sessions": 2
+  },
+  {
+   "city": "",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "(not set)",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Clearwater",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Miami",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Minsk",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Neuhausen ob Eck",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Singapore",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "browsers": [
+  {
+   "browser": "Chrome",
+   "activeUsers": 6,
+   "sessions": 14
+  },
+  {
+   "browser": "Samsung Internet",
+   "activeUsers": 1,
+   "sessions": 6
+  },
+  {
+   "browser": "Safari",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "systems": [
+  {
+   "system": "Android",
+   "activeUsers": 3,
+   "sessions": 15
+  },
+  {
+   "system": "Windows",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "system": "iOS",
+   "activeUsers": 2,
+   "sessions": 3
+  }
+ ],
+ "channels": [
+  {
+   "channel": "Direct",
+   "sessions": 21,
+   "engagedSessions": 11
+  },
+  {
+   "channel": "Unassigned",
+   "sessions": 1,
+   "engagedSessions": 0
+  }
+ ],
+ "landing_pages": [
+  {
+   "page": "/",
+   "sessions": 13,
+   "engagedSessions": 9
+  },
+  {
+   "page": "/staff",
+   "sessions": 4,
+   "engagedSessions": 2
+  },
+  {
+   "page": "/blog",
+   "sessions": 3,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/ecosystem",
+   "sessions": 1,
+   "engagedSessions": 0
+  }
+ ],
+ "events": [
+  {
+   "event": "page_view",
+   "eventCount": 40
+  },
+  {
+   "event": "session_start",
+   "eventCount": 21
+  },
+  {
+   "event": "user_engagement",
+   "eventCount": 11
+  },
+  {
+   "event": "first_visit",
+   "eventCount": 8
+  },
+  {
+   "event": "scroll",
+   "eventCount": 4
   }
  ]
 }
