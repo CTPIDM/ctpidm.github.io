@@ -13,7 +13,7 @@
 {{- with $p.Params.followers -}}
 {{- $followers := . -}}
 {{- $prev := $p.Params.previous_followers | default 0 -}}
-{{- $delta := sub $followers $prev -}}
+{{- $delta := sub (int $followers) (int $prev) -}}
 {{- $pct := 0.0 -}}
 {{- if gt $prev 0 }}{{ $pct = mul (div (float $delta) (float $prev)) 100.0 }}{{ end -}}
 {{- $barH := cond $compact 62 92 -}}
