@@ -1,18 +1,18 @@
 {
  "status": "ok",
  "view": "followers",
- "updated": "2026-12-17",
- "followers_total": 78,
- "organic": 56,
+ "updated": "2026-12-18",
+ "followers_total": 80,
+ "organic": 55,
  "paid": 0,
- "page_views": 226,
- "page_views_desktop": 96,
+ "page_views": 227,
+ "page_views_desktop": 97,
  "page_views_mobile": 130,
  "page_views_by_section": [
   {
    "name": "Overview",
-   "views": 159,
-   "desktop": 88,
+   "views": 160,
+   "desktop": 89,
    "mobile": 71
   },
   {
@@ -77,6 +77,11 @@
   {
    "date": "2026-12-17",
    "followers": 78,
+   "source": "LinkedIn API"
+  },
+  {
+   "date": "2026-12-18",
+   "followers": 80,
    "source": "LinkedIn API"
   }
  ]

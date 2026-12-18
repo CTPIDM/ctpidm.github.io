@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "view": "demographics",
- "updated": "2026-12-17",
- "followers_total": 78,
+ "updated": "2026-12-18",
+ "followers_total": 80,
  "breakdowns": {
   "Industry": [
    {
@@ -19,8 +19,8 @@
    },
    {
     "name": "Higher Education",
-    "followers": 5,
-    "organic": 5,
+    "followers": 4,
+    "organic": 4,
     "paid": 0
    },
    {
@@ -219,8 +219,8 @@
    },
    {
     "name": "Entry",
-    "followers": 15,
-    "organic": 15,
+    "followers": 14,
+    "organic": 14,
     "paid": 0
    },
    {
@@ -298,12 +298,6 @@
     "paid": 0
    },
    {
-    "name": "Administrative",
-    "followers": 2,
-    "organic": 2,
-    "paid": 0
-   },
-   {
     "name": "Information Technology",
     "followers": 2,
     "organic": 2,
@@ -313,6 +307,12 @@
     "name": "Legal",
     "followers": 2,
     "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Administrative",
+    "followers": 1,
+    "organic": 1,
     "paid": 0
    },
    {
@@ -367,8 +367,8 @@
   "Company size": [
    {
     "name": "201–500 employees",
-    "followers": 10,
-    "organic": 10,
+    "followers": 9,
+    "organic": 9,
     "paid": 0
    },
    {
@@ -419,21 +419,21 @@
   "Visitors by seniority": [
    {
     "name": "Senior",
-    "views": 105,
-    "desktop": 58,
-    "mobile": 47
+    "views": 113,
+    "desktop": 63,
+    "mobile": 50
    },
    {
     "name": "Entry",
     "views": 36,
-    "desktop": 13,
-    "mobile": 23
+    "desktop": 15,
+    "mobile": 21
    },
    {
     "name": "Director",
-    "views": 14,
+    "views": 10,
     "desktop": 0,
-    "mobile": 14
+    "mobile": 10
    },
    {
     "name": "Owner",
@@ -445,70 +445,58 @@
   "Visitors by function": [
    {
     "name": "Arts and Design",
-    "views": 45,
-    "desktop": 45,
+    "views": 50,
+    "desktop": 50,
     "mobile": 0
    },
    {
     "name": "Business Development",
-    "views": 41,
-    "desktop": 7,
-    "mobile": 34
-   },
-   {
-    "name": "Information Technology",
-    "views": 17,
-    "desktop": 8,
-    "mobile": 9
+    "views": 36,
+    "desktop": 0,
+    "mobile": 36
    },
    {
     "name": "Operations",
+    "views": 22,
+    "desktop": 0,
+    "mobile": 22
+   },
+   {
+    "name": "Engineering",
     "views": 15,
     "desktop": 0,
     "mobile": 15
    },
    {
-    "name": "Engineering",
-    "views": 14,
-    "desktop": 0,
-    "mobile": 14
-   },
-   {
     "name": "Program and Project Management",
-    "views": 10,
-    "desktop": 10,
+    "views": 9,
+    "desktop": 9,
     "mobile": 0
    }
   ],
   "Visitors by company size": [
    {
     "name": "2–10 employees",
-    "views": 77,
+    "views": 68,
     "desktop": 51,
-    "mobile": 26
-   },
-   {
-    "name": "10,001+ employees",
-    "views": 17,
-    "desktop": 0,
     "mobile": 17
    },
    {
-    "name": "51–200 employees",
-    "views": 13,
+    "name": "10,001+ employees",
+    "views": 18,
     "desktop": 0,
-    "mobile": 13
+    "mobile": 18
    },
    {
-    "name": "11–50 employees",
-    "views": 9,
+    "name": "51–200 employees",
+    "views": 12,
     "desktop": 0,
-    "mobile": 9
+    "mobile": 12
    },
    {
     "name": "201–500 employees",
-    "views": 9,
-    "desktop": 9,
+    "views": 10,
+    "desktop": 10,
     "mobile": 0
    }
   ]
