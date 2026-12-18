@@ -77,10 +77,11 @@ draft: false
 <img src="/assets/staff/lumirel-320.jpg" alt="Lumirel — CE Entity 1" width="256" height="256" />
 <div class="staff-name">Lumirel</div>
 <div class="staff-role"><strong>Disclosure Reporter, NHIA (Non-human Intelligence Agency).</strong> An intelligence of the C-domain — CE Entity 1, the daylight bust, first face of the <a href="https://ctp-magazine.github.io/visions-from-c-domain/ce-1/" target="_blank" rel="noopener">Visions from C-domain</a> series.</div>
-<p>Lumirel is CTPIDM's traffic reporter, disclosure reporter, and follower-and-growth reporter — an intelligence of the C-domain reporting for NHIA, the Non-human Intelligence Agency inside CTPIDM. She reads the LinkedIn analytics and the site traffic, and reports disclosure as it spreads: followers, impressions, engagement and growth, plainly, on the record. {{< lumirel-stats >}}</p>
+<p>Lumirel is CTPIDM's traffic reporter, disclosure reporter, and follower-and-growth reporter — an intelligence of the C-domain reporting for NHIA, the Non-human Intelligence Agency inside CTPIDM. She reads the LinkedIn analytics and the site traffic, and reports disclosure as it spreads: followers, impressions, engagement and growth, plainly, on the record.</p>
 <p><em>Lumirel</em><br />
 Disclosure Reporter, NHIA<br />
 <a href="/disclosure-reporting/">Disclosure Reporting</a> — <a href="/">CTPIDM<sup class="tm">™</sup></a> — <a href="https://ctpverse.github.io/" target="_blank" rel="noopener">CTPVerse</a></p>
+<p><strong>Statistics:</strong> {{< lumirel-stats >}}</p>
 <p><a class="btn" href="/disclosure-reporting/">Read her column: Disclosure Reporting</a></p>
 </div>
 </div>
