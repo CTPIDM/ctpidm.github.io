@@ -1,12 +1,23 @@
 {
  "status": "ok",
- "updated": "2026-12-17",
- "realtime": [],
+ "updated": "2026-12-18",
+ "realtime": [
+  {
+   "minutesAgo": "07",
+   "activeUsers": 1,
+   "screenPageViews": 1
+  },
+  {
+   "minutesAgo": "06",
+   "activeUsers": 1,
+   "screenPageViews": 1
+  }
+ ],
  "range": "last 28 days",
  "totals": {
-  "visitors": 10,
-  "sessions": 21,
-  "pageviews": 40
+  "visitors": 21,
+  "sessions": 34,
+  "pageviews": 58
  },
  "daily": [
   {
@@ -20,64 +31,105 @@
    "activeUsers": 6,
    "sessions": 16,
    "screenPageViews": 27
+  },
+  {
+   "date": "2026-12-17",
+   "activeUsers": 10,
+   "sessions": 12,
+   "screenPageViews": 17
+  },
+  {
+   "date": "2026-12-18",
+   "activeUsers": 1,
+   "sessions": 1,
+   "screenPageViews": 1
   }
  ],
  "sources": [
   {
    "source": "(direct) / (none)",
-   "sessions": 21
+   "sessions": 33
   },
   {
    "source": "(not set)",
+   "sessions": 2
+  },
+  {
+   "source": "linkedin.com / referral",
    "sessions": 1
   }
  ],
  "top_pages": [
   {
    "page": "/",
-   "screenPageViews": 29
+   "screenPageViews": 41
   },
   {
    "page": "/staff/",
-   "screenPageViews": 7
+   "screenPageViews": 8
   },
   {
    "page": "/blog/",
    "screenPageViews": 3
   },
   {
+   "page": "/articles/implications-of-ctp-energy-science-second-interpretation/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/contact/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/dev-record/2026-11-30-record-to-date/",
+   "screenPageViews": 1
+  },
+  {
    "page": "/ecosystem/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/organization/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/ufo-uap-tranche/tranche-03/",
    "screenPageViews": 1
   }
  ],
  "devices": [
   {
-   "device": "mobile",
-   "activeUsers": 5
+   "device": "desktop",
+   "activeUsers": 10
   },
   {
-   "device": "desktop",
-   "activeUsers": 3
+   "device": "mobile",
+   "activeUsers": 8
   }
  ],
  "summary": {
-  "totalUsers": 8,
-  "newUsers": 8,
-  "activeUsers": 8,
-  "engagedSessions": 11,
-  "engagementRate": 0.5238095238095238,
-  "averageSessionDuration": 313.26547619047625,
-  "bounceRate": 0.47619047619047616,
-  "eventCount": 84,
+  "totalUsers": 18,
+  "newUsers": 18,
+  "activeUsers": 18,
+  "engagedSessions": 15,
+  "engagementRate": 0.4411764705882353,
+  "averageSessionDuration": 253.89962788235297,
+  "bounceRate": 0.5588235294117647,
+  "eventCount": 139,
   "keyEvents": 0,
-  "screenPageViewsPerSession": 1.9047619047619047,
-  "sessionsPerUser": 2.625
+  "screenPageViewsPerSession": 1.7058823529411764,
+  "sessionsPerUser": 1.8888888888888888
  },
  "countries": [
   {
    "country": "United States",
-   "activeUsers": 3,
-   "sessions": 16
+   "activeUsers": 7,
+   "sessions": 23
+  },
+  {
+   "country": "China",
+   "activeUsers": 5,
+   "sessions": 5
   },
   {
    "country": "(not set)",
@@ -103,6 +155,11 @@
    "country": "Singapore",
    "activeUsers": 1,
    "sessions": 1
+  },
+  {
+   "country": "Sweden",
+   "activeUsers": 1,
+   "sessions": 1
   }
  ],
  "cities": [
@@ -117,7 +174,27 @@
    "sessions": 6
   },
   {
+   "city": "Beijing",
+   "activeUsers": 5,
+   "sessions": 5
+  },
+  {
+   "city": "(not set)",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "city": "Clearwater",
+   "activeUsers": 1,
+   "sessions": 2
+  },
+  {
    "city": "Covington",
+   "activeUsers": 1,
+   "sessions": 2
+  },
+  {
+   "city": "Minneapolis",
    "activeUsers": 1,
    "sessions": 2
   },
@@ -127,12 +204,7 @@
    "sessions": 1
   },
   {
-   "city": "(not set)",
-   "activeUsers": 1,
-   "sessions": 1
-  },
-  {
-   "city": "Clearwater",
+   "city": "Las Vegas Valley",
    "activeUsers": 1,
    "sessions": 1
   },
@@ -140,33 +212,23 @@
    "city": "Miami",
    "activeUsers": 1,
    "sessions": 1
-  },
-  {
-   "city": "Minsk",
-   "activeUsers": 1,
-   "sessions": 1
-  },
-  {
-   "city": "Neuhausen ob Eck",
-   "activeUsers": 1,
-   "sessions": 1
-  },
-  {
-   "city": "Singapore",
-   "activeUsers": 1,
-   "sessions": 1
   }
  ],
  "browsers": [
   {
    "browser": "Chrome",
-   "activeUsers": 6,
-   "sessions": 14
+   "activeUsers": 14,
+   "sessions": 25
   },
   {
    "browser": "Samsung Internet",
    "activeUsers": 1,
    "sessions": 6
+  },
+  {
+   "browser": "Safari (in-app)",
+   "activeUsers": 2,
+   "sessions": 2
   },
   {
    "browser": "Safari",
@@ -177,28 +239,43 @@
  "systems": [
   {
    "system": "Android",
-   "activeUsers": 3,
-   "sessions": 15
+   "activeUsers": 4,
+   "sessions": 19
   },
   {
    "system": "Windows",
-   "activeUsers": 3,
-   "sessions": 3
+   "activeUsers": 8,
+   "sessions": 8
   },
   {
    "system": "iOS",
-   "activeUsers": 2,
-   "sessions": 3
+   "activeUsers": 4,
+   "sessions": 5
+  },
+  {
+   "system": "Linux",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "system": "Macintosh",
+   "activeUsers": 1,
+   "sessions": 1
   }
  ],
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 21,
-   "engagedSessions": 11
+   "sessions": 33,
+   "engagedSessions": 15
   },
   {
    "channel": "Unassigned",
+   "sessions": 2,
+   "engagedSessions": 0
+  },
+  {
+   "channel": "Organic Social",
    "sessions": 1,
    "engagedSessions": 0
   }
@@ -206,8 +283,8 @@
  "landing_pages": [
   {
    "page": "/",
-   "sessions": 13,
-   "engagedSessions": 9
+   "sessions": 21,
+   "engagedSessions": 13
   },
   {
    "page": "/staff",
@@ -220,7 +297,37 @@
    "engagedSessions": 0
   },
   {
+   "page": "",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/articles/implications-of-ctp-energy-science-second-interpretation",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/contact",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/dev-record/2026-11-30-record-to-date",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
    "page": "/ecosystem",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/organization",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/ufo-uap-tranche/tranche-03",
    "sessions": 1,
    "engagedSessions": 0
   }
@@ -228,23 +335,27 @@
  "events": [
   {
    "event": "page_view",
-   "eventCount": 40
+   "eventCount": 58
   },
   {
    "event": "session_start",
-   "eventCount": 21
+   "eventCount": 34
   },
   {
    "event": "user_engagement",
-   "eventCount": 11
+   "eventCount": 20
   },
   {
    "event": "first_visit",
-   "eventCount": 8
+   "eventCount": 18
   },
   {
    "event": "scroll",
-   "eventCount": 4
+   "eventCount": 7
+  },
+  {
+   "event": "click",
+   "eventCount": 2
   }
  ]
 }
