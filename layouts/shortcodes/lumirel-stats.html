@@ -1,0 +1,8 @@
+{{- /* Lumirel's live figures on the Staff page, rendered from
+       data/disclosure_meter.json — the file the daily 12:16 PM EST
+       LinkedIn refresh (ctpidm_linkedin_data.py) rewrites and pushes.
+       Every daily data push rebuilds the site, so these numbers stay
+       current with her reporting instead of going stale in the copy. */ -}}
+{{- $m := .Site.Data.disclosure_meter -}}
+{{- $l := $m.linkedin -}}
+{{- lang.FormatNumber 0 $l.followers }} followers, {{ lang.FormatNumber 0 $l.total_posts }} posts, {{ lang.FormatNumber 0 $l.impressions }} impressions, {{ lang.FormatNumber 0 $l.clicks }} clicks, {{ lang.FormatNumber 0 $l.reactions }} reactions, {{ lang.FormatNumber 0 $l.shares }} shares, {{ printf "%v" $l.engagement_pct }}% engagement, as of {{ $m.updated }} — disclosure is spreading, and Lumirel keeps the count.
