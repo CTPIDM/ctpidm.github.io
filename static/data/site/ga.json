@@ -1,23 +1,12 @@
 {
  "status": "ok",
- "updated": "2026-12-18",
- "realtime": [
-  {
-   "minutesAgo": "07",
-   "activeUsers": 1,
-   "screenPageViews": 1
-  },
-  {
-   "minutesAgo": "06",
-   "activeUsers": 1,
-   "screenPageViews": 1
-  }
- ],
+ "updated": "2026-12-19",
+ "realtime": [],
  "range": "last 28 days",
  "totals": {
-  "visitors": 21,
-  "sessions": 34,
-  "pageviews": 58
+  "visitors": 27,
+  "sessions": 44,
+  "pageviews": 75
  },
  "daily": [
   {
@@ -40,18 +29,18 @@
   },
   {
    "date": "2026-12-18",
-   "activeUsers": 1,
-   "sessions": 1,
-   "screenPageViews": 1
+   "activeUsers": 7,
+   "sessions": 11,
+   "screenPageViews": 18
   }
  ],
  "sources": [
   {
    "source": "(direct) / (none)",
-   "sessions": 33
+   "sessions": 41
   },
   {
-   "source": "(not set)",
+   "source": "lnkd.in / referral",
    "sessions": 2
   },
   {
@@ -62,15 +51,19 @@
  "top_pages": [
   {
    "page": "/",
-   "screenPageViews": 41
+   "screenPageViews": 49
   },
   {
    "page": "/staff/",
-   "screenPageViews": 8
+   "screenPageViews": 14
   },
   {
    "page": "/blog/",
-   "screenPageViews": 3
+   "screenPageViews": 4
+  },
+  {
+   "page": "/dev-record/2026-12-18-analytics-lumirel/",
+   "screenPageViews": 2
   },
   {
    "page": "/articles/implications-of-ctp-energy-science-second-interpretation/",
@@ -100,36 +93,41 @@
  "devices": [
   {
    "device": "desktop",
-   "activeUsers": 10
+   "activeUsers": 11
   },
   {
    "device": "mobile",
-   "activeUsers": 8
+   "activeUsers": 11
   }
  ],
  "summary": {
-  "totalUsers": 18,
-  "newUsers": 18,
-  "activeUsers": 18,
-  "engagedSessions": 15,
-  "engagementRate": 0.4411764705882353,
-  "averageSessionDuration": 253.89962788235297,
-  "bounceRate": 0.5588235294117647,
-  "eventCount": 139,
+  "totalUsers": 22,
+  "newUsers": 22,
+  "activeUsers": 22,
+  "engagedSessions": 20,
+  "engagementRate": 0.45454545454545453,
+  "averageSessionDuration": 256.9622530909091,
+  "bounceRate": 0.5454545454545454,
+  "eventCount": 187,
   "keyEvents": 0,
-  "screenPageViewsPerSession": 1.7058823529411764,
-  "sessionsPerUser": 1.8888888888888888
+  "screenPageViewsPerSession": 1.7045454545454546,
+  "sessionsPerUser": 2.0
  },
  "countries": [
   {
    "country": "United States",
-   "activeUsers": 7,
-   "sessions": 23
+   "activeUsers": 10,
+   "sessions": 32
   },
   {
    "country": "China",
    "activeUsers": 5,
    "sessions": 5
+  },
+  {
+   "country": "Germany",
+   "activeUsers": 2,
+   "sessions": 2
   },
   {
    "country": "(not set)",
@@ -138,11 +136,6 @@
   },
   {
    "country": "Belarus",
-   "activeUsers": 1,
-   "sessions": 1
-  },
-  {
-   "country": "Germany",
    "activeUsers": 1,
    "sessions": 1
   },
@@ -165,8 +158,8 @@
  "cities": [
   {
    "city": "San Antonio",
-   "activeUsers": 1,
-   "sessions": 6
+   "activeUsers": 2,
+   "sessions": 10
   },
   {
    "city": "Tampa",
@@ -179,9 +172,14 @@
    "sessions": 5
   },
   {
-   "city": "(not set)",
+   "city": "Miami",
    "activeUsers": 2,
-   "sessions": 2
+   "sessions": 5
+  },
+  {
+   "city": "(not set)",
+   "activeUsers": 3,
+   "sessions": 3
   },
   {
    "city": "Clearwater",
@@ -199,7 +197,7 @@
    "sessions": 2
   },
   {
-   "city": "",
+   "city": "Berlin",
    "activeUsers": 1,
    "sessions": 1
   },
@@ -207,40 +205,40 @@
    "city": "Las Vegas Valley",
    "activeUsers": 1,
    "sessions": 1
-  },
-  {
-   "city": "Miami",
-   "activeUsers": 1,
-   "sessions": 1
   }
  ],
  "browsers": [
   {
    "browser": "Chrome",
-   "activeUsers": 14,
-   "sessions": 25
+   "activeUsers": 15,
+   "sessions": 29
   },
   {
    "browser": "Samsung Internet",
    "activeUsers": 1,
-   "sessions": 6
+   "sessions": 9
   },
   {
-   "browser": "Safari (in-app)",
+   "browser": "Android Webview",
    "activeUsers": 2,
    "sessions": 2
   },
   {
    "browser": "Safari",
-   "activeUsers": 1,
-   "sessions": 1
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "browser": "Safari (in-app)",
+   "activeUsers": 2,
+   "sessions": 2
   }
  ],
  "systems": [
   {
    "system": "Android",
-   "activeUsers": 4,
-   "sessions": 19
+   "activeUsers": 7,
+   "sessions": 28
   },
   {
    "system": "Windows",
@@ -253,12 +251,12 @@
    "sessions": 5
   },
   {
-   "system": "Linux",
-   "activeUsers": 1,
-   "sessions": 1
+   "system": "Macintosh",
+   "activeUsers": 2,
+   "sessions": 2
   },
   {
-   "system": "Macintosh",
+   "system": "Linux",
    "activeUsers": 1,
    "sessions": 1
   }
@@ -266,39 +264,29 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 33,
-   "engagedSessions": 15
-  },
-  {
-   "channel": "Unassigned",
-   "sessions": 2,
-   "engagedSessions": 0
+   "sessions": 41,
+   "engagedSessions": 19
   },
   {
    "channel": "Organic Social",
-   "sessions": 1,
-   "engagedSessions": 0
+   "sessions": 3,
+   "engagedSessions": 1
   }
  ],
  "landing_pages": [
   {
    "page": "/",
-   "sessions": 21,
-   "engagedSessions": 13
+   "sessions": 27,
+   "engagedSessions": 16
   },
   {
    "page": "/staff",
-   "sessions": 4,
-   "engagedSessions": 2
+   "sessions": 6,
+   "engagedSessions": 3
   },
   {
    "page": "/blog",
-   "sessions": 3,
-   "engagedSessions": 0
-  },
-  {
-   "page": "",
-   "sessions": 1,
+   "sessions": 4,
    "engagedSessions": 0
   },
   {
@@ -315,6 +303,11 @@
    "page": "/dev-record/2026-11-30-record-to-date",
    "sessions": 1,
    "engagedSessions": 0
+  },
+  {
+   "page": "/dev-record/2026-12-18-analytics-lumirel",
+   "sessions": 1,
+   "engagedSessions": 1
   },
   {
    "page": "/ecosystem",
@@ -335,27 +328,27 @@
  "events": [
   {
    "event": "page_view",
-   "eventCount": 58
+   "eventCount": 75
   },
   {
    "event": "session_start",
-   "eventCount": 34
+   "eventCount": 44
   },
   {
    "event": "user_engagement",
-   "eventCount": 20
+   "eventCount": 30
   },
   {
    "event": "first_visit",
-   "eventCount": 18
-  },
-  {
-   "event": "scroll",
-   "eventCount": 7
+   "eventCount": 22
   },
   {
    "event": "click",
-   "eventCount": 2
+   "eventCount": 8
+  },
+  {
+   "event": "scroll",
+   "eventCount": 8
   }
  ]
 }
