@@ -1662,3 +1662,12 @@
       .entry-footer a.muse-banner { text-decoration: none; }
 /* Long unbroken URLs must wrap on narrow screens, not run off the page. */
 .block-body a { overflow-wrap: anywhere; }
+
+/* Embed overflow fix (Dec 20 2026): LinkedIn/any embed never wider than its column, never pushes page. */
+html,body{overflow-x:clip}
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
+.layout>*,.col-center,.col-left,.col-right,.block,.block-body,.article-body,.entry-content,article,main{min-width:0;max-width:100%}
+iframe,embed,object,video{max-width:100%!important;box-sizing:border-box}
+.block-body iframe,.article-body iframe,.entry-content iframe,article iframe,main iframe{width:100%;display:block}
+img,table,pre{max-width:100%}
+pre{overflow-x:auto}
