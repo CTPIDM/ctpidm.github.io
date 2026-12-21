@@ -1,9 +1,9 @@
 {
  "status": "ok",
  "view": "followers",
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "followers_total": 81,
- "organic": 67,
+ "organic": 69,
  "paid": 0,
  "page_views": 239,
  "page_views_desktop": 102,
@@ -86,6 +86,11 @@
   },
   {
    "date": "2026-12-19",
+   "followers": 81,
+   "source": "LinkedIn API"
+  },
+  {
+   "date": "2026-12-21",
    "followers": 81,
    "source": "LinkedIn API"
   }

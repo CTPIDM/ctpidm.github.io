@@ -1,11 +1,11 @@
 {
  "status": "ok",
  "view": "posts",
- "updated": "2026-12-19",
- "total_posts": 440,
+ "updated": "2026-12-21",
+ "total_posts": 441,
  "lifetime": {
-  "impressions": 48626,
-  "unique_impressions": 33682,
+  "impressions": 48635,
+  "unique_impressions": 33685,
   "clicks": 1365,
   "reactions": 189,
   "comments": 1,
@@ -17,10 +17,24 @@
  "posts": [
   {
    "date": "2026-12-19",
+   "title": "Lumirel. (https://lnkd.in/e27wK9hH) CTPIDM: Disclosure Reporting. 44 sessions. +29.4% since last report. 75 pageviews. https://lnkd.in/e9u59",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7540108291117457408",
+   "impressions": 1,
+   "unique_impressions": 1,
+   "clicks": 0,
+   "reactions": 0,
+   "comments": 0,
+   "shares": 0,
+   "comment_mentions": 0,
+   "share_mentions": 0,
+   "engagement_pct": 0.0
+  },
+  {
+   "date": "2026-12-19",
    "title": "The CTP Era: A New Paradigm for Energy, Propulsion, Consciousness, and the Future of Civilization CTP Energy Science (CTPSci), developed fro",
    "url": "https://www.linkedin.com/feed/update/urn:li:share:7540054317622398976",
-   "impressions": 3,
-   "unique_impressions": 2,
+   "impressions": 4,
+   "unique_impressions": 3,
    "clicks": 0,
    "reactions": 0,
    "comments": 0,
@@ -33,7 +47,7 @@
    "date": "2026-12-18",
    "title": "Are you ready for this story? It's finally here... Your long-awaited #Disclosure is from private industry. #viral #trending #worldnews (ctpi",
    "url": "https://www.linkedin.com/feed/update/urn:li:share:7539758148862009344",
-   "impressions": 12,
+   "impressions": 13,
    "unique_impressions": 7,
    "clicks": 0,
    "reactions": 4,
@@ -41,7 +55,7 @@
    "shares": 0,
    "comment_mentions": 0,
    "share_mentions": 0,
-   "engagement_pct": 33.33
+   "engagement_pct": 30.77
   },
   {
    "date": "2026-12-18",
@@ -140,20 +154,6 @@
    "comment_mentions": 0,
    "share_mentions": 0,
    "engagement_pct": 14.29
-  },
-  {
-   "date": "2026-12-16",
-   "title": "We can do the same... Ready for this story? ctpidm.github.io #newscience #postquantum #postphysics #propulsionsystems #CTPGravityDrive",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7539004895367045121",
-   "impressions": 7,
-   "unique_impressions": 1,
-   "clicks": 0,
-   "reactions": 0,
-   "comments": 0,
-   "shares": 0,
-   "comment_mentions": 0,
-   "share_mentions": 0,
-   "engagement_pct": 0.0
   }
  ]
 }
