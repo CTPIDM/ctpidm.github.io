@@ -1,12 +1,12 @@
 {
  "status": "ok",
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "realtime": [],
  "range": "last 28 days",
  "totals": {
-  "visitors": 27,
-  "sessions": 44,
-  "pageviews": 75
+  "visitors": 33,
+  "sessions": 52,
+  "pageviews": 84
  },
  "daily": [
   {
@@ -32,30 +32,48 @@
    "activeUsers": 7,
    "sessions": 11,
    "screenPageViews": 18
+  },
+  {
+   "date": "2026-12-19",
+   "activeUsers": 2,
+   "sessions": 3,
+   "screenPageViews": 3
+  },
+  {
+   "date": "2026-12-20",
+   "activeUsers": 1,
+   "sessions": 1,
+   "screenPageViews": 1
+  },
+  {
+   "date": "2026-12-21",
+   "activeUsers": 3,
+   "sessions": 4,
+   "screenPageViews": 5
   }
  ],
  "sources": [
   {
    "source": "(direct) / (none)",
-   "sessions": 41
+   "sessions": 48
+  },
+  {
+   "source": "linkedin.com / referral",
+   "sessions": 2
   },
   {
    "source": "lnkd.in / referral",
    "sessions": 2
-  },
-  {
-   "source": "linkedin.com / referral",
-   "sessions": 1
   }
  ],
  "top_pages": [
   {
    "page": "/",
-   "screenPageViews": 49
+   "screenPageViews": 55
   },
   {
    "page": "/staff/",
-   "screenPageViews": 14
+   "screenPageViews": 16
   },
   {
    "page": "/blog/",
@@ -78,46 +96,46 @@
    "screenPageViews": 1
   },
   {
+   "page": "/disclosure-reporting/",
+   "screenPageViews": 1
+  },
+  {
    "page": "/ecosystem/",
    "screenPageViews": 1
   },
   {
    "page": "/organization/",
    "screenPageViews": 1
-  },
-  {
-   "page": "/ufo-uap-tranche/tranche-03/",
-   "screenPageViews": 1
   }
  ],
  "devices": [
   {
    "device": "desktop",
-   "activeUsers": 11
+   "activeUsers": 14
   },
   {
    "device": "mobile",
-   "activeUsers": 11
+   "activeUsers": 13
   }
  ],
  "summary": {
-  "totalUsers": 22,
-  "newUsers": 22,
-  "activeUsers": 22,
-  "engagedSessions": 20,
-  "engagementRate": 0.45454545454545453,
-  "averageSessionDuration": 256.9622530909091,
-  "bounceRate": 0.5454545454545454,
-  "eventCount": 187,
+  "totalUsers": 27,
+  "newUsers": 27,
+  "activeUsers": 27,
+  "engagedSessions": 23,
+  "engagementRate": 0.4423076923076923,
+  "averageSessionDuration": 239.66824698076923,
+  "bounceRate": 0.5576923076923077,
+  "eventCount": 216,
   "keyEvents": 0,
-  "screenPageViewsPerSession": 1.7045454545454546,
-  "sessionsPerUser": 2.0
+  "screenPageViewsPerSession": 1.6153846153846154,
+  "sessionsPerUser": 1.9259259259259258
  },
  "countries": [
   {
    "country": "United States",
-   "activeUsers": 10,
-   "sessions": 32
+   "activeUsers": 12,
+   "sessions": 37
   },
   {
    "country": "China",
@@ -126,6 +144,11 @@
   },
   {
    "country": "Germany",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "country": "Singapore",
    "activeUsers": 2,
    "sessions": 2
   },
@@ -140,12 +163,17 @@
    "sessions": 1
   },
   {
-   "country": "Seychelles",
+   "country": "India",
    "activeUsers": 1,
    "sessions": 1
   },
   {
-   "country": "Singapore",
+   "country": "Norway",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Seychelles",
    "activeUsers": 1,
    "sessions": 1
   },
@@ -164,7 +192,7 @@
   {
    "city": "Tampa",
    "activeUsers": 1,
-   "sessions": 6
+   "sessions": 8
   },
   {
    "city": "Beijing",
@@ -182,6 +210,11 @@
    "sessions": 3
   },
   {
+   "city": "Singapore",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
    "city": "Clearwater",
    "activeUsers": 1,
    "sessions": 2
@@ -197,21 +230,16 @@
    "sessions": 2
   },
   {
-   "city": "Berlin",
+   "city": "Orlando",
    "activeUsers": 1,
-   "sessions": 1
-  },
-  {
-   "city": "Las Vegas Valley",
-   "activeUsers": 1,
-   "sessions": 1
+   "sessions": 2
   }
  ],
  "browsers": [
   {
    "browser": "Chrome",
-   "activeUsers": 15,
-   "sessions": 29
+   "activeUsers": 18,
+   "sessions": 35
   },
   {
    "browser": "Samsung Internet",
@@ -219,17 +247,17 @@
    "sessions": 9
   },
   {
-   "browser": "Android Webview",
-   "activeUsers": 2,
-   "sessions": 2
-  },
-  {
    "browser": "Safari",
-   "activeUsers": 2,
-   "sessions": 2
+   "activeUsers": 3,
+   "sessions": 3
   },
   {
    "browser": "Safari (in-app)",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "browser": "Android Webview",
    "activeUsers": 2,
    "sessions": 2
   }
@@ -238,17 +266,17 @@
   {
    "system": "Android",
    "activeUsers": 7,
-   "sessions": 28
+   "sessions": 31
   },
   {
    "system": "Windows",
-   "activeUsers": 8,
-   "sessions": 8
+   "activeUsers": 11,
+   "sessions": 11
   },
   {
    "system": "iOS",
-   "activeUsers": 4,
-   "sessions": 5
+   "activeUsers": 6,
+   "sessions": 7
   },
   {
    "system": "Macintosh",
@@ -264,25 +292,25 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 41,
-   "engagedSessions": 19
+   "sessions": 48,
+   "engagedSessions": 21
   },
   {
    "channel": "Organic Social",
-   "sessions": 3,
-   "engagedSessions": 1
+   "sessions": 4,
+   "engagedSessions": 2
   }
  ],
  "landing_pages": [
   {
    "page": "/",
-   "sessions": 27,
-   "engagedSessions": 16
+   "sessions": 32,
+   "engagedSessions": 18
   },
   {
    "page": "/staff",
-   "sessions": 6,
-   "engagedSessions": 3
+   "sessions": 8,
+   "engagedSessions": 4
   },
   {
    "page": "/blog",
@@ -310,6 +338,11 @@
    "engagedSessions": 1
   },
   {
+   "page": "/disclosure-reporting",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
    "page": "/ecosystem",
    "sessions": 1,
    "engagedSessions": 0
@@ -318,33 +351,28 @@
    "page": "/organization",
    "sessions": 1,
    "engagedSessions": 0
-  },
-  {
-   "page": "/ufo-uap-tranche/tranche-03",
-   "sessions": 1,
-   "engagedSessions": 0
   }
  ],
  "events": [
   {
    "event": "page_view",
-   "eventCount": 75
+   "eventCount": 84
   },
   {
    "event": "session_start",
-   "eventCount": 44
+   "eventCount": 52
   },
   {
    "event": "user_engagement",
-   "eventCount": 30
+   "eventCount": 36
   },
   {
    "event": "first_visit",
-   "eventCount": 22
+   "eventCount": 27
   },
   {
    "event": "click",
-   "eventCount": 8
+   "eventCount": 9
   },
   {
    "event": "scroll",
