@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "view": "demographics",
- "updated": "2026-12-21",
- "followers_total": 81,
+ "updated": "2026-12-22",
+ "followers_total": 82,
  "breakdowns": {
   "Industry": [
    {
@@ -180,7 +180,49 @@
     "paid": 0
    },
    {
+    "name": "Oil & Energy",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Education Management",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "International Affairs",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
     "name": "Government Administration",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Marketing & Advertising",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Market Research",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Events Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Online Media",
     "followers": 1,
     "organic": 1,
     "paid": 0
@@ -235,6 +277,18 @@
     "name": "Business Development",
     "followers": 17,
     "organic": 17,
+    "paid": 0
+   },
+   {
+    "name": "Engineering",
+    "followers": 9,
+    "organic": 9,
+    "paid": 0
+   },
+   {
+    "name": "Sales",
+    "followers": 7,
+    "organic": 7,
     "paid": 0
    }
   ],
@@ -293,37 +347,43 @@
   "Visitors by seniority": [
    {
     "name": "Senior",
-    "views": 113,
-    "desktop": 62,
-    "mobile": 51
+    "views": 110,
+    "desktop": 61,
+    "mobile": 49
    },
    {
     "name": "Entry",
-    "views": 38,
+    "views": 36,
     "desktop": 14,
-    "mobile": 24
+    "mobile": 22
+   },
+   {
+    "name": "Director",
+    "views": 9,
+    "desktop": 0,
+    "mobile": 9
    }
   ],
   "Visitors by function": [
    {
     "name": "Business Development",
-    "views": 39,
+    "views": 37,
     "desktop": 0,
-    "mobile": 39
+    "mobile": 37
+   },
+   {
+    "name": "Engineering",
+    "views": 15,
+    "desktop": 0,
+    "mobile": 15
    }
   ],
   "Visitors by company size": [
    {
     "name": "2–10 employees",
-    "views": 85,
-    "desktop": 55,
-    "mobile": 30
-   },
-   {
-    "name": "201–500 employees",
-    "views": 19,
-    "desktop": 10,
-    "mobile": 9
+    "views": 73,
+    "desktop": 51,
+    "mobile": 22
    },
    {
     "name": "10,001+ employees",
@@ -336,6 +396,18 @@
     "views": 12,
     "desktop": 0,
     "mobile": 12
+   },
+   {
+    "name": "201–500 employees",
+    "views": 9,
+    "desktop": 9,
+    "mobile": 0
+   },
+   {
+    "name": "1,001–5,000 employees",
+    "views": 8,
+    "desktop": 8,
+    "mobile": 0
    }
   ]
  }
