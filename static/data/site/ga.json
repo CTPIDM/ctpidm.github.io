@@ -1,12 +1,12 @@
 {
  "status": "ok",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "realtime": [],
  "range": "last 28 days",
  "totals": {
   "visitors": 33,
-  "sessions": 52,
-  "pageviews": 84
+  "sessions": 53,
+  "pageviews": 85
  },
  "daily": [
   {
@@ -48,14 +48,14 @@
   {
    "date": "2026-12-21",
    "activeUsers": 3,
-   "sessions": 4,
-   "screenPageViews": 5
+   "sessions": 5,
+   "screenPageViews": 6
   }
  ],
  "sources": [
   {
    "source": "(direct) / (none)",
-   "sessions": 48
+   "sessions": 49
   },
   {
    "source": "linkedin.com / referral",
@@ -100,11 +100,11 @@
    "screenPageViews": 1
   },
   {
-   "page": "/ecosystem/",
+   "page": "/disclosure-reporting/2026-12-19-44-sessions/",
    "screenPageViews": 1
   },
   {
-   "page": "/organization/",
+   "page": "/ecosystem/",
    "screenPageViews": 1
   }
  ],
@@ -123,19 +123,19 @@
   "newUsers": 27,
   "activeUsers": 27,
   "engagedSessions": 23,
-  "engagementRate": 0.4423076923076923,
-  "averageSessionDuration": 239.66824698076923,
-  "bounceRate": 0.5576923076923077,
-  "eventCount": 216,
+  "engagementRate": 0.4339622641509434,
+  "averageSessionDuration": 235.14620458490566,
+  "bounceRate": 0.5660377358490566,
+  "eventCount": 218,
   "keyEvents": 0,
-  "screenPageViewsPerSession": 1.6153846153846154,
-  "sessionsPerUser": 1.9259259259259258
+  "screenPageViewsPerSession": 1.6037735849056605,
+  "sessionsPerUser": 1.962962962962963
  },
  "countries": [
   {
    "country": "United States",
    "activeUsers": 12,
-   "sessions": 37
+   "sessions": 38
   },
   {
    "country": "China",
@@ -239,7 +239,7 @@
   {
    "browser": "Chrome",
    "activeUsers": 18,
-   "sessions": 35
+   "sessions": 36
   },
   {
    "browser": "Samsung Internet",
@@ -266,7 +266,7 @@
   {
    "system": "Android",
    "activeUsers": 7,
-   "sessions": 31
+   "sessions": 32
   },
   {
    "system": "Windows",
@@ -292,7 +292,7 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 48,
+   "sessions": 49,
    "engagedSessions": 21
   },
   {
@@ -343,12 +343,12 @@
    "engagedSessions": 0
   },
   {
-   "page": "/ecosystem",
+   "page": "/disclosure-reporting/2026-12-19-44-sessions",
    "sessions": 1,
    "engagedSessions": 0
   },
   {
-   "page": "/organization",
+   "page": "/ecosystem",
    "sessions": 1,
    "engagedSessions": 0
   }
@@ -356,11 +356,11 @@
  "events": [
   {
    "event": "page_view",
-   "eventCount": 84
+   "eventCount": 85
   },
   {
    "event": "session_start",
-   "eventCount": 52
+   "eventCount": 53
   },
   {
    "event": "user_engagement",
