@@ -1,18 +1,18 @@
 {
  "status": "ok",
  "view": "posts",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "total_posts": 441,
  "lifetime": {
-  "impressions": 48638,
-  "unique_impressions": 33686,
-  "clicks": 1366,
+  "impressions": 48647,
+  "unique_impressions": 33687,
+  "clicks": 1369,
   "reactions": 189,
   "comments": 1,
   "shares": 21,
   "comment_mentions": 0,
   "share_mentions": 0,
-  "engagement_pct": 3.24
+  "engagement_pct": 3.25
  },
  "posts": [
   {
@@ -75,8 +75,8 @@
    "date": "2026-12-18",
    "title": "Community Standards Notice — CTP is Disclosure Movement Effective immediately, this showcase page is actively administered and moderated. We",
    "url": "https://www.linkedin.com/feed/update/urn:li:share:7539739966814289920",
-   "impressions": 11,
-   "unique_impressions": 2,
+   "impressions": 13,
+   "unique_impressions": 3,
    "clicks": 0,
    "reactions": 0,
    "comments": 0,
