@@ -7,4 +7,4 @@ draft: false
 <p class="small muted">From the repository</p>
 Articles from the [CTP Is Disclosure Movement repository](https://github.com/CTPIDM/ctp-is-disclosure) — CTP Energy Science (CTPSci), consciousness-based physics, CTPcraft, funding, and disclosure.
 
-This section holds 24 articles.
+This section holds 25 articles.
