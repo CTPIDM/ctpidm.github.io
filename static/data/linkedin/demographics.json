@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "view": "demographics",
- "updated": "2026-12-24",
- "followers_total": 82,
+ "updated": "2026-12-28",
+ "followers_total": 84,
  "breakdowns": {
   "Industry": [
    {
@@ -49,6 +49,12 @@
    },
    {
     "name": "Real Estate",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Investment Management",
     "followers": 2,
     "organic": 2,
     "paid": 0
@@ -150,12 +156,6 @@
     "paid": 0
    },
    {
-    "name": "Investment Management",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
-   },
-   {
     "name": "Accounting",
     "followers": 1,
     "organic": 1,
@@ -234,12 +234,6 @@
     "paid": 0
    },
    {
-    "name": "Media Production",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
-   },
-   {
     "name": "Wholesale",
     "followers": 1,
     "organic": 1,
@@ -247,36 +241,6 @@
    }
   ],
   "Seniority": [
-   {
-    "name": "Senior",
-    "followers": 25,
-    "organic": 25,
-    "paid": 0
-   },
-   {
-    "name": "Entry",
-    "followers": 15,
-    "organic": 15,
-    "paid": 0
-   },
-   {
-    "name": "Director",
-    "followers": 10,
-    "organic": 10,
-    "paid": 0
-   },
-   {
-    "name": "CXO",
-    "followers": 7,
-    "organic": 7,
-    "paid": 0
-   },
-   {
-    "name": "Manager",
-    "followers": 5,
-    "organic": 5,
-    "paid": 0
-   },
    {
     "name": "Owner",
     "followers": 5,
@@ -288,21 +252,9 @@
     "followers": 1,
     "organic": 1,
     "paid": 0
-   },
-   {
-    "name": "VP",
-    "followers": 1,
-    "organic": 1,
-    "paid": 0
    }
   ],
   "Function": [
-   {
-    "name": "Business Development",
-    "followers": 17,
-    "organic": 17,
-    "paid": 0
-   },
    {
     "name": "Engineering",
     "followers": 9,
@@ -328,6 +280,12 @@
     "paid": 0
    },
    {
+    "name": "Finance",
+    "followers": 3,
+    "organic": 3,
+    "paid": 0
+   },
+   {
     "name": "Operations",
     "followers": 3,
     "organic": 3,
@@ -335,12 +293,6 @@
    },
    {
     "name": "Arts and Design",
-    "followers": 2,
-    "organic": 2,
-    "paid": 0
-   },
-   {
-    "name": "Finance",
     "followers": 2,
     "organic": 2,
     "paid": 0
@@ -444,15 +396,15 @@
     "paid": 0
    },
    {
-    "name": "501–1,000 employees",
+    "name": "11–50 employees",
     "followers": 7,
     "organic": 7,
     "paid": 0
    },
    {
-    "name": "11–50 employees",
-    "followers": 6,
-    "organic": 6,
+    "name": "501–1,000 employees",
+    "followers": 7,
+    "organic": 7,
     "paid": 0
    },
    {
@@ -472,24 +424,6 @@
  "visitor_breakdowns": {
   "Visitors by seniority": [
    {
-    "name": "Senior",
-    "views": 113,
-    "desktop": 63,
-    "mobile": 50
-   },
-   {
-    "name": "Entry",
-    "views": 39,
-    "desktop": 13,
-    "mobile": 26
-   },
-   {
-    "name": "Director",
-    "views": 12,
-    "desktop": 0,
-    "mobile": 12
-   },
-   {
     "name": "Owner",
     "views": 12,
     "desktop": 0,
@@ -499,21 +433,9 @@
   "Visitors by function": [
    {
     "name": "Arts and Design",
-    "views": 49,
-    "desktop": 49,
+    "views": 50,
+    "desktop": 50,
     "mobile": 0
-   },
-   {
-    "name": "Business Development",
-    "views": 43,
-    "desktop": 7,
-    "mobile": 36
-   },
-   {
-    "name": "Operations",
-    "views": 23,
-    "desktop": 0,
-    "mobile": 23
    },
    {
     "name": "Engineering",
@@ -522,36 +444,30 @@
     "mobile": 14
    },
    {
-    "name": "Information Technology",
-    "views": 8,
+    "name": "Operations",
+    "views": 13,
     "desktop": 0,
-    "mobile": 8
-   },
-   {
-    "name": "Program and Project Management",
-    "views": 8,
-    "desktop": 8,
-    "mobile": 0
-   },
-   {
-    "name": "Quality Assurance",
-    "views": 7,
-    "desktop": 7,
-    "mobile": 0
+    "mobile": 13
    }
   ],
   "Visitors by company size": [
    {
     "name": "2–10 employees",
-    "views": 73,
+    "views": 83,
     "desktop": 54,
-    "mobile": 19
+    "mobile": 29
    },
    {
     "name": "10,001+ employees",
-    "views": 17,
+    "views": 20,
     "desktop": 0,
-    "mobile": 17
+    "mobile": 20
+   },
+   {
+    "name": "201–500 employees",
+    "views": 18,
+    "desktop": 8,
+    "mobile": 10
    },
    {
     "name": "51–200 employees",
@@ -561,9 +477,9 @@
    },
    {
     "name": "11–50 employees",
-    "views": 9,
+    "views": 8,
     "desktop": 0,
-    "mobile": 9
+    "mobile": 8
    }
   ]
  }
