@@ -7,6 +7,9 @@ image: /assets/hero/founder-interview-ctpidm-hero.jpg
 draft: false
 ---
 
+<style>/* CTPVerse protocol: founder interview question headings in Orbitron */
+h2[id]{font-family:"Orbitron",sans-serif;}</style>
+
 <figure style="margin:0 0 14px;"><picture><source media="(max-width: 800px)" srcset="/assets/hero/founder-interview-ctpidm-hero-800.jpg"><img src="/assets/hero/founder-interview-ctpidm-hero.jpg" srcset="/assets/hero/founder-interview-ctpidm-hero-800.jpg 800w, /assets/hero/founder-interview-ctpidm-hero.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="Interview with Our Founder — Resofactor, Founder of the CTPVerse" width="1920" height="1080" style="display:block;width:100%;height:auto" /></picture></figure>
 
 **An interview with Resofactor, Founder of the CTPVerse**
