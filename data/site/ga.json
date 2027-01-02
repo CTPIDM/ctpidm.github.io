@@ -1,0 +1,461 @@
+{
+ "status": "ok",
+ "updated": "2027-01-02",
+ "realtime": [
+  {
+   "minutesAgo": "23",
+   "activeUsers": 1,
+   "screenPageViews": 1
+  }
+ ],
+ "range": "last 28 days",
+ "totals": {
+  "visitors": 80,
+  "sessions": 104,
+  "pageviews": 151
+ },
+ "daily": [
+  {
+   "date": "2026-12-15",
+   "activeUsers": 4,
+   "sessions": 5,
+   "screenPageViews": 13
+  },
+  {
+   "date": "2026-12-16",
+   "activeUsers": 6,
+   "sessions": 16,
+   "screenPageViews": 27
+  },
+  {
+   "date": "2026-12-17",
+   "activeUsers": 10,
+   "sessions": 12,
+   "screenPageViews": 17
+  },
+  {
+   "date": "2026-12-18",
+   "activeUsers": 7,
+   "sessions": 11,
+   "screenPageViews": 18
+  },
+  {
+   "date": "2026-12-19",
+   "activeUsers": 2,
+   "sessions": 3,
+   "screenPageViews": 3
+  },
+  {
+   "date": "2026-12-20",
+   "activeUsers": 1,
+   "sessions": 1,
+   "screenPageViews": 1
+  },
+  {
+   "date": "2026-12-21",
+   "activeUsers": 3,
+   "sessions": 5,
+   "screenPageViews": 6
+  },
+  {
+   "date": "2026-12-23",
+   "activeUsers": 3,
+   "sessions": 4,
+   "screenPageViews": 4
+  },
+  {
+   "date": "2026-12-24",
+   "activeUsers": 7,
+   "sessions": 7,
+   "screenPageViews": 7
+  },
+  {
+   "date": "2026-12-25",
+   "activeUsers": 4,
+   "sessions": 5,
+   "screenPageViews": 12
+  },
+  {
+   "date": "2026-12-26",
+   "activeUsers": 0,
+   "sessions": 1,
+   "screenPageViews": 1
+  },
+  {
+   "date": "2026-12-27",
+   "activeUsers": 14,
+   "sessions": 15,
+   "screenPageViews": 14
+  },
+  {
+   "date": "2026-12-28",
+   "activeUsers": 3,
+   "sessions": 3,
+   "screenPageViews": 9
+  },
+  {
+   "date": "2026-12-29",
+   "activeUsers": 3,
+   "sessions": 3,
+   "screenPageViews": 4
+  },
+  {
+   "date": "2026-12-30",
+   "activeUsers": 2,
+   "sessions": 2,
+   "screenPageViews": 3
+  },
+  {
+   "date": "2026-12-31",
+   "activeUsers": 10,
+   "sessions": 10,
+   "screenPageViews": 10
+  },
+  {
+   "date": "2027-01-01",
+   "activeUsers": 1,
+   "sessions": 1,
+   "screenPageViews": 2
+  }
+ ],
+ "sources": [
+  {
+   "source": "(direct) / (none)",
+   "sessions": 93
+  },
+  {
+   "source": "lnkd.in / referral",
+   "sessions": 5
+  },
+  {
+   "source": "linkedin.com / referral",
+   "sessions": 3
+  },
+  {
+   "source": "(not set)",
+   "sessions": 2
+  },
+  {
+   "source": "t.co / referral",
+   "sessions": 1
+  }
+ ],
+ "top_pages": [
+  {
+   "page": "/",
+   "screenPageViews": 94
+  },
+  {
+   "page": "/staff/",
+   "screenPageViews": 17
+  },
+  {
+   "page": "/articles/",
+   "screenPageViews": 9
+  },
+  {
+   "page": "/blog/",
+   "screenPageViews": 5
+  },
+  {
+   "page": "/uap-investment-documents/",
+   "screenPageViews": 4
+  },
+  {
+   "page": "/dev-record/2026-12-18-analytics-lumirel/",
+   "screenPageViews": 3
+  },
+  {
+   "page": "/disclosure-reporting/2026-12-19-44-sessions/",
+   "screenPageViews": 2
+  },
+  {
+   "page": "/disclosure-reporting/2026-12-24-82-followers/",
+   "screenPageViews": 2
+  },
+  {
+   "page": "/articles/explain-ctpsci-sciences-framework/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/articles/implications-of-ctp-energy-science-second-interpretation/",
+   "screenPageViews": 1
+  }
+ ],
+ "devices": [
+  {
+   "device": "desktop",
+   "activeUsers": 40
+  },
+  {
+   "device": "mobile",
+   "activeUsers": 28
+  }
+ ],
+ "summary": {
+  "totalUsers": 68,
+  "newUsers": 66,
+  "activeUsers": 68,
+  "engagedSessions": 35,
+  "engagementRate": 0.33653846153846156,
+  "averageSessionDuration": 139.69563793269234,
+  "bounceRate": 0.6634615384615384,
+  "eventCount": 403,
+  "keyEvents": 0,
+  "screenPageViewsPerSession": 1.4519230769230769,
+  "sessionsPerUser": 1.5294117647058822
+ },
+ "countries": [
+  {
+   "country": "United States",
+   "activeUsers": 24,
+   "sessions": 60
+  },
+  {
+   "country": "China",
+   "activeUsers": 22,
+   "sessions": 22
+  },
+  {
+   "country": "Germany",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "country": "Singapore",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "country": "Sweden",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "country": "(not set)",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Bangladesh",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Belarus",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Czechia",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "France",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "cities": [
+  {
+   "city": "Tampa",
+   "activeUsers": 2,
+   "sessions": 15
+  },
+  {
+   "city": "San Antonio",
+   "activeUsers": 3,
+   "sessions": 12
+  },
+  {
+   "city": "Beijing",
+   "activeUsers": 9,
+   "sessions": 9
+  },
+  {
+   "city": "(not set)",
+   "activeUsers": 8,
+   "sessions": 8
+  },
+  {
+   "city": "Clearwater",
+   "activeUsers": 3,
+   "sessions": 5
+  },
+  {
+   "city": "Miami",
+   "activeUsers": 2,
+   "sessions": 5
+  },
+  {
+   "city": "Shanghai",
+   "activeUsers": 4,
+   "sessions": 4
+  },
+  {
+   "city": "Singapore",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "city": "Xilingol League",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "city": "Covington",
+   "activeUsers": 1,
+   "sessions": 2
+  }
+ ],
+ "browsers": [
+  {
+   "browser": "Chrome",
+   "activeUsers": 51,
+   "sessions": 77
+  },
+  {
+   "browser": "Samsung Internet",
+   "activeUsers": 1,
+   "sessions": 10
+  },
+  {
+   "browser": "Safari",
+   "activeUsers": 6,
+   "sessions": 7
+  },
+  {
+   "browser": "Android Webview",
+   "activeUsers": 5,
+   "sessions": 5
+  },
+  {
+   "browser": "Safari (in-app)",
+   "activeUsers": 5,
+   "sessions": 5
+  }
+ ],
+ "systems": [
+  {
+   "system": "Android",
+   "activeUsers": 17,
+   "sessions": 51
+  },
+  {
+   "system": "Windows",
+   "activeUsers": 35,
+   "sessions": 35
+  },
+  {
+   "system": "iOS",
+   "activeUsers": 11,
+   "sessions": 13
+  },
+  {
+   "system": "Macintosh",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "system": "Linux",
+   "activeUsers": 2,
+   "sessions": 2
+  }
+ ],
+ "channels": [
+  {
+   "channel": "Direct",
+   "sessions": 93,
+   "engagedSessions": 32
+  },
+  {
+   "channel": "Organic Social",
+   "sessions": 9,
+   "engagedSessions": 3
+  },
+  {
+   "channel": "Unassigned",
+   "sessions": 2,
+   "engagedSessions": 0
+  }
+ ],
+ "landing_pages": [
+  {
+   "page": "/",
+   "sessions": 62,
+   "engagedSessions": 26
+  },
+  {
+   "page": "/staff",
+   "sessions": 9,
+   "engagedSessions": 5
+  },
+  {
+   "page": "/blog",
+   "sessions": 5,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/uap-investment-documents",
+   "sessions": 3,
+   "engagedSessions": 1
+  },
+  {
+   "page": "(not set)",
+   "sessions": 2,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/articles",
+   "sessions": 2,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/dev-record/2026-12-18-analytics-lumirel",
+   "sessions": 2,
+   "engagedSessions": 1
+  },
+  {
+   "page": "/disclosure-reporting/2026-12-19-44-sessions",
+   "sessions": 2,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/disclosure-reporting/2026-12-24-82-followers",
+   "sessions": 2,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/articles/explain-ctpsci-sciences-framework",
+   "sessions": 1,
+   "engagedSessions": 0
+  }
+ ],
+ "events": [
+  {
+   "event": "page_view",
+   "eventCount": 151
+  },
+  {
+   "event": "session_start",
+   "eventCount": 102
+  },
+  {
+   "event": "first_visit",
+   "eventCount": 66
+  },
+  {
+   "event": "user_engagement",
+   "eventCount": 60
+  },
+  {
+   "event": "scroll",
+   "eventCount": 15
+  },
+  {
+   "event": "click",
+   "eventCount": 9
+  }
+ ]
+}
